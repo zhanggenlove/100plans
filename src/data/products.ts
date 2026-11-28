@@ -29,6 +29,7 @@ export const products: Product[] = [
       { url: '/images/screenshots/seamroll/iphone-05.jpg', type: 'iphone' },
       { url: '/images/screenshots/seamroll/iphone-06.jpg', type: 'iphone' },
       { url: '/images/screenshots/seamroll/iphone-07.jpg', type: 'iphone' },
+      { url: '/images/screenshots/seamroll/iphone-08.jpg', type: 'iphone' },
       { url: '/images/screenshots/seamroll/ipad-01.jpg', type: 'ipad' },
       { url: '/images/screenshots/seamroll/ipad-02.jpg', type: 'ipad' },
       { url: '/images/screenshots/seamroll/ipad-03.jpg', type: 'ipad' },
