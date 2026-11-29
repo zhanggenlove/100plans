@@ -86,6 +86,7 @@ onUnmounted(() => {
             'screenshot-frame-mac w-[360px] sm:w-[460px]': ss.type === 'mac',
             'screenshot-frame-web w-[360px] sm:w-[460px]': ss.type === 'web',
             'w-[240px] sm:w-[300px]': ss.type === 'ipad',
+            'screenshot-frame-duo w-[340px] sm:w-[430px]': ss.type === 'duo',
           }"
         >
           <img

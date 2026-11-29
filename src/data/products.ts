@@ -696,6 +696,10 @@ export const products: Product[] = [
       { url: '/images/screenshots/clipkey/ipad-02.jpg', type: 'ipad' },
       { url: '/images/screenshots/clipkey/ipad-03.jpg', type: 'ipad' },
       { url: '/images/screenshots/clipkey/ipad-04.jpg', type: 'ipad' },
+      { url: '/images/screenshots/clipkey/duo-01.jpg', type: 'duo' },
+      { url: '/images/screenshots/clipkey/duo-02.jpg', type: 'duo' },
+      { url: '/images/screenshots/clipkey/duo-03.jpg', type: 'duo' },
+      { url: '/images/screenshots/clipkey/duo-04.jpg', type: 'duo' },
     ],
     features: [
       {

@@ -23,7 +23,7 @@ export interface ProductMeta {
   ratingCount?: number
 }
 
-export type ScreenshotType = 'iphone' | 'ipad' | 'mac' | 'web'
+export type ScreenshotType = 'iphone' | 'ipad' | 'mac' | 'web' | 'duo'
 
 export interface ProductScreenshot {
   url: string

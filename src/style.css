@@ -160,6 +160,12 @@ body {
   border-radius: 0.75rem;
 }
 
+/* iPhone Duo inner display, landscape (2853 × 2007) */
+.screenshot-frame-duo {
+  aspect-ratio: 2853 / 2007;
+  border-radius: 0.75rem;
+}
+
 /* ── Testimonial marquee ── */
 @keyframes marquee-left {
   0% { transform: translateX(0); }
