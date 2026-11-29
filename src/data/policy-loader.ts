@@ -10,6 +10,7 @@ const loaders: Record<string, () => Promise<ProductPolicy>> = {
   'coin-focus': async () => (await import('./policies/coin-focus')).coinFocusPolicy,
   moocat: async () => (await import('./policies/moocat')).moocatPolicy,
   'quick-keyboard': async () => (await import('./policies/quick-keyboard')).quickKeyboardPolicy,
+  'clipkey': async () => (await import('./policies/clipkey')).clipkeyPolicy,
   'doc-scanner': async () => (await import('./policies/doc-scanner')).docScannerPolicy,
   zzzappy: async () => (await import('./policies/zzzappy')).zzzappyPolicy,
   'music-switch': async () => (await import('./policies/music-switch')).musicSwitchPolicy,

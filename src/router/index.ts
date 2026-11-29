@@ -41,6 +41,8 @@ const routes: RouteRecordRaw[] = [
       { path: 'app/music-switch', name: 'music-switch', component: MusicSwitchLandingPage },
       { path: 'app/music-switch/privacy', name: 'music-switch-privacy', component: PrivacyPage, props: { slugOverride: 'music-switch' } },
       { path: 'app/music-switch/terms', name: 'music-switch-terms', component: TermsPage, props: { slugOverride: 'music-switch' } },
+      // Clipkey used to be listed as 快捷键盘Pro; keep its old links working.
+      { path: 'app/quick-keyboard/:page(privacy|terms)?', redirect: (to) => `/${to.params.locale}/app/clipkey${to.params.page ? '/' + to.params.page : ''}` },
       { path: 'app/:slug', name: 'product', component: ProductPage },
       { path: 'app/:slug/privacy', name: 'privacy', component: PrivacyPage },
       { path: 'app/:slug/terms', name: 'terms', component: TermsPage },

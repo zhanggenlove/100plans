@@ -25,7 +25,7 @@ const APP_MAP: Record<string, string> = {
   'blechat': '6837737233',
   'seamroll': '6839971271',
   moocat: '6477344294',
-  'quick-keyboard': '1643396533',
+  'clipkey': '1643396533',
   'doc-scanner': '6452550631',
 }
 
@@ -38,7 +38,7 @@ const APP_NAMES: Record<string, string> = {
   'blechat': 'BLEChat',
   'seamroll': 'Seamroll',
   moocat: 'Moocat输入法',
-  'quick-keyboard': '快捷键盘Pro',
+  'clipkey': 'Clipkey',
   'doc-scanner': '文档扫描小助手',
 }
 
