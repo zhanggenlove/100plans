@@ -867,4 +867,85 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/blechat/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/blechat/terms"/>
   </url>
+  <url>
+    <loc>https://100plans.app/en/app/soonie-days</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days"/>
+  </url>
+  <url>
+    <loc>https://100plans.app/zh/app/soonie-days</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days"/>
+  </url>
+  <url>
+    <loc>https://100plans.app/ja/app/soonie-days</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days"/>
+  </url>
+  <url>
+    <loc>https://100plans.app/en/app/soonie-days/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days/privacy"/>
+  </url>
+  <url>
+    <loc>https://100plans.app/en/app/soonie-days/terms</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days/terms"/>
+  </url>
+  <url>
+    <loc>https://100plans.app/zh/app/soonie-days/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days/privacy"/>
+  </url>
+  <url>
+    <loc>https://100plans.app/zh/app/soonie-days/terms</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days/terms"/>
+  </url>
+  <url>
+    <loc>https://100plans.app/ja/app/soonie-days/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days/privacy"/>
+  </url>
+  <url>
+    <loc>https://100plans.app/ja/app/soonie-days/terms</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://100plans.app/en/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://100plans.app/zh/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://100plans.app/ja/app/soonie-days/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://100plans.app/en/app/soonie-days/terms"/>
+  </url>
 </urlset>

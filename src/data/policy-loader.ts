@@ -18,6 +18,7 @@ const loaders: Record<string, () => Promise<ProductPolicy>> = {
   'unzipgo-pro': async () => (await import('./policies/unzipgo-pro')).unzipgoProPolicy,
   'ichigo-notes': async () => (await import('./policies/ichigo-notes')).ichigoNotesPolicy,
   'blechat': async () => (await import('./policies/blechat')).blechatPolicy,
+  'soonie-days': async () => (await import('./policies/soonie-days')).soonieDaysPolicy,
   'seamroll': async () => (await import('./policies/seamroll')).seamrollPolicy,
 }
 

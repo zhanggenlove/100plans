@@ -2,6 +2,115 @@ import type { Product } from '@/types/product'
 
 export const products: Product[] = [
   {
+    id: 'soonie-days',
+    slug: 'soonie-days',
+    name: 'Soonie Days',
+    subtitle: {
+      en: 'Countdown widget & subscription tracker',
+      zh: '小期待 · 倒数日、纪念日与订阅管理',
+      ja: 'まちどおし · 記念日カウントダウンとサブスク管理',
+    },
+    description: {
+      en: 'Soonie Days (小期待 / まちどおし) counts down to the days you can\'t wait for — birthdays, trips, anniversaries, exams and holidays — and up from the ones that matter, each with its own hand-drawn animated scene. See your month as an icon calendar, put your days on the Home Screen with beautiful widgets, and count down together by sharing a day with your partner or family over iCloud. It also keeps every subscription in check: renewal dates, free trials, price rises and your monthly spending in any currency, with real app icons. Lunar and other calendars, holidays by region, reminders, share pictures and videos, Apple Watch and iPhone Duo. No account, no ads, no tracking. Free to start; Soonie Pro is a one-time purchase with a 14-day free trial.',
+      zh: '小期待（Soonie Days）为你期待的日子倒数——生日、旅行、纪念日、考试和节日——也为重要的日子正数，每一天都有专属的手绘动画小场景。用图标日历一眼看全一个月，用精致的桌面小组件把期待放在眼前，还能通过 iCloud 与伴侣或家人共享同一个日子，一起倒数。它还帮你管好每一项订阅：续费日、免费试用到期、涨价提醒和任意币种的每月支出，并显示真实的 App 图标。支持农历等多种历法、各地节假日、提醒、分享图片与视频、Apple Watch 和 iPhone Duo。无需账号、没有广告、不做追踪。免费开始使用，小期待 Pro 一次性买断，并可免费试用 14 天。',
+      ja: 'まちどおし（Soonie Days）は、誕生日・旅行・記念日・試験・祝日など楽しみな日までをカウントダウンし、大切な日からの日数も数えるアプリ。日ごとに手描きのアニメーションの情景がつきます。アイコンカレンダーでひと月をひと目で、美しいウィジェットでホーム画面にいつも表示。iCloud でパートナーや家族と日を共有して、一緒にカウントダウンもできます。サブスクの更新日・無料体験の終了・値上げ・あらゆる通貨での毎月の支出も、本物のアプリアイコンで管理。旧暦などの暦、地域の祝日、リマインダー、共有画像や動画、Apple Watch、iPhone Duo に対応。アカウント・広告・トラッキングなし。無料で始められ、Soonie Pro は14日間の無料トライアル付きの買い切りです。',
+    },
+    icon: '/images/apps/soonie-days.png',
+    platforms: ['iOS', 'iPadOS'],
+    category: { en: 'Lifestyle', zh: '生活', ja: 'ライフスタイル' },
+    status: 'coming-soon',
+    appStoreUrl: 'https://apps.apple.com/app/id6841767851',
+    gradient: { from: 'orange-500', to: 'rose-500' },
+    screenshots: [
+      { url: '/images/screenshots/soonie-days/iphone-01.jpg', type: 'iphone' },
+      { url: '/images/screenshots/soonie-days/iphone-02.jpg', type: 'iphone' },
+      { url: '/images/screenshots/soonie-days/iphone-03.jpg', type: 'iphone' },
+      { url: '/images/screenshots/soonie-days/iphone-04.jpg', type: 'iphone' },
+      { url: '/images/screenshots/soonie-days/iphone-05.jpg', type: 'iphone' },
+      { url: '/images/screenshots/soonie-days/iphone-06.jpg', type: 'iphone' },
+      { url: '/images/screenshots/soonie-days/iphone-07.jpg', type: 'iphone' },
+      { url: '/images/screenshots/soonie-days/ipad-01.jpg', type: 'ipad' },
+      { url: '/images/screenshots/soonie-days/ipad-02.jpg', type: 'ipad' },
+      { url: '/images/screenshots/soonie-days/ipad-03.jpg', type: 'ipad' },
+      { url: '/images/screenshots/soonie-days/ipad-04.jpg', type: 'ipad' },
+      { url: '/images/screenshots/soonie-days/ipad-05.jpg', type: 'ipad' },
+      { url: '/images/screenshots/soonie-days/ipad-06.jpg', type: 'ipad' },
+      { url: '/images/screenshots/soonie-days/ipad-07.jpg', type: 'ipad' },
+      { url: '/images/screenshots/soonie-days/duo-01.jpg', type: 'duo' },
+      { url: '/images/screenshots/soonie-days/duo-02.jpg', type: 'duo' },
+      { url: '/images/screenshots/soonie-days/duo-03.jpg', type: 'duo' },
+      { url: '/images/screenshots/soonie-days/duo-04.jpg', type: 'duo' },
+      { url: '/images/screenshots/soonie-days/duo-05.jpg', type: 'duo' },
+      { url: '/images/screenshots/soonie-days/duo-06.jpg', type: 'duo' },
+      { url: '/images/screenshots/soonie-days/duo-07.jpg', type: 'duo' },
+    ],
+    features: [
+      {
+        icon: 'Sparkles',
+        title: { en: 'A Scene for Every Day', zh: '每一天都有专属小场景', ja: '日ごとの小さな情景' },
+        description: {
+          en: '20+ hand-drawn animated themes — birthdays, trips, love, holidays — picked from the name of your day.',
+          zh: '20 多套手绘动画主题——生日、旅行、恋爱、节日——根据日子名称自动匹配。',
+          ja: '誕生日・旅行・恋愛・祝日など20以上の手描きアニメーションテーマを、名前から自動で選択。',
+        },
+      },
+      {
+        icon: 'Layers',
+        title: { en: 'Home Screen Widgets', zh: '桌面小组件', ja: 'ホーム画面ウィジェット' },
+        description: {
+          en: 'One day, your list, the calendar, next charges and the year — plus Lock Screen, Live Activity and Apple Watch.',
+          zh: '单个日子、日子列表、日历、即将扣费和年进度，还有锁屏、实时活动与 Apple Watch。',
+          ja: 'ひとつの日、リスト、カレンダー、次の請求、今年の進み具合。ロック画面・ライブアクティビティ・Apple Watch にも。',
+        },
+      },
+      {
+        icon: 'Clipboard',
+        title: { en: 'Icon Calendar', zh: '图标日历', ja: 'アイコンカレンダー' },
+        description: {
+          en: 'Your days and renewals as icons on a month you can swipe through.',
+          zh: '日子和续费以图标的形式排在月历上，左右滑动翻看。',
+          ja: '日とサブスクの更新がアイコンで並ぶ、スワイプできる月表示。',
+        },
+      },
+      {
+        icon: 'Receipt',
+        title: { en: 'Subscriptions in Check', zh: '订阅一目了然', ja: 'サブスクをしっかり管理' },
+        description: {
+          en: 'Renewal dates, trials, price rises and monthly spending in any currency, with real app icons.',
+          zh: '续费日、试用到期、涨价记录和任意币种的每月支出，显示真实 App 图标。',
+          ja: '更新日・無料体験・値上げ・通貨をまたいだ毎月の支出を、本物のアイコンで。',
+        },
+      },
+      {
+        icon: 'Share2',
+        title: { en: 'Count Down Together', zh: '一起倒数', ja: 'いっしょにカウントダウン' },
+        description: {
+          en: 'Share a day with your partner or family over iCloud; changes show up for everyone.',
+          zh: '通过 iCloud 与伴侣或家人共享日子，修改实时同步给每个人。',
+          ja: 'iCloud でパートナーや家族と日を共有。変更は全員にすぐ反映。',
+        },
+      },
+      {
+        icon: 'Lock',
+        title: { en: 'Private by Design', zh: '隐私至上', ja: 'プライバシー重視' },
+        description: {
+          en: 'No account, no ads, no tracking. Your days stay on your devices and in your own iCloud.',
+          zh: '无需账号、没有广告、不做追踪，日子只保存在你的设备和你自己的 iCloud 中。',
+          ja: 'アカウント・広告・トラッキングなし。日はデバイスとあなたの iCloud にだけ。',
+        },
+      },
+    ],
+    pricing: {
+      type: 'freemium',
+      items: [{ name: { en: 'Soonie Pro (one-time)', zh: '小期待 Pro（买断）', ja: 'Soonie Pro（買い切り）' }, price: '$5.99' }],
+    },
+    meta: {
+      requirements: 'iOS 18.0+ / iPadOS 18.0+ / watchOS 11.0+',
+      languages: ['English', '简体中文', '繁體中文', '日本語', '한국어', 'Deutsch', 'Français', 'Italiano', 'Español', 'Português', 'Русский', 'Türkçe'],
+      rating: '—',
+    },
+  },
+  {
     id: 'seamroll',
     slug: 'seamroll',
     name: 'Seamroll',
