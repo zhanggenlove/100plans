@@ -9,7 +9,7 @@ export const soonieDaysPolicy: ProductPolicy = {
   privacy: {
     en: `## Privacy Policy — Soonie Days
 
-**Last updated: December 5, 2026**
+**Last updated: December 7, 2026**
 
 Gen Zhang ("we", "us") develops Soonie Days (小期待 / まちどおし, the "App") for iPhone, iPad, iPhone Duo and Apple Watch. Soonie Days counts down to the days you look forward to and keeps track of your subscriptions. In short: **your days stay yours.**
 
@@ -34,6 +34,8 @@ The App makes a few requests that contain nothing about you:
 - **Exchange rates.** To add up subscriptions paid in different currencies, the App downloads the European Central Bank's daily rates from the Frankfurter service.
 - **Today in history.** Downloads Wikipedia's list of events for a month and day.
 - **Subscription icons.** To show a service's icon, the App asks Apple's App Store for that app's icon, or downloads the icon from the website you entered. The request only names the app or website. Icons are kept on your device.
+- **More apps.** The list of our other apps in Settings is loaded from Apple's App Store. The request names only the developer.
+- **Feedback.** If you write to us from Settings, the email you choose to send includes the App's version, your device model, iOS version and language, so we can help. We use it only to answer you.
 
 ### 5. Widgets, Apple Watch and Messages
 
@@ -67,7 +69,7 @@ We may update this policy. The latest version is always on this page, with the d
 Questions about privacy: zhanggenlove@gmail.com`,
     zh: `## 隐私政策 — 小期待（Soonie Days）
 
-**最后更新：2026 年 12 月 5 日**
+**最后更新：2026 年 12 月 7 日**
 
 小期待（Soonie Days，"本应用"）由 Gen Zhang（"我们"）为 iPhone、iPad、iPhone Duo 和 Apple Watch 开发，用于为期待的日子倒数，并帮你管理订阅。简单来说：**你的日子只属于你。**
 
@@ -92,6 +94,8 @@ Questions about privacy: zhanggenlove@gmail.com`,
 - **汇率**：为汇总不同币种的订阅，从 Frankfurter 服务下载欧洲央行每日汇率。
 - **历史上的今天**：下载维基百科某月某日的事件列表。
 - **订阅图标**：为显示服务图标，向 Apple App Store 查询该 App 的图标，或从你填写的网站下载图标。请求只包含 App 或网站名称，图标保存在你的设备上。
+- **更多应用**：设置中展示的我们其他应用的列表从 Apple App Store 加载，请求只包含开发者信息。
+- **问题反馈**：当你从设置中给我们写邮件时，你选择发送的邮件会附带应用版本、设备型号、iOS 版本和语言，便于我们帮你排查。我们只用它来回复你。
 
 ### 5. 小组件、Apple Watch 与信息
 
@@ -125,7 +129,7 @@ Questions about privacy: zhanggenlove@gmail.com`,
 隐私相关问题：zhanggenlove@gmail.com`,
     ja: `## プライバシーポリシー — まちどおし（Soonie Days）
 
-**最終更新日：2026年12月5日**
+**最終更新日：2026年12月7日**
 
 まちどおし（Soonie Days、以下「本アプリ」）は、Gen Zhang（以下「当方」）が iPhone・iPad・iPhone Duo・Apple Watch 向けに開発した、楽しみな日までカウントダウンし、サブスクリプションを管理するアプリです。ひとことで言えば、**あなたの日はあなただけのもの**です。
 
@@ -150,6 +154,8 @@ Questions about privacy: zhanggenlove@gmail.com`,
 - **為替レート**：通貨の異なるサブスクを合計するため、Frankfurter サービスから欧州中央銀行の日次レートを取得します。
 - **今日は何の日**：ウィキペディアのその月日の出来事一覧を取得します。
 - **サブスクのアイコン**：App Store にアプリのアイコンを問い合わせるか、入力したウェブサイトからアイコンを取得します。送信されるのはアプリ名またはサイト名のみで、アイコンはデバイスに保存されます。
+- **ほかのアプリ**：設定に表示される当方のほかのアプリの一覧は App Store から読み込みます。送信されるのは開発者の情報のみです。
+- **フィードバック**：設定からメールを送る場合、あなたが送信するメールにアプリのバージョン、デバイスの機種、iOS のバージョン、言語が含まれます。返信のためだけに使用します。
 
 ### 5. ウィジェット・Apple Watch・メッセージ
 
@@ -185,7 +191,7 @@ Soonie Pro は App Store を通じて Apple が処理する買い切りの購入
   terms: {
     en: `## Terms of Use — Soonie Days
 
-**Last updated: December 5, 2026**
+**Last updated: December 7, 2026**
 
 These terms apply to Soonie Days (小期待 / まちどおし, the "App") by Gen Zhang ("we"). By downloading or using the App you agree to them. Apple's [Standard Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies.
 
@@ -237,7 +243,7 @@ We may update these terms. Continued use of the App after an update means you ac
 zhanggenlove@gmail.com`,
     zh: `## 服务条款 — 小期待（Soonie Days）
 
-**最后更新：2026 年 12 月 5 日**
+**最后更新：2026 年 12 月 7 日**
 
 本条款适用于 Gen Zhang（"我们"）开发的小期待（Soonie Days，"本应用"）。下载或使用本应用即表示你同意本条款。Apple 的[标准许可应用最终用户许可协议](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)同样适用。
 
@@ -289,7 +295,7 @@ zhanggenlove@gmail.com`,
 zhanggenlove@gmail.com`,
     ja: `## 利用規約 — まちどおし（Soonie Days）
 
-**最終更新日：2026年12月5日**
+**最終更新日：2026年12月7日**
 
 本規約は、Gen Zhang（以下「当方」）が提供するまちどおし（Soonie Days、以下「本アプリ」）に適用されます。本アプリをダウンロードまたは利用することで、本規約に同意したものとみなされます。Apple の[標準使用許諾契約（EULA）](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)も適用されます。
 
