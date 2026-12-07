@@ -49,9 +49,9 @@ export const products: Product[] = [
         icon: 'Sparkles',
         title: { en: 'A Scene for Every Day', zh: '每一天都有专属小场景', ja: '日ごとの小さな情景' },
         description: {
-          en: '20+ hand-drawn animated themes — birthdays, trips, love, holidays — picked from the name of your day.',
-          zh: '20 多套手绘动画主题——生日、旅行、恋爱、节日——根据日子名称自动匹配。',
-          ja: '誕生日・旅行・恋愛・祝日など20以上の手描きアニメーションテーマを、名前から自動で選択。',
+          en: '22 hand-drawn animated themes — birthdays, trips, love, holidays — picked from the name of your day. Ten are free; holiday themes come with Pro.',
+          zh: '22 套手绘动画主题——生日、旅行、恋爱、节日——根据日子名称自动匹配。其中 10 套免费，节日主题含在 Pro 中。',
+          ja: '誕生日・旅行・恋愛・祝日など22種類の手描きアニメーションテーマを、名前から自動で選択。10種類は無料、祝日テーマは Pro に含まれます。',
         },
       },
       {

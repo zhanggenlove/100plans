@@ -201,10 +201,10 @@ We grant you a personal, non-transferable licence to use the App on Apple device
 
 ### 2. Soonie Pro and the Free Trial
 
-- Soonie Pro is a **one-time, non-consumable purchase** — not a subscription. It unlocks unlimited notebooks, reminders, photos and subscriptions, sharing days, spending by month, hidden days, exact times, every colour and icon, every share-picture and video style without the Soonie mark, the live countdown, and the Pro widgets.
+- Soonie Pro is a **one-time, non-consumable purchase** — not a subscription. It unlocks unlimited notebooks, reminders, photos and subscriptions, sharing days, spending by month, hidden days, exact times, every colour and icon, the holiday themes, every share-picture and video style without the Soonie mark, the live countdown, and the Pro widgets.
 - A **free 14-day trial** can be started once. While it runs, every Pro feature is open; when it ends, Pro features lock again and nothing you made is removed. Nothing is charged.
 - Payment, refunds and Family Sharing are handled by Apple under its terms. Use **Restore Purchase** in the App to unlock Pro on your other devices.
-- Everything else — counting down and up, all day themes, holidays, the calendar and the date calculator — is free.
+- Everything else — counting down and up, ten day themes (birthday, love, travel, wedding, baby, graduation, flowers, Christmas, New Year and Lunar New Year), holidays, the calendar and the date calculator — is free.
 
 ### 3. Your Content
 
@@ -253,10 +253,10 @@ zhanggenlove@gmail.com`,
 
 ### 2. 小期待 Pro 与免费试用
 
-- 小期待 Pro 为 **一次性、非消耗型购买**，不是订阅。它解锁无限本子、提醒、照片和订阅，共享日子，按月支出，隐藏日子，精确到时间，全部颜色和图标，无小期待标记的全部分享图片与视频样式，实时倒数，以及 Pro 小组件。
+- 小期待 Pro 为 **一次性、非消耗型购买**，不是订阅。它解锁无限本子、提醒、照片和订阅，共享日子，按月支出，隐藏日子，精确到时间，全部颜色和图标，节日主题，无小期待标记的全部分享图片与视频样式，实时倒数，以及 Pro 小组件。
 - **14 天免费试用** 可开启一次。试用期间开放全部 Pro 功能；结束后 Pro 功能重新锁定，你创建的内容不会被删除，也不会产生任何费用。
 - 付款、退款与家人共享由 Apple 按其条款处理。在你的其他设备上，使用 App 内的 **恢复购买** 即可解锁 Pro。
-- 其余功能——正数与倒数、全部主题、节日、日历和日期计算——均免费。
+- 其余功能——正数与倒数、十套主题（生日、恋爱、旅行、婚礼、宝宝、毕业、鲜花、圣诞、新年、春节）、节日、日历和日期计算——均免费。
 
 ### 3. 你的内容
 
@@ -305,10 +305,10 @@ zhanggenlove@gmail.com`,
 
 ### 2. Soonie Pro と無料トライアル
 
-- Soonie Pro は **買い切り（非消耗型）の購入** で、サブスクリプションではありません。ノート・リマインダー・写真・サブスクの無制限、日の共有、月別の支出、非表示の日、時刻指定、すべての色とアイコン、マークなしのすべての共有画像・動画スタイル、ライブカウントダウン、Pro ウィジェットが使えるようになります。
+- Soonie Pro は **買い切り（非消耗型）の購入** で、サブスクリプションではありません。ノート・リマインダー・写真・サブスクの無制限、日の共有、月別の支出、非表示の日、時刻指定、すべての色とアイコン、祝日テーマ、マークなしのすべての共有画像・動画スタイル、ライブカウントダウン、Pro ウィジェットが使えるようになります。
 - **14日間の無料トライアル** は一度だけ開始できます。期間中はすべての Pro 機能が使え、終了後は再びロックされますが、作成した内容は削除されません。料金は発生しません。
 - 支払い・返金・ファミリー共有は Apple の規約に基づき Apple が取り扱います。ほかのデバイスでは本アプリの **購入を復元** で Pro を有効にできます。
-- カウントダウン・カウントアップ、すべてのテーマ、祝日、カレンダー、日付計算などその他の機能は無料です。
+- カウントダウン・カウントアップ、10 種類のテーマ（誕生日・恋愛・旅行・結婚・ベビー・卒業・花・クリスマス・新年・旧正月）、祝日、カレンダー、日付計算などその他の機能は無料です。
 
 ### 3. あなたのコンテンツ
 
