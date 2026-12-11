@@ -906,6 +906,9 @@ export const products: Product[] = [
       { url: '/images/screenshots/opus-scanner/iphone-06.jpg', type: 'iphone' },
       { url: '/images/screenshots/opus-scanner/iphone-07.jpg', type: 'iphone' },
       { url: '/images/screenshots/opus-scanner/iphone-08.jpg', type: 'iphone' },
+      { url: '/images/screenshots/opus-scanner/iphone-09.jpg', type: 'iphone' },
+      { url: '/images/screenshots/opus-scanner/duo-01.jpg', type: 'duo' },
+      { url: '/images/screenshots/opus-scanner/duo-02.jpg', type: 'duo' },
     ],
     features: [
       {
