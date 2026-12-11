@@ -20,7 +20,7 @@ const PRODUCTS = [
   { slug: 'coin-focus', name: 'Coin Focus', subtitle: 'Smart personal finance tracker', gradient: ['#10b981', '#14b8a6'] },
   { slug: 'moocat', name: 'Moocat输入法', subtitle: 'AI-powered keyboard', gradient: ['#ec4899', '#f43f5e'] },
   { slug: 'clipkey', name: 'Clipkey', subtitle: 'Clipboard manager & quick-input keyboard', gradient: ['#18181b', '#8b5cf6'] },
-  { slug: 'doc-scanner', name: '文档扫描小助手', subtitle: 'PDF scanner & editor', gradient: ['#3b82f6', '#06b6d4'] },
+  { slug: 'opus-scanner', name: 'Opus Scanner', subtitle: 'Private document scanner, OCR & PDF', gradient: ['#fb923c', '#f43f5e'] },
   { slug: 'zzzappy', name: 'Zzzappy', subtitle: 'Screen break & RSI protection', gradient: ['#22c55e', '#84cc16'] },
   { slug: 'music-switch', name: 'Music Switch', subtitle: 'Cross-platform playlist migration', gradient: ['#6366f1', '#8b5cf6'] },
   { slug: 'unzipgo-pro', name: 'UnzipGo Pro', subtitle: 'Unzip RAR, ZIP & 7Z — compress & encrypt', gradient: ['#FD366E', '#19191D'] },

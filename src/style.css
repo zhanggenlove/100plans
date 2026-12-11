@@ -13,6 +13,7 @@
 }
 
 @source inline("from-violet-500 to-purple-600 from-emerald-500 to-teal-500 from-pink-500 to-rose-500 from-amber-500 to-orange-500 from-blue-500 to-cyan-500 from-green-500 to-lime-500 from-indigo-500 to-violet-500 from-orange-500 to-red-500 from-purple-500 to-blue-600 from-emerald-500 to-green-500 bg-violet-500/10 bg-emerald-500/10 bg-pink-500/10 bg-amber-500/10 bg-blue-500/10 bg-green-500/10 bg-indigo-500/10 text-violet-600 text-emerald-600 text-pink-600 text-amber-600 text-blue-600 text-green-600 text-indigo-600 dark:text-violet-400 dark:text-emerald-400 dark:text-pink-400 dark:text-amber-400 dark:text-blue-400 dark:text-green-400 dark:text-indigo-400 ring-violet-500/20 ring-emerald-500/20 ring-pink-500/20 ring-amber-500/20 ring-blue-500/20 ring-green-500/20 ring-indigo-500/20 shadow-violet-500/10 shadow-emerald-500/10 shadow-pink-500/10 shadow-amber-500/10 shadow-blue-500/10 shadow-green-500/10 shadow-indigo-500/10");
+@source inline("from-orange-400");
 
 html {
   scroll-behavior: smooth;

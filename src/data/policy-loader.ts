@@ -11,7 +11,7 @@ const loaders: Record<string, () => Promise<ProductPolicy>> = {
   moocat: async () => (await import('./policies/moocat')).moocatPolicy,
   'quick-keyboard': async () => (await import('./policies/quick-keyboard')).quickKeyboardPolicy,
   'clipkey': async () => (await import('./policies/clipkey')).clipkeyPolicy,
-  'doc-scanner': async () => (await import('./policies/doc-scanner')).docScannerPolicy,
+  'opus-scanner': async () => (await import('./policies/opus-scanner')).opusScannerPolicy,
   zzzappy: async () => (await import('./policies/zzzappy')).zzzappyPolicy,
   'music-switch': async () => (await import('./policies/music-switch')).musicSwitchPolicy,
   sakurago: async () => (await import('./policies/sakurago')).sakuragoPolicy,

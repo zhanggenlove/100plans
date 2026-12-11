@@ -27,7 +27,7 @@ const APP_MAP: Record<string, string> = {
   'seamroll': '6839971271',
   moocat: '6477344294',
   'clipkey': '1643396533',
-  'doc-scanner': '6452550631',
+  'opus-scanner': '6452550631',
 }
 
 const APP_NAMES: Record<string, string> = {
@@ -41,7 +41,7 @@ const APP_NAMES: Record<string, string> = {
   'seamroll': 'Seamroll',
   moocat: 'Moocat输入法',
   'clipkey': 'Clipkey',
-  'doc-scanner': '文档扫描小助手',
+  'opus-scanner': 'Opus Scanner',
 }
 
 interface Review {
