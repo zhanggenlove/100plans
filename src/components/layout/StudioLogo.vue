@@ -8,7 +8,16 @@ const season = useSeasonStore()
 <template>
   <router-link class="wordmark" :to="'/' + locale">
     <img src="/favicon.svg" width="37" height="34" alt="" />100Plans
-    <svg v-if="season.active === 'spring'" class="ingot" viewBox="0 0 42 32" aria-hidden="true" stroke="#702b14" stroke-width="1.6" stroke-linejoin="round">
+    <svg v-if="season.active === 'children'" class="cap" viewBox="0 0 44 38" aria-hidden="true" stroke="#203156" stroke-width="1.7" stroke-linejoin="round">
+      <g class="propeller">
+        <path d="M20 6C1 14 0-2 20 5C41-2 38 13 20 6Z" fill="#ffcc43" />
+        <circle cx="20" cy="6" r="2.4" fill="#ff644c" />
+      </g>
+      <path d="M20 8V14M5 28C5 6 35 6 35 28Z" fill="#ff674b"/>
+      <path d="M15 28Q15 15 20 12Q27 15 27 28Z" fill="#ffcd38"/>
+      <path d="M4 27Q21 24 36 27L41 31Q37 36 21 31L5 32Z" fill="#50dcc1" />
+    </svg>
+    <svg v-else-if="season.active === 'spring'" class="ingot" viewBox="0 0 42 32" aria-hidden="true" stroke="#702b14" stroke-width="1.6" stroke-linejoin="round">
       <path d="M2 11Q18 20 39 11Q34 28 24 28Q5 27 2 11Z" fill="#ee761c" />
       <ellipse cx="21" cy="13" rx="12" ry="9" fill="#ffcd45" />
       <path d="M3 10Q19 24 38 10L31 26Q21 32 10 26Z" fill="#ffb421" />
@@ -43,6 +52,10 @@ const season = useSeasonStore()
 svg { width: 1.07em; position: absolute; right: -.5em; top: -.04em; transform: rotate(17deg); transition: transform .4s var(--ease); }
 .party-hat { top: -.19em; }
 .ingot { width: 1em; top: -.15em; }
+.cap { top: -.33em; right: -.57em; }
+.propeller { transform-origin: 20px 6px; }
+.wordmark:hover .propeller { animation: whirl .48s linear infinite; }
+@keyframes whirl { 50% { transform: scaleX(-1); } }
 .wordmark:hover svg { transform: translateY(-2px) rotate(26deg); }
 img { transition: transform .55s var(--ease); }
 .wordmark:hover img { transform: translate(2px,-3px) rotate(-10deg); }

@@ -2,7 +2,7 @@ import { computed, onScopeDispose, ref, watchEffect } from 'vue'
 import { defineStore } from 'pinia'
 import { springFestival } from './springCalendar'
 
-export const holidays = ['christmas', 'halloween', 'newyear', 'spring'] as const
+export const holidays = ['christmas', 'halloween', 'newyear', 'spring', 'children'] as const
 export type Holiday = typeof holidays[number]
 
 /** Local calendar dates, including weeks that span a month or a DST change. */
@@ -13,6 +13,7 @@ export function scheduledHoliday(day: Date): Holiday | null {
     const monday = date - (weekday + 6) % 7
     return day >= new Date(eventYear, month - 1, monday) && day < new Date(eventYear, month - 1, monday + 7)
   }
+  if (inWeek(6, 1)) return 'children'
   if (inWeek(10, 31)) return 'halloween'
   if (inWeek(12, 25)) return 'christmas'
   if (inWeek(1, 1, day.getMonth() === 11 ? year + 1 : year)) return 'newyear'

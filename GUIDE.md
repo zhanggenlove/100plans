@@ -57,17 +57,20 @@ git push origin main
 | 圣诞节 | 12 月 25 日 | [打开圣诞节主题](http://127.0.0.1:5173/zh?holiday=christmas) | 《铃儿响叮当》本站编曲，原曲由 James Lord Pierpont 于 1857 年发表 |
 | 元旦 | 1 月 1 日 | [打开元旦主题](http://127.0.0.1:5173/zh?holiday=newyear) | 《友谊地久天长》苏格兰传统旋律，本站编曲 |
 | 中国春节 | 农历正月初一 | [打开春节主题](http://127.0.0.1:5173/zh?holiday=spring) | 《醒狮迎春》原创器乐曲 |
+| 六一儿童节 | 6 月 1 日 | [打开儿童节主题](http://127.0.0.1:5173/zh?holiday=children) | 《云朵游乐园》原创器乐曲 |
 
 元旦周接在圣诞周之后。12 月打开元旦主题的首页会显示跨年倒计时，在访客当地零点换成祝福并播放闹钟动画。点击礼花筒可切换三款新年明信片，在浏览器内保存为 1440 × 1680 的 PNG。
 
 春节以正月初一的公历日期确定所在周。为避免浏览器农历换算差异，`src/stores/springCalendar.ts` 收录了按[香港天文台公历与农历对照表](https://www.hko.gov.hk/en/gts/time/conversion.htm)核对的 2020 至 2049 年日期，其余年份使用浏览器的中国农历日历。节后预览会显示下一次春节的干支和生肖。首页红包随机展示四种祝福，只在点击「复制祝福」时写入剪贴板。
 
-也可以从导航栏的外观菜单切换节日。手动选择在站内跳转时保留，重新加载不带预览参数的网址或跨过节日边界后恢复自动判断。星光、雪花、礼花筒和铜钱按钮分别控制萤火虫、飘雪、彩纸与金箔。系统开启「减少动态效果」时会隐藏这些效果及按钮。
+儿童节在所有语言版本中都按 6 月 1 日所在周启用。在首页点击飞机可让小猫加速，点击笑脸泡泡或「戳泡泡」进入贴纸铺。每轮六枚贴纸的位置随机，集齐后可以在浏览器里保存为 1920 × 1280 的透明 PNG。点击页脚的小火车可以看它绕场一周。
+
+也可以从导航栏的外观菜单切换节日。手动选择在站内跳转时保留，重新加载不带预览参数的网址或跨过节日边界后恢复自动判断。星光、雪花、礼花筒、铜钱和泡泡按钮分别控制萤火虫、飘雪、彩纸、金箔与漂浮的泡泡。系统开启「减少动态效果」时会隐藏这些效果及按钮。
 
 音符按钮单独控制配乐。首次点击才加载音频并循环播放，暂停后可从原处继续。站内跳转保留进度，切换或关闭节日主题时停止播放并释放音频。
 
 - 日期判断在 `src/stores/season.ts`，运行 `node --import tsx --test tests/season.test.ts` 检查不同年份的起止边界。
-- 插画和音轨入口在 `src/components/holiday/scenes.ts`，播放器逻辑在 `src/composables/useHolidayMusic.ts`。节日配色分别在 `src/halloween.css`、`src/christmas.css`、`src/newyear.css` 和 `src/spring.css`。
+- 插画和音轨入口在 `src/components/holiday/scenes.ts`，播放器逻辑在 `src/composables/useHolidayMusic.ts`。节日配色分别在 `src/halloween.css`、`src/christmas.css`、`src/newyear.css`、`src/spring.css` 和 `src/children.css`。
 
 ---
 

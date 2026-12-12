@@ -13,6 +13,7 @@ import './christmas.css'
 import './halloween.css'
 import './newyear.css'
 import './spring.css'
+import './children.css'
 
 const i18n = createI18n({
   legacy: false,

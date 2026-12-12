@@ -1,0 +1,43 @@
+:root[data-holiday="children"] {
+  --paper: #fffdf6;
+  --surface: #ffffff;
+  --soft: #e2f1fe;
+  --ink: #172e54;
+  --muted: #405679;
+  --line: #d6e4eb;
+  --accent: #175fc1;
+  --holiday-ink: #154e93;
+  --serif: 'DM Sans Variable', 'Hiragino Maru Gothic ProN', 'Yuanti SC', var(--font-sans);
+  --sky: #bdeaff;
+  --horizon: #f1fbff;
+  --glint: #fffbde;
+  --elevation: 0 18px 52px -16px #2339653b, 0 2px 6px #192c4810;
+}
+:root.dark[data-holiday="children"] {
+  --paper: #151e3f;
+  --surface: #1e2c56;
+  --soft: #273a6c;
+  --ink: #fffbed;
+  --muted: #c6d9f9;
+  --line: #374b74;
+  --accent: #ffdc60;
+  --holiday-ink: #91f1d9;
+  --sky: #172f64;
+  --horizon: #364988;
+  --glint: #729bff;
+  --elevation: 0 18px 52px -16px #080e28c9, 0 2px 6px #0002;
+}
+[data-holiday="children"] .tile .art::after {
+  content: '';
+  position: absolute;
+  top: 4.5%;
+  right: 3.5%;
+  width: min(16%, 60px);
+  aspect-ratio: 90 / 62;
+  background: url('./assets/rainbow.svg') center / contain no-repeat;
+  transform: rotate(14deg);
+  transition: transform .52s var(--ease);
+  pointer-events: none;
+}
+[data-holiday="children"] .tile:nth-child(even) .art::after { right: auto; left: 3.5%; transform: rotate(-13deg); }
+[data-holiday="children"] .tile:hover .art::after { transform: rotate(0) scale(1.09) translateY(-3%); }

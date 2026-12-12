@@ -11,6 +11,7 @@ const NewYearGreeting = defineAsyncComponent(() => import('@/components/newyear/
 const Postcard = defineAsyncComponent(() => import('@/components/newyear/Postcard.vue'))
 const SpringGreeting = defineAsyncComponent(() => import('@/components/spring/SpringGreeting.vue'))
 const RedEnvelope = defineAsyncComponent(() => import('@/components/spring/RedEnvelope.vue'))
+const BubbleShop = defineAsyncComponent(() => import('@/components/children/BubbleShop.vue'))
 const season = useSeasonStore()
 const { t, locale } = useI18n()
 const lucky = ref<{ open: () => void }>()
@@ -27,7 +28,16 @@ const studio = ref<{ ring?: () => void }>()
         <SpringGreeting />
       </div>
       <p v-else-if="season.active" class="eyebrow greeting">
-        <svg v-if="season.active === 'halloween'" viewBox="0 0 42 34" aria-hidden="true"
+        <svg v-if="season.active === 'children'" viewBox="0 0 42 42" aria-hidden="true"
+          stroke="#203455" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <g stroke="#ff9f15" stroke-width="3">
+            <path v-for="n in 10" :key="n" :transform="'rotate('+n*36+' 21 21)'" d="M21 1.6V5" />
+          </g>
+          <circle cx="21" cy="21" r="12.9" fill="#ffce49"/>
+          <path d="M16 19v2M26 19v2M19 24Q21 27 23 24" />
+          <path d="M13 23h2M27 23h2" stroke="#ff7958" stroke-width="3" />
+        </svg>
+        <svg v-else-if="season.active === 'halloween'" viewBox="0 0 42 34" aria-hidden="true"
           stroke="#342039" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
           <path d="M18 11Q21 5 14 3L21 1Q26 4 23 11" fill="#83924a" />
           <path d="M20 8C30 3 42 11 39 24Q36 33 21 32Q4 34 2 22C0 12 10 4 20 8Z" fill="#ff922f" />
@@ -91,6 +101,7 @@ const studio = ref<{ ring?: () => void }>()
     <SnowBuddy v-if="season.active === 'christmas'" class="buddy" />
     <Postcard v-if="season.active === 'newyear'" ref="lucky" />
     <RedEnvelope v-else-if="season.active === 'spring'" ref="lucky" />
+    <BubbleShop v-else-if="season.active === 'children'" ref="lucky" />
     <SurpriseApp v-else ref="lucky" :key="season.active ?? 'default'" />
   </section>
 </template>
@@ -232,7 +243,18 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 .festive .random svg { color: var(--accent); }
 .festive .random:hover svg { transform: translateY(-3px) rotate(-12deg); }
 .holiday-art { width: 100%; aspect-ratio: 600 / 410; animation: rise .8s var(--ease) backwards; }
-.holiday-art:is(.halloween,.newyear,.spring) { aspect-ratio: 600 / 440; }
+.holiday-art:not(.christmas) { aspect-ratio: 600 / 440; }
+.hero:has(.children) h1 {
+  font-family: var(--serif);
+  font-weight: 800;
+  letter-spacing: -.032em;
+  line-height: 1.14;
+}
+.hero:has(.children) h1:lang(en) { font-size: clamp(42px, 5.25vw, 74px); }
+.hero:has(.children) h1:not(:lang(en)) { letter-spacing: .015em; line-height: 1.22; }
+.hero:has(.children) em { font-weight: inherit; font-style: normal; }
+.hero:has(.children) .browse { box-shadow: 0 4px #ffad37; }
+.hero:has(.children) .browse:active { box-shadow: 0 1px #ffad37; transform: translateY(3px); }
 .spring-greeting { min-height: 34px; color: var(--holiday-ink); }
 .hero.festive:has(.spring-greeting) { padding-top: clamp(72px, 5.4vw, 88px); }
 .midnight { min-height: 29px; }
@@ -244,10 +266,14 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
   .buddy { bottom: 2%; left: 38%; width: 70px; }
 }
 @media (min-width: 701px) and (max-width: 1120px) {
-  .hero:has(.halloween,.newyear,.spring) { padding-bottom: 122px; }
+  .hero:has(.holiday-art:not(.christmas)) { padding-bottom: 122px; }
+  .hero:has(.children) { padding-bottom: 142px; }
 }
 @media (max-width: 700px) {
   .hero.festive { padding-block: 54px 64px; gap: 28px; }
+  .hero:has(.children) h1:lang(en) { font-size: clamp(32px, 10.5vw, 59px); }
+  .hero:has(.children) .actions:lang(ja) { gap: 12px; font-size: 13px; }
+  .hero:has(.children) .browse:lang(ja) { padding-inline: 12px; }
   .festive .greeting { margin-bottom: 14px; }
   .festive .greeting svg { width: 29px; }
   .festive .greeting::after { display: none; }

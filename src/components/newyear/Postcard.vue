@@ -3,6 +3,7 @@ import { computed, nextTick, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Download, RefreshCw, X } from 'lucide-vue-next'
 import { celebrationYear } from './clock'
+import { downloadPng } from '../holiday/downloadPng'
 
 const { t, locale } = useI18n()
 const modal = ref<HTMLDialogElement>()
@@ -31,32 +32,15 @@ function change() {
   failed.value = false
 }
 
-// The SVG contains only inline paths and local font fallbacks, so the saved print
-// needs neither a third-party rendering service nor a cross-origin image request.
 async function save() {
   if (!card.value || saving.value) return
   saving.value = true
   failed.value = false
-  const svg = new XMLSerializer().serializeToString(card.value)
-  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
   try {
-    const image = new Image()
-    image.src = url
-    await image.decode()
-    const canvas = document.createElement('canvas')
-    canvas.width = 1440
-    canvas.height = 1680
-    const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('Canvas unavailable')
-    ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
-    const link = document.createElement('a')
-    link.download = `100Plans-${year.value}-${locale.value}-${index.value + 1}.png`
-    link.href = canvas.toDataURL('image/png')
-    link.click()
+    await downloadPng(card.value, `100Plans-${year.value}-${locale.value}-${index.value + 1}.png`, 3)
   } catch {
     failed.value = true
   } finally {
-    URL.revokeObjectURL(url)
     saving.value = false
   }
 }

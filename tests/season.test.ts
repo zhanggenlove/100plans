@@ -39,6 +39,22 @@ test('the greeting follows the Chinese sexagenary cycle', () => {
   assert.deepEqual(zodiac(2087), zodiac(2027))
 })
 
+// June 1 can be either the first or last day of the holiday week.
+for (const [year, month, date] of [
+  [2022, 5, 30], [2023, 5, 29], [2024, 5, 27], [2025, 5, 26],
+  [2026, 6, 1], [2027, 5, 31], [2028, 5, 29], [2029, 5, 28],
+] as const) {
+  test(`Children's Day ${year} starts on ${month}/${date} and lasts through Sunday`, () => {
+    const start = new Date(year, month - 1, date)
+    const end = new Date(year, month - 1, date + 7)
+    assert.equal(scheduledHoliday(new Date(+start - 1)), null)
+    assert.equal(scheduledHoliday(start), 'children')
+    assert.equal(scheduledHoliday(new Date(year, 5, 1)), 'children')
+    assert.equal(scheduledHoliday(new Date(+end - 1)), 'children')
+    assert.equal(scheduledHoliday(end), null)
+  })
+}
+
 // The holidays fall on every weekday at least once in these years.
 for (const [year, octoberMonday, decemberMonday] of [
   [2022, 31, 19], [2023, 30, 25], [2024, 28, 23], [2025, 27, 22],

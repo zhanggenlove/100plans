@@ -1,5 +1,5 @@
 import { defineAsyncComponent as lazy } from 'vue'
-import { Candy, Clock12, Coins, Flower2, Ghost, Gift, Mail, MailOpen, PartyPopper, Snowflake, Sparkles, TreePine } from 'lucide-vue-next'
+import { Bubbles, Candy, Clock12, Coins, FerrisWheel, Flower2, Ghost, Gift, Mail, MailOpen, PartyPopper, Snowflake, Sparkles, Sticker, TreePine } from 'lucide-vue-next'
 import type { Holiday } from '@/stores/season'
 
 // Each scene is split by placement so article readers don't load the home illustration.
@@ -39,5 +39,14 @@ export const scenes = {
     studio: lazy(() => import('../spring/SpringStudio.vue')),
     farewell: lazy(() => import('../spring/SpringFarewell.vue')),
     music: new URL('../../assets/spring.mp3', import.meta.url).href,
+  },
+  children: {
+    icon: FerrisWheel, effectIcon: Bubbles, surpriseIcon: Sticker,
+    garland: lazy(() => import('../children/Pennants.vue')),
+    atmosphere: lazy(() => import('../children/BubbleSky.vue')),
+    backdrop: lazy(() => import('../children/ChildrenPark.vue')),
+    studio: lazy(() => import('../children/ChildrenStudio.vue')),
+    farewell: lazy(() => import('../children/ChildrenFarewell.vue')),
+    music: new URL('../../assets/children.mp3', import.meta.url).href,
   },
 } satisfies Record<Holiday, object>

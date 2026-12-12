@@ -208,7 +208,7 @@ nav a:hover { color: var(--accent); }
     animation: expand .32s var(--ease);
   }
   .expanded nav { display: flex; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
-  nav a { justify-content: start; min-height: 50px; font-size: 18px; }
+  nav a { justify-content: start; min-height: 58px; font-size: 18px; }
   nav a.current { color: var(--accent); }
   nav a svg { display: none; }
   .settings { display: flex; justify-content: end; border-top: 1px solid var(--line); padding-top: 12px; gap: 8px; }
