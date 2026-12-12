@@ -2,9 +2,10 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { Check, ChevronDown, Globe2, Monitor, Moon, Sun, TreePine } from 'lucide-vue-next'
+import { Check, ChevronDown, Globe2, Monitor, Moon, Sun } from 'lucide-vue-next'
 import { useAppStore } from '@/stores/app'
-import { useSeasonStore } from '@/stores/season'
+import { scenes } from '@/components/holiday/scenes'
+import { holidays, useSeasonStore, type Holiday } from '@/stores/season'
 
 const props = defineProps<{ type: 'language' | 'theme' }>()
 const emit = defineEmits<{ seasonChanged: [] }>()
@@ -23,9 +24,9 @@ const languages = [
 const modes = { light: Sun, dark: Moon, system: Monitor }
 const selected = computed(() => props.type === 'theme' ? app.themeMode : locale.value)
 
-function changeSeason() {
-  season.toggleChristmas()
-  if (!season.christmas && route.query.holiday === 'christmas') {
+function changeSeason(holiday: Holiday) {
+  season.toggle(holiday)
+  if (holidays.some(id => id === route.query.holiday)) {
     router.replace({ query: { ...route.query, holiday: undefined }, hash: route.hash })
   }
   close()
@@ -68,9 +69,9 @@ function onFocusOut(event: FocusEvent) {
             <Check v-if="selected === mode" class="ml-auto" :size="15" />
           </button>
           <div class="season">
-            <button role="switch" :aria-checked="season.christmas" @click="changeSeason">
-              <TreePine :size="16" />
-              {{ t(season.scheduled ? 'christmas.theme' : 'christmas.preview') }}
+            <button v-for="id in holidays" :key="id" role="switch" :aria-checked="season.active === id" @click="changeSeason(id)">
+              <component :is="scenes[id].icon" :size="16" />
+              {{ t(id + (season.scheduled === id ? '.theme' : '.preview')) }}
               <span class="switch" aria-hidden="true" />
             </button>
           </div>
@@ -132,11 +133,18 @@ function onFocusOut(event: FocusEvent) {
   background: var(--paper);
   transition: transform .32s var(--ease);
 }
-[aria-checked=true] .switch { background: var(--spruce); }
+[aria-checked=true] .switch { background: var(--holiday-ink); }
 [aria-checked=true] .switch::before { transform: translateX(12px); }
 .drop-enter-active, .drop-leave-active { transition: opacity .2s, transform .25s var(--ease); }
 .drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-5px) scale(.97); }
 @media (max-width: 760px) {
-  .dropdown { top: auto; bottom: calc(100% + 6px); transform-origin: 85% bottom; }
+  .dropdown {
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform-origin: 85% bottom;
+    max-height: min(208px, 100dvh - 135px);
+    overflow-y: auto;
+  }
+  .dropdown button { padding-block: 8px; }
 }
 </style>

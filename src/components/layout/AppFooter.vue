@@ -1,19 +1,18 @@
 <script setup lang="ts">
-import { defineAsyncComponent } from 'vue'
+import { scenes } from '@/components/holiday/scenes'
 import { useI18n } from 'vue-i18n'
 import { Github, Mail } from 'lucide-vue-next'
 import StudioLogo from './StudioLogo.vue'
 import { useSeasonStore } from '@/stores/season'
 
-const ChristmasFarewell = defineAsyncComponent(() => import('@/components/christmas/ChristmasFarewell.vue'))
 const season = useSeasonStore()
 const { t, locale } = useI18n()
 const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer :class="{ festive: season.christmas }">
-    <ChristmasFarewell v-if="season.christmas" />
+  <footer :class="{ festive: season.active }">
+    <component v-if="season.active" :is="scenes[season.active].farewell" />
     <div class="wrap">
       <div class="links">
         <StudioLogo />

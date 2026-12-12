@@ -1,6 +1,6 @@
 import { onScopeDispose, ref } from 'vue'
 
-export function useChristmasMusic() {
+export function useHolidayMusic(source: string) {
   const playing = ref(false)
   const pending = ref(false)
   const error = ref(false)
@@ -27,7 +27,7 @@ export function useChristmasMusic() {
   }
 
   function createTrack() {
-    const audio = new Audio(new URL('../assets/jingle-bells.mp3', import.meta.url).href)
+    const audio = new Audio(source)
     audio.loop = true
     audio.onplaying = () => {
       if (audio.paused) return

@@ -2,14 +2,17 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { CircleAlert, LoaderCircle, Music, Pause } from 'lucide-vue-next'
-import { useChristmasMusic } from '@/composables/useChristmasMusic'
+import { useHolidayMusic } from '@/composables/useHolidayMusic'
+import type { Holiday } from '@/stores/season'
+import { scenes } from './scenes'
 
+const props = defineProps<{ holiday: Holiday }>()
 const { t } = useI18n()
-const { playing, pending, error, toggle } = useChristmasMusic()
+const { playing, pending, error, toggle } = useHolidayMusic(scenes[props.holiday].music)
 const label = computed(() => {
-  if (error.value) return t('christmas.musicRetry')
-  if (pending.value) return t('christmas.musicLoading')
-  return t(playing.value ? 'christmas.musicPause' : 'christmas.musicPlay')
+  if (error.value) return t(props.holiday + '.musicRetry')
+  if (pending.value) return t(props.holiday + '.musicLoading')
+  return t(props.holiday + (playing.value ? '.musicPause' : '.musicPlay'))
 })
 </script>
 

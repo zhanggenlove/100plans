@@ -2,7 +2,7 @@
 import { ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-defineEmits<{ gift: [] }>()
+defineEmits<{ treat: [] }>()
 const { t } = useI18n({
   useScope: 'local',
   messages: {
@@ -68,7 +68,7 @@ const parcels = [
     <button
       type="button" class="gift-switch" aria-haspopup="dialog"
       :aria-label="t('gift')" :title="t('gift')"
-      @click="$emit('gift')"
+      @click="$emit('treat')"
     />
     <svg
       viewBox="0 0 600 410" role="img" :aria-label="t('scene')"

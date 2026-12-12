@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { defineAsyncComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowDown, Dices, Gift } from 'lucide-vue-next'
+import { ArrowDown, Dices } from 'lucide-vue-next'
 import SurpriseApp from './SurpriseApp.vue'
 import { useSeasonStore } from '@/stores/season'
+import { scenes } from '@/components/holiday/scenes'
 
-const ChristmasStudio = defineAsyncComponent(() => import('@/components/christmas/ChristmasStudio.vue'))
 const SnowBuddy = defineAsyncComponent(() => import('@/components/christmas/SnowBuddy.vue'))
 const season = useSeasonStore()
 const { t, locale } = useI18n()
@@ -13,16 +13,24 @@ const lucky = ref<InstanceType<typeof SurpriseApp>>()
 </script>
 
 <template>
-  <section class="hero" :class="{ festive: season.christmas }" aria-labelledby="tagline">
+  <section class="hero" :class="{ festive: season.active }" aria-labelledby="tagline">
     <div class="intro">
-      <p v-if="season.christmas" class="eyebrow greeting">
-        <svg viewBox="0 0 46 32" aria-hidden="true" fill="#167550" stroke="#153c31" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <p v-if="season.active" class="eyebrow greeting">
+        <svg v-if="season.active === 'halloween'" viewBox="0 0 42 34" aria-hidden="true"
+          stroke="#342039" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M18 11Q21 5 14 3L21 1Q26 4 23 11" fill="#83924a" />
+          <path d="M20 8C30 3 42 11 39 24Q36 33 21 32Q4 34 2 22C0 12 10 4 20 8Z" fill="#ff922f" />
+          <path d="M13 11Q7 20 14 28M29 11Q35 20 28 28M21 12V29" stroke="#de5e17" />
+          <path fill="#40263b" d="M9 19L13 14L17 19ZM24 19L29 14L32 19ZM11 23L17 24V26H21V24L30 23Q22 33 11 23Z" />
+          <path d="M6 16L8 13M26 10L28 11" stroke="#ffe595" />
+        </svg>
+        <svg v-else viewBox="0 0 46 32" aria-hidden="true" fill="#167550" stroke="#153c31" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 23Q15 17 10 23Q9 15 2 15Q6 10 2 4Q9 8 14 4Q14 12 21 11Q17 17 22 23ZM24 19Q30 12 26 8Q32 10 37 2Q37 10 44 10Q37 14 39 19Q32 16 32 23Z" />
           <path d="M8 10L22 22M35 10L26 20" fill="none" />
           <g fill="#e73540"><circle cx="20" cy="20" r="5" /><circle cx="28" cy="20" r="5" /><circle cx="24" cy="26" r="5" /></g>
           <path d="M18 19l1-1m8 1 1-1m-6 7 1-1" stroke="#fff" />
         </svg>
-        {{ t('christmas.greeting') }}
+        {{ t(season.active + '.greeting') }}
       </p>
       <p v-else class="eyebrow">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
@@ -41,14 +49,16 @@ const lucky = ref<InstanceType<typeof SurpriseApp>>()
           {{ t('hero.cta') }} <ArrowDown :size="18" />
         </router-link>
         <button class="random" aria-haspopup="dialog" @click="lucky?.open()">
-          <template v-if="season.christmas"><Gift :size="20" />{{ t('christmas.gift') }}</template>
+          <template v-if="season.active">
+            <component :is="scenes[season.active].surpriseIcon" :size="20" />{{ t(season.active + '.gift') }}
+          </template>
           <template v-else><Dices :size="20" />{{ t('hero.random') }}</template>
         </button>
       </div>
     </div>
 
-    <div v-if="season.christmas" class="christmas-art">
-      <ChristmasStudio @gift="lucky?.open()" />
+    <div v-if="season.active" class="holiday-art" :class="season.active">
+      <component :is="scenes[season.active].studio" @treat="lucky?.open()" />
     </div>
     <div v-else class="scene">
       <img src="/images/studio.webp" :alt="t('hero.image')" width="1536" height="1024" fetchpriority="high" />
@@ -67,8 +77,8 @@ const lucky = ref<InstanceType<typeof SurpriseApp>>()
         <path d="m32 20 18-6-12 24 21-8" />
       </svg>
     </div>
-    <SnowBuddy v-if="season.christmas" class="buddy" />
-    <SurpriseApp ref="lucky" />
+    <SnowBuddy v-if="season.active === 'christmas'" class="buddy" />
+    <SurpriseApp ref="lucky" :key="season.active ?? 'default'" />
   </section>
 </template>
 
@@ -203,12 +213,13 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
   grid-template-columns: 51% 49%;
   padding-block: clamp(65px, 5.4vw, 88px) clamp(82px, 7.1vw, 118px);
 }
-.festive .greeting { color: var(--spruce); }
+.festive .greeting { color: var(--holiday-ink); }
 .festive .greeting svg { width: 34px; height: auto; animation: none; }
 .festive .greeting::after { content: ''; height: 1px; width: 34px; background-color: currentColor; opacity: .45; }
 .festive .random svg { color: var(--accent); }
 .festive .random:hover svg { transform: translateY(-3px) rotate(-12deg); }
-.christmas-art { width: 100%; aspect-ratio: 600 / 410; animation: rise .8s var(--ease) backwards; }
+.holiday-art { width: 100%; aspect-ratio: 600 / 410; animation: rise .8s var(--ease) backwards; }
+.holiday-art.halloween { aspect-ratio: 600 / 440; }
 .buddy { position: absolute; width: clamp(76px, 7.9vw, 110px); bottom: 3.2%; left: 37%; }
 @media (min-width: 941px) and (max-height: 850px) {
   .hero.festive { padding-block: 52px 82px; }
@@ -216,12 +227,15 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 @media (max-width: 940px) {
   .buddy { bottom: 2%; left: 38%; width: 70px; }
 }
+@media (min-width: 701px) and (max-width: 1120px) {
+  .hero:has(.halloween) { padding-bottom: 122px; }
+}
 @media (max-width: 700px) {
   .hero.festive { padding-block: 54px 64px; gap: 28px; }
   .festive .greeting { margin-bottom: 14px; }
   .festive .greeting svg { width: 29px; }
   .festive .greeting::after { display: none; }
-  .christmas-art { width: min(95%, 380px); }
+  .holiday-art { width: min(95%, 380px); }
   .buddy { left: 4%; bottom: 1%; width: clamp(54px, 16.8vw, 74px); }
 }
 </style>

@@ -1,0 +1,60 @@
+:root[data-holiday="halloween"] {
+  --paper: #fffaf4;
+  --surface: #fffcf7;
+  --soft: #f2e9f5;
+  --ink: #2d1d42;
+  --muted: #62536c;
+  --line: #e6dbe5;
+  --accent: #b9420b;
+  --holiday-ink: #643780;
+  --sky: #e6daf7;
+  --horizon: #ffe2bd;
+  --glint: #ffb341;
+  --elevation: 0 20px 64px -18px #3c195644, 0 2px 8px #3618420c;
+}
+
+:root.dark[data-holiday="halloween"] {
+  --paper: #191326;
+  --surface: #261c39;
+  --soft: #37294a;
+  --ink: #fff4dc;
+  --muted: #d2c5de;
+  --line: #433453;
+  --accent: #ffae56;
+  --holiday-ink: #dec2ff;
+  --sky: #211742;
+  --horizon: #6b4777;
+  --glint: #ffcd69;
+  --elevation: 0 20px 54px -20px #0e061ba8, 0 2px 8px #0002;
+}
+
+/* Small paper cut-outs above the app and journal cover illustrations. */
+[data-holiday="halloween"] .tile .art {
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cover) 80%, #ffd6c6);
+}
+.dark[data-holiday="halloween"] .tile .art {
+  background: color-mix(in srgb, var(--cover) 19%, #211339);
+}
+[data-holiday="halloween"] .tile .art::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: 20%;
+  max-width: 92px;
+  aspect-ratio: 1;
+  right: 0;
+  top: 0;
+  background: url('./assets/cobweb.svg') top right / contain no-repeat;
+  transform-origin: top right;
+  transition: transform .44s var(--ease);
+}
+[data-holiday="halloween"] .tile:nth-child(3n+2) .art::after {
+  background-image: url('./assets/bats.svg');
+  top: 5%;
+  right: 3%;
+  transform-origin: center;
+}
+.dark[data-holiday="halloween"] .tile .art::after { filter: drop-shadow(0 0 1px #f6dbffbb); }
+[data-holiday="halloween"] .tile:hover .art::after { transform: scale(1.08); }
+[data-holiday="halloween"] .tile:nth-child(3n+2):hover .art::after { transform: translate(-12%, 6%) rotate(-13deg); }

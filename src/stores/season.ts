@@ -1,40 +1,49 @@
 import { computed, onScopeDispose, ref, watchEffect } from 'vue'
 import { defineStore } from 'pinia'
 
-/** Monday through Sunday containing December 25, in the visitor's local calendar. */
-export function isChristmasWeek(day: Date): boolean {
-  if (day.getMonth() !== 11) return false
-  const christmas = new Date(day.getFullYear(), 11, 25)
-  const monday = 25 - (christmas.getDay() + 6) % 7
-  return day.getDate() >= monday && day.getDate() < monday + 7
+export const holidays = ['christmas', 'halloween'] as const
+export type Holiday = typeof holidays[number]
+
+/** Local calendar dates, including weeks that span a month or a DST change. */
+export function scheduledHoliday(day: Date): Holiday | null {
+  const year = day.getFullYear()
+  function inWeek(month: number, date: number) {
+    const weekday = new Date(year, month - 1, date).getDay()
+    const monday = date - (weekday + 6) % 7
+    return day >= new Date(year, month - 1, monday) && day < new Date(year, month - 1, monday + 7)
+  }
+  if (inWeek(10, 31)) return 'halloween'
+  if (inWeek(12, 25)) return 'christmas'
+  return null
 }
 
 export const useSeasonStore = defineStore('season', () => {
-  const scheduled = ref(isChristmasWeek(new Date()))
-  // An explicit preview follows in-app navigation, never overwrites the saved appearance.
-  const preview = new URLSearchParams(location.search).get('holiday') === 'christmas'
-  const override = ref<boolean | null>(preview ? true : null)
-  const christmas = computed(() => override.value ?? scheduled.value)
-  const snowing = ref(true)
+  const scheduled = ref(scheduledHoliday(new Date()))
+  // undefined follows the calendar. null turns off a currently scheduled theme.
+  const preview = new URLSearchParams(location.search).get('holiday')
+  const override = ref<Holiday | null | undefined>(holidays.find(id => id === preview))
+  const active = computed(() => override.value === undefined ? scheduled.value : override.value)
+  const effects = ref(true)
   let midnight: number
 
   function refresh() {
     window.clearTimeout(midnight)
     const now = new Date()
-    const active = isChristmasWeek(now)
-    if (scheduled.value !== active) override.value = null
-    scheduled.value = active
+    const current = scheduledHoliday(now)
+    if (scheduled.value !== current) override.value = undefined
+    scheduled.value = current
     const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
     midnight = window.setTimeout(refresh, tomorrow.getTime() - now.getTime())
   }
 
-  function toggleChristmas() {
-    override.value = christmas.value === scheduled.value ? !scheduled.value : null
+  function toggle(holiday: Holiday) {
+    if (active.value !== holiday) override.value = holiday
+    else override.value = scheduled.value === holiday ? null : undefined
   }
 
   watchEffect(() => {
     const root = document.documentElement
-    if (christmas.value) root.dataset.holiday = 'christmas'
+    if (active.value) root.dataset.holiday = active.value
     else delete root.dataset.holiday
   })
 
@@ -48,5 +57,5 @@ export const useSeasonStore = defineStore('season', () => {
     delete document.documentElement.dataset.holiday
   })
 
-  return { scheduled, christmas, snowing, toggleChristmas }
+  return { scheduled, active, effects, toggle }
 })

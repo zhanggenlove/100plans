@@ -47,15 +47,21 @@ git push origin main
 
 应用集、搜索和详情页的翻页顺序共用 `src/data/products.ts` 导出的 `products`。已发布应用中，`featured` 列出的项目排在最前，其余按源数据顺序排列。标为 `coming-soon` 的应用排在最后，且不会出现在随机推荐中。
 
-### 圣诞主题
+### 节日主题
 
-每年按访客当地时间，在 12 月 25 日所在周的周一零点开启，次周一零点恢复。网页跨夜打开或从后台返回时也会重新检查日期。浅色、深色和跟随系统的偏好独立保留。
+按访客当地时间，在节日所在周的周一零点开启，次周一零点恢复。网页跨夜打开或从后台返回时也会重新检查日期。浅色、深色和跟随系统的偏好独立保留。
 
-开发时可以访问 [圣诞预览](http://127.0.0.1:5173/zh?holiday=christmas)，或从导航栏的外观菜单切换。手动选择在站内跳转时保留，重新加载不带预览参数的网址或跨过节日边界后恢复自动判断。雪花按钮可以单独暂停飘雪。系统开启「减少动态效果」时会隐藏飘雪及其按钮。
+| 主题 | 日期 | 本地预览 | 配乐 |
+| --- | --- | --- | --- |
+| 万圣节 | 10 月 31 日 | [打开万圣节主题](http://127.0.0.1:5173/zh?holiday=halloween) | 《午夜猫须》原创器乐曲 |
+| 圣诞节 | 12 月 25 日 | [打开圣诞节主题](http://127.0.0.1:5173/zh?holiday=christmas) | 《铃儿响叮当》本站编曲，原曲由 James Lord Pierpont 于 1857 年发表 |
 
-右上角的音符按钮单独控制《铃儿响叮当》。首次点击才加载音频并开始循环播放，暂停后可从原处继续。站内跳转会保留进度，关闭圣诞主题时停止播放并释放音频。配乐文件 `src/assets/jingle-bells.mp3` 是为本站重新编排、合成的 64 秒器乐版，原曲为 James Lord Pierpont 于 1857 年发表的《Jingle Bells》。播放逻辑位于 `src/composables/useChristmasMusic.ts`。
+也可以从导航栏的外观菜单切换节日。手动选择在站内跳转时保留，重新加载不带预览参数的网址或跨过节日边界后恢复自动判断。星光和雪花按钮分别控制萤火虫与飘雪。系统开启「减少动态效果」时会隐藏这些效果及按钮。
 
-日期判断在 `src/stores/season.ts`，配色与卡片积雪在 `src/christmas.css`，插画和动效在 `src/components/christmas/`。运行 `node --import tsx --test tests/season.test.ts` 检查不同年份的起止边界。
+音符按钮单独控制配乐。首次点击才加载音频并循环播放，暂停后可从原处继续。站内跳转保留进度，切换或关闭节日主题时停止播放并释放音频。
+
+- 日期判断在 `src/stores/season.ts`，运行 `node --import tsx --test tests/season.test.ts` 检查不同年份的起止边界。
+- 插画和音轨入口在 `src/components/holiday/scenes.ts`，播放器逻辑在 `src/composables/useHolidayMusic.ts`。节日配色分别在 `src/halloween.css` 和 `src/christmas.css`。
 
 ---
 

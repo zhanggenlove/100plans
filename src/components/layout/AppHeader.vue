@@ -2,17 +2,17 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick, defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import { Menu, X, Search, Snowflake } from 'lucide-vue-next'
+import { Menu, X, Search } from 'lucide-vue-next'
 import { useSeasonStore } from '@/stores/season'
 import StudioLogo from './StudioLogo.vue'
 import HeaderOptions from '@/components/common/HeaderOptions.vue'
 import { openSearch } from '@/composables/useCommandPalette'
+import { scenes } from '@/components/holiday/scenes'
 
 const { t, locale } = useI18n()
-const ChristmasLights = defineAsyncComponent(() => import('@/components/christmas/ChristmasLights.vue'))
-const ChristmasMusic = defineAsyncComponent(() => import('@/components/christmas/ChristmasMusic.vue'))
+const HolidayMusic = defineAsyncComponent(() => import('@/components/holiday/HolidayMusic.vue'))
 const season = useSeasonStore()
-const snowTitle = computed(() => t(season.snowing ? 'christmas.pause' : 'christmas.resume'))
+const effectTitle = computed(() => t(season.active + (season.effects ? '.pause' : '.resume')))
 const route = useRoute()
 const mobileOpen = ref(false)
 const atCatalog = ref(false)
@@ -79,11 +79,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         </div>
       </nav>
       <div class="tools">
-        <ChristmasMusic v-if="season.christmas" />
-        <button v-if="season.christmas" type="button" class="tool snow-toggle" :class="{ off: !season.snowing }"
-          :title="snowTitle" :aria-label="snowTitle" @click="season.snowing = !season.snowing">
-          <Snowflake :size="19" aria-hidden="true" />
-        </button>
+        <template v-if="season.active">
+          <HolidayMusic :key="season.active" :holiday="season.active" />
+          <button type="button" class="tool effects-toggle"
+            :class="{ off: !season.effects, 'snow-toggle': season.active === 'christmas' }"
+            :title="effectTitle" :aria-label="effectTitle" @click="season.effects = !season.effects">
+            <component :is="scenes[season.active].effectIcon" :size="19" aria-hidden="true" />
+          </button>
+        </template>
         <button class="tool" :aria-label="t('search.placeholder')" :title="t('search.placeholder') + ' (⌘/Ctrl K)'"
           aria-keyshortcuts="Meta+k Control+k" @click="mobileOpen = false; openSearch()"><Search :size="20" /></button>
         <HeaderOptions type="theme" />
@@ -95,7 +98,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         </button>
       </div>
     </div>
-    <ChristmasLights v-if="season.christmas" class="garland" />
+    <component v-if="season.active" :is="scenes[season.active].garland" class="garland" />
     <button v-if="mobileOpen" class="scrim" :aria-label="t('search.close')" tabindex="-1" @click="closeMobile" />
   </header>
 </template>
@@ -151,6 +154,7 @@ nav a:hover { color: var(--accent); }
   height: 40px;
   min-width: 40px;
   padding-inline: 9px;
+  white-space: nowrap;
   border-radius: 50px;
   font-size: 13px;
   font-weight: 570;
@@ -160,9 +164,9 @@ nav a:hover { color: var(--accent); }
 .site-header .toggle, .settings, .scrim { display: none; }
 .garland { position: absolute; top: 100%; z-index: -1; transition: translate .4s var(--ease), opacity .32s; }
 .scrolled .garland, .expanded .garland { translate: 0 -85%; opacity: 0; }
-.site-header .snow-toggle { position: relative; color: var(--spruce); }
-.snow-toggle.off { color: var(--muted); }
-.snow-toggle.off::after {
+.site-header .effects-toggle { position: relative; color: var(--holiday-ink); }
+.effects-toggle.off { color: var(--muted); }
+.effects-toggle.off::after {
   content: '';
   position: absolute;
   width: 23px;
@@ -173,15 +177,15 @@ nav a:hover { color: var(--accent); }
   transform: rotate(45deg);
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-header .snow-toggle { display: none; }
+  .site-header .effects-toggle { display: none; }
 }
 @media (min-width: 761px) and (max-width: 960px) {
-  .tools:has(.snow-toggle) { gap: 0; }
-  .tools:has(.snow-toggle) .divider { margin-inline: 3px; }
-  .bar:has(.snow-toggle) nav { gap: 18px; }
+  .tools:has(.effects-toggle) { gap: 0; }
+  .tools:has(.effects-toggle) .divider { margin-inline: 3px; }
+  .bar:has(.effects-toggle) nav { gap: 18px; }
 }
 @media (max-width: 340px) {
-  .bar:has(.snow-toggle) .wordmark { font-size: 20px; }
+  .bar:has(.effects-toggle) .wordmark { font-size: 20px; }
 }
 @media (max-width: 760px) {
   :global(html:has(.site-header.expanded)) { overflow: hidden; }

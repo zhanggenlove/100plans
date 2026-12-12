@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, defineAsyncComponent, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowUpRight, Dices, Gift, X } from 'lucide-vue-next'
+import { ArrowUpRight, Dices, X } from 'lucide-vue-next'
 import { useProductList } from '@/composables/useProduct'
 import { useSeasonStore } from '@/stores/season'
+import { scenes } from '@/components/holiday/scenes'
 
+const CandyBowl = defineAsyncComponent(() => import('@/components/halloween/CandyBowl.vue'))
 const season = useSeasonStore()
 const { locale, t } = useI18n()
 const { products } = useProductList()
@@ -12,39 +14,68 @@ const modal = ref<HTMLDialogElement>()
 const featured = computed(() => products.value.filter(p => p.status === 'released'))
 const index = ref(-1)
 const app = computed(() => featured.value[index.value])
+const candies = ref<number[]>([])
+const label = computed(() => {
+  if (candies.value.length) return t('halloween.choose')
+  return t(season.active ? season.active + '.recommendation' : 'hero.random')
+})
+
+async function choose(flavor: number) {
+  const picked = candies.value[flavor]
+  if (picked === undefined) return
+  index.value = picked
+  candies.value = []
+  await nextTick()
+  modal.value?.querySelector('a')?.focus({ preventScroll: true })
+}
 function roll() {
-  const count = featured.value.length
-  index.value = (index.value + 1 + Math.floor(Math.random() * (count - 1))) % count
+  // Deal without replacement so each sweet contains a different app.
+  const pool = featured.value.map((_, i) => i).filter(i => i !== index.value)
+  const draw = () => pool.splice(Math.floor(Math.random() * pool.length), 1)
+  if (season.active === 'halloween' && pool.length >= 3) {
+    candies.value = [...draw(), ...draw(), ...draw()]
+  } else {
+    index.value = draw()[0] ?? 0
+  }
 }
 async function open() {
-  index.value = Math.floor(Math.random() * featured.value.length)
+  roll()
   await nextTick()
   modal.value?.showModal()
+}
+function reset() {
+  index.value = -1
+  candies.value = []
 }
 defineExpose({ open })
 </script>
 
 <template>
   <Teleport to="body">
-    <dialog ref="modal" :class="{ wrapped: season.christmas }"
-      :aria-label="t(season.christmas ? 'christmas.recommendation' : 'hero.random')" @click.self="modal?.close()" @close="index = -1">
-      <div v-if="app" class="pick">
+    <dialog ref="modal" :class="[{ wrapped: season.active }, season.active]"
+      :aria-label="label" @click.self="modal?.close()" @close="reset">
+      <div v-if="app || candies.length" class="pick">
         <button type="button" class="close" :aria-label="t('search.close')" @click="modal?.close()"><X :size="19" /></button>
-        <div v-if="season.christmas" class="greeting">{{ t('christmas.recommendation') }}</div>
-        <div :key="app.slug" class="result" aria-live="polite">
-          <div v-if="season.christmas" class="burst" aria-hidden="true">
-            <i v-for="n in 16" :key="n" :style="{ '--n': n }" />
+        <CandyBowl v-if="candies.length" @choose="choose" />
+        <template v-else-if="app">
+          <div v-if="season.active" class="greeting">{{ label }}</div>
+          <div :key="app.slug" class="result" aria-live="polite">
+            <div v-if="season.active" class="burst" aria-hidden="true">
+              <i v-for="n in 16" :key="n" :style="{ '--n': n }" />
+            </div>
+            <img class="app-icon" width="94" height="94" :src="app.icon" alt="" />
+            <p>{{ app.platforms.join(' · ') }}</p>
+            <h2>{{ app.name }}</h2>
+            <span>{{ app.subtitle }}</span>
           </div>
-          <img class="app-icon" width="94" height="94" :src="app.icon" alt="" />
-          <p>{{ app.platforms.join(' · ') }}</p>
-          <h2>{{ app.name }}</h2>
-          <span>{{ app.subtitle }}</span>
-        </div>
-        <router-link :to="'/' + locale + '/app/' + app.slug" @click="modal?.close()">{{ t('hero.view') }}<ArrowUpRight :size="18" /></router-link>
-        <button type="button" class="roll" autofocus @click="roll">
-          <template v-if="season.christmas"><Gift :size="19" />{{ t('christmas.again') }}</template>
-          <template v-else><Dices :size="19" />{{ t('hero.again') }}</template>
-        </button>
+          <router-link :to="'/' + locale + '/app/' + app.slug" @click="modal?.close()">{{ t('hero.view') }}<ArrowUpRight :size="18" /></router-link>
+          <button type="button" class="roll" autofocus @click="roll">
+            <template v-if="season.active">
+              <component :is="scenes[season.active].surpriseIcon" :size="19" />{{ t(season.active + '.again') }}
+            </template>
+            <template v-else><Dices :size="19" />{{ t('hero.again') }}</template>
+          </button>
+        </template>
       </div>
     </dialog>
   </Teleport>
@@ -72,7 +103,10 @@ button:hover { color: var(--accent); }
   padding-top: 24px;
 }
 .wrapped .close { z-index: 1; }
-.greeting { color: var(--spruce); font-size: 14px; font-weight: 600; margin-bottom: 32px; }
+.halloween .pick {
+  border-image-source: repeating-linear-gradient(115deg, #fc9134 0 10px, #ffdb85 10px 16px, #663d89 16px 26px, #ffd895 26px 32px);
+}
+.greeting { color: var(--holiday-ink); font-size: 14px; font-weight: 600; margin-bottom: 32px; }
 .wrapped .result { position: relative; }
 .wrapped .app-icon { animation: unwrap .7s var(--ease); }
 .burst {
@@ -90,7 +124,7 @@ button:hover { color: var(--accent); }
   rotate: calc(22.5deg * var(--n));
   opacity: 0;
 }
-.burst i:nth-child(3n) { background: var(--spruce); }
+.burst i:nth-child(3n) { background: var(--holiday-ink); }
 .burst i:nth-child(3n + 1) { background: var(--glint); border-radius: 50%; height: 6px; }
 @media (prefers-reduced-motion: no-preference) {
   .burst i { animation: burst .92s var(--ease) both; }
