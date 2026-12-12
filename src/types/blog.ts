@@ -8,6 +8,7 @@ export interface BlogPost {
   excerpt: LocalizedString
   content: LocalizedString
   date: string
+  updated?: string
   tags: string[]
   cover?: string
 }

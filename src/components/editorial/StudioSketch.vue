@@ -1,0 +1,94 @@
+<script setup lang="ts">
+defineProps<{ scene: 'desk' | 'post' | 'flight' }>()
+</script>
+
+<template>
+  <svg viewBox="0 0 340 218" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65" aria-hidden="true">
+    <g v-if="scene === 'desk'">
+      <path d="M22 83q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8ZM282 73v10m-5-5h10" stroke="var(--accent)" />
+      <path d="M306 108q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6ZM104 29v8m-4-4h8" />
+      <!-- Desk, lamp and stacked notebooks -->
+      <path d="M15 181.2Q163 180 319 181M28 186h13m5 0h10m113 0h79m16 0h38" />
+      <path d="M47 172 80 119 57 69M52 174 85 119 61 68" />
+      <circle cx="82" cy="119" r="5" fill="var(--paper)" />
+      <path d="M25 181c2-7 8-8 21-8s21 0 22 8z" fill="var(--ink)" />
+      <g transform="rotate(-29 70 57)">
+        <path d="M60 47v-8q7-5 15 0v8" />
+        <circle cx="68" cy="72" r="8" />
+        <path d="M41 71q4-26 26-26t27 26z" fill="var(--accent)" />
+        <path d="M50 64q3-8 9-11" stroke="var(--paper)" stroke-width="2.5" />
+      </g>
+      <path d="m91 90 4 6m5-13 7 5m-2-14 6 1" />
+      <path d="M118 181H71q-6-4 0-10h48m-7-1H74q3-5 0-10h38q9 4 0 10" fill="var(--paper)" />
+      <path d="M71 175h39m-22-9h22" stroke-width="1" />
+      <path d="M80 160q-3-7-2-18h20q1 12-3 18zM98 145c10-4 8 10 0 9" fill="var(--accent)" />
+      <path class="steam" d="M84 137c-6-7 6-7 0-14m7 12c-4-4 3-6 1-9" />
+
+      <!-- Compact computer with a little smile -->
+      <path d="M121 166h87v9h-87zM115 81q0-7 7-7h79q7 0 7 7v86h-93z" fill="var(--paper)" />
+      <path d="M202 74q12 0 21 4t10 11v74l-25 4V81q0-6-6-7z" fill="var(--soft)" />
+      <path v-for="n in 5" :key="n" :d="`M${210 + n * 3} 90v20`" stroke-width="1" />
+      <path d="M124 92q0-7 8-7 30-3 59 0 8 0 8 7v38q0 6-8 6-30 3-59 0-8 0-8-6z" fill="var(--ink)" />
+      <path d="M152 102v7m18-7v7m-18 6v3h4v3h10v-3h4v-3" stroke-linecap="butt" stroke-width="3" stroke="var(--paper)" />
+      <path d="M167 148h29m-7 6h7" stroke-width="2.5" />
+      <circle cx="130" cy="150" r="3" fill="var(--accent)" stroke="none" />
+      <path d="M110 178l12-7h86l9 7v3H110z" fill="var(--paper)" />
+      <path d="M121 177h83m-78-3h72m-66-2-2 4m9-4-1 4m10-4v4m43-4 1 4" stroke-width="1" />
+
+      <!-- A cat behind the screen -->
+      <path d="M230 165q3-19 20-24c-5-4-9-10-8-20l-1-15 12 9q8-3 17-1l10-10v17q6 18-9 24 13 10 12 27c15 1 19-4 16-14s6-14 8 2q3 23-25 21h-61q-2-8 9-8z" fill="var(--ink)" />
+      <path d="M248 129q3-4 6 0m10 0q3-4 6 0m-14 5q3 4 6 0M259 165v15m-13-17-2 16m22-4q-3-4-7 0m-15 0q-5-4-8 1" stroke="var(--paper)" />
+      <path d="m246 132-11-2m10 5-9 2m39-5 11-3m-11 6 10 2" />
+      <path d="M249 144q12 5 23 0" stroke="var(--accent)" stroke-width="3" />
+      <circle cx="261" cy="149" r="3" fill="var(--accent)" stroke="none" />
+    </g>
+    <g v-if="scene === 'post'" transform="rotate(-7 171 117)">
+      <path d="M51 51q0 10 8 10-8 0-8 10 0-10-8-10 8 0 8-10ZM301 98v10m-5-5h10" stroke="var(--accent)" />
+      <!-- Envelope and a half-written letter -->
+      <path d="M61 96 159 29l98 66v91H61z" fill="var(--soft)" />
+      <path d="M61 96 159 29l98 66-98 58z" fill="var(--accent)" />
+      <path d="M83 48h153v129H83z" fill="var(--paper)" />
+      <path d="M106 70h50m-50 17h103m-103 12h98m-75 12h58" stroke-width="1.25" />
+      <path d="M61 96 168 155l89-60v91H61z" fill="var(--paper)" />
+      <path d="m61 186 87-57q11-8 22 0l87 57z" fill="var(--paper)" />
+      <path d="M67 191h198v-86m3 86h8m-152 6h73" stroke-width="1.1" />
+      <path d="M299 131h-22m16 8h-22m-245-8h19m-29 10h22m4 0h5" />
+      <path d="m166 145 1-4-3-3-4 1-2-3-4 2-3-1-3 4-3 2 1 3-2 4 4 2 1 4 5-1 3 2 3-3h4l1-4 3-2z" fill="var(--accent)" />
+      <path d="m152 147 3 3 6-7" stroke="var(--paper)" />
+    </g>
+    <g :transform="scene === 'flight' ? 'translate(-128 26) scale(1.4)' : ''">
+      <path v-if="scene === 'desk'" class="trail" d="M126 61c34-35 102-16 92 0s-42-12 29-16" />
+      <path v-else-if="scene === 'post'" class="trail" d="M178 74c18-24 59-5 44 4s-34-22 25-33" />
+      <path v-else class="trail" d="M116 94c56-55 127-11 94 12S154 66 247 45" />
+      <g class="plane">
+        <path d="m247 38 66-21-27 46-15-14-9 7 1-11z" fill="var(--accent)" />
+        <path d="m263 45 50-28-45 29-6 10" fill="var(--paper)" />
+        <path d="m268 46 3 3" />
+      </g>
+    </g>
+  </svg>
+</template>
+
+<style scoped>
+.trail {
+  stroke-width: 1.4;
+  stroke-dasharray: 4 5;
+  animation: draw 1.5s var(--ease) both;
+}
+.plane {
+  animation: launch 1.3s var(--ease) both;
+}
+.steam {
+  animation: steam 4s ease-in-out infinite;
+}
+@keyframes draw {
+  from { stroke-dashoffset: 80; opacity: 0; }
+}
+@keyframes launch {
+  from { transform: translate(-36px, 9px); opacity: 0; }
+}
+@keyframes steam {
+  0%, 100% { transform: translateY(2px); opacity: .4; }
+  50% { transform: translateY(-2px); opacity: .9; }
+}
+</style>

@@ -1,46 +1,64 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { Download, Globe, Clock } from 'lucide-vue-next'
+import { ArrowDownToLine, ArrowUpRight, Clock3 } from 'lucide-vue-next'
+import type { Product } from '@/types/product'
 
-defineProps<{
-  appStoreUrl?: string
-  gumroadUrl?: string
-  websiteUrl?: string
-  status: 'released' | 'coming-soon'
-  gradient: { from: string; to: string }
-}>()
-
+defineProps<Pick<Product, 'status' | 'appStoreUrl' | 'websiteUrl' | 'gumroadUrl'>>()
 const { t } = useI18n()
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-3">
-    <a
-      v-if="(appStoreUrl || gumroadUrl) && status === 'released'"
-      :href="gumroadUrl || appStoreUrl"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
-    >
-      <Download class="h-4 w-4" />
-      {{ t('product.download') }}
-    </a>
-    <a
-      v-if="websiteUrl"
-      :href="websiteUrl"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-6 py-2.5 text-sm font-medium text-slate-700 transition-all hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-    >
-      <Globe class="h-4 w-4" />
-      {{ t('product.visitWebsite') }}
-    </a>
-    <div
-      v-if="status === 'coming-soon' && !appStoreUrl && !gumroadUrl && !websiteUrl"
-      class="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-6 py-2.5 text-sm font-medium text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400"
-    >
-      <Clock class="h-4 w-4" />
+  <div class="actions">
+    <span v-if="status === 'coming-soon'" class="availability">
+      <Clock3 :size="17" aria-hidden="true" />
       {{ t('product.comingSoon') }}
-    </div>
+    </span>
+    <a
+      v-else-if="appStoreUrl || gumroadUrl"
+      :href="appStoreUrl || gumroadUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <ArrowDownToLine :size="17" aria-hidden="true" />
+      {{ appStoreUrl ? t('product.download') : 'Gumroad' }}
+    </a>
+    <a v-if="websiteUrl" :href="websiteUrl" target="_blank" rel="noopener noreferrer">
+      {{ t('product.visitWebsite') }}
+      <ArrowUpRight :size="17" aria-hidden="true" />
+    </a>
   </div>
 </template>
+
+<style scoped>
+.actions, .actions a, .availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.actions {
+  flex-wrap: wrap;
+  margin-top: 28px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.actions a {
+  padding: 14px 24px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 100px;
+  transition: transform .35s var(--ease), background-color .25s, color .25s;
+}
+.actions a:hover {
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--ink) 88%, var(--accent));
+}
+.actions a:active { transform: scale(.97); }
+.availability {
+  padding: 10px 0;
+  color: var(--ink);
+}
+.availability svg { color: var(--accent); }
+@media (max-width: 760px) {
+  .actions { margin-top: 18px; }
+}
+</style>

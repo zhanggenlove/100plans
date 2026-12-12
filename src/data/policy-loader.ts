@@ -23,8 +23,10 @@ const loaders: Record<string, () => Promise<ProductPolicy>> = {
   'seamroll': async () => (await import('./policies/seamroll')).seamrollPolicy,
 }
 
+export function hasPolicy(slug: string): boolean {
+  return Object.hasOwn(loaders, slug)
+}
+
 export async function loadPolicy(slug: string): Promise<ProductPolicy | null> {
-  const loader = loaders[slug]
-  if (!loader) return null
-  return loader()
+  return hasPolicy(slug) ? loaders[slug]() : null
 }

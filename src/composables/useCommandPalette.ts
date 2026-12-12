@@ -1,142 +1,135 @@
-import { ref, computed, watch, type Ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter, type Router } from 'vue-router'
+import { useRouter } from 'vue-router'
 import Fuse from 'fuse.js'
+import { postProducts } from '@/data/blog-meta'
 import { products } from '@/data/products'
-import type { Locale } from '@/types/product'
+import type { Locale, Platform } from '@/types/product'
+import type { BlogPost } from '@/types/blog'
 
-export interface SearchItem {
+interface SearchItem {
   id: string
   name: string
   subtitle: string
   icon?: string
-  type: 'product' | 'page'
+  platforms?: Platform[]
+  keywords: string[]
   path: string
 }
 
+const devices: Record<string, Platform> = {
+  iphone: 'iOS', ios: 'iOS', ipad: 'iPadOS', ipados: 'iPadOS',
+  mac: 'macOS', macos: 'macOS', web: 'Web',
+}
+
 const isOpen = ref(false)
-const query = ref('')
-const activeIndex = ref(0)
 
-let _resultsRef: Ref<SearchItem[]> | null = null
-let _router: Router | null = null
-
-function open() {
-  isOpen.value = true
-  query.value = ''
-  activeIndex.value = 0
+export function openSearch() {
+  if (!document.querySelector('dialog[open]')) isOpen.value = true
 }
-
-function close() {
-  isOpen.value = false
-  query.value = ''
-}
-
-function handleKeydown(e: KeyboardEvent) {
-  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-    e.preventDefault()
-    isOpen.value ? close() : open()
-    return
-  }
-
-  if (!isOpen.value) return
-
-  switch (e.key) {
-    case 'Escape':
-      e.preventDefault()
-      close()
-      break
-    case 'ArrowUp':
-      e.preventDefault()
-      activeIndex.value = Math.max(0, activeIndex.value - 1)
-      break
-    case 'ArrowDown':
-      e.preventDefault()
-      if (_resultsRef) {
-        activeIndex.value = Math.min(_resultsRef.value.length - 1, activeIndex.value + 1)
-      }
-      break
-    case 'Enter':
-      e.preventDefault()
-      if (_resultsRef && _router) {
-        const item = _resultsRef.value[activeIndex.value]
-        if (item) {
-          close()
-          _router.push(item.path)
-        }
-      }
-      break
-  }
-}
-
-let bound = false
 
 export function useCommandPalette() {
   const { locale, t } = useI18n()
   const router = useRouter()
-  _router = router
+  const query = ref('')
+  const activeIndex = ref(0)
+  const articles = shallowRef<BlogPost[]>([])
 
-  if (!bound) {
-    window.addEventListener('keydown', handleKeydown)
-    bound = true
-  }
-
-  const l = computed(() => locale.value as Locale)
-
-  const searchItems = computed<SearchItem[]>(() => {
-    const loc = l.value
-    const prefix = `/${loc}`
-
-    const productItems: SearchItem[] = products.map((p) => ({
-      id: p.id,
-      name: p.name,
-      subtitle: p.subtitle[loc],
-      icon: p.icon,
-      type: 'product',
-      path: `${prefix}/app/${p.slug}`,
-    }))
-
-    const pageItems: SearchItem[] = [
-      { id: 'page-home', name: t('nav.home'), subtitle: '100Plans', type: 'page', path: prefix || '/' },
-      { id: 'page-about', name: t('nav.about'), subtitle: t('about.philosophy'), type: 'page', path: `${prefix}/about` },
-      { id: 'page-blog', name: t('nav.blog'), subtitle: '100Plans', type: 'page', path: `${prefix}/blog` },
-      { id: 'page-privacy', name: t('footer.sitePrivacy'), subtitle: '100Plans', type: 'page', path: `${prefix}/privacy` },
-      { id: 'page-terms', name: t('footer.siteTerms'), subtitle: '100Plans', type: 'page', path: `${prefix}/terms` },
-    ]
-
-    return [...productItems, ...pageItems]
+  // Keep the multilingual journal out of the initial home page bundle.
+  watch(isOpen, async open => {
+    if (open && !articles.value.length) {
+      articles.value = (await import('@/data/blog')).blogPosts
+    }
   })
 
-  const fuse = computed(() => new Fuse(searchItems.value, {
+  const items = computed<SearchItem[]>(() => {
+    const language = locale.value as Locale
+    const home = '/' + language
+    const apps = products.map(app => ({
+      id: app.id,
+      name: app.name,
+      icon: app.icon,
+      subtitle: app.subtitle[language],
+      platforms: app.platforms,
+      keywords: [app.slug, ...Object.values(app.category), ...Object.values(app.subtitle)],
+      path: home + '/app/' + app.slug,
+    }))
+    const pages = [
+      ['home', 'nav.home', ''],
+      ['apps', 'home.title', '#products'],
+      ['about', 'nav.about', '/about'],
+      ['blog', 'nav.blog', '/blog'],
+      ['privacy', 'footer.sitePrivacy', '/privacy'],
+      ['terms', 'footer.siteTerms', '/terms'],
+    ].map(([id, key, path]) => ({
+      id: 'page-' + id,
+      name: t(key),
+      subtitle: '100Plans',
+      keywords: [id, ...(id === 'apps' ? [t('nav.products')] : [])],
+      path: home + path,
+    }))
+    const posts = articles.value.map(post => ({
+      id: 'post-' + post.slug,
+      name: post.title[language],
+      subtitle: [t('nav.blog'), ...postProducts(post).map(p => p.name)].join(' · '),
+      keywords: [...Object.values(post.title), ...Object.values(post.excerpt), ...post.tags],
+      path: home + '/blog/' + post.slug,
+    }))
+    return [...apps, ...pages, ...posts]
+  })
+
+  const index = computed(() => new Fuse(items.value, {
     keys: [
-      { name: 'name', weight: 2 },
-      { name: 'subtitle', weight: 1 },
+      { name: 'name', weight: 5 },
+      { name: 'subtitle', weight: 2 },
+      { name: 'platforms', weight: 2 },
+      { name: 'keywords', weight: 1 },
     ],
-    threshold: 0.35,
-    includeScore: true,
+    threshold: .28,
+    ignoreLocation: true,
   }))
 
-  const results = computed<SearchItem[]>(() => {
-    if (!query.value.trim()) return searchItems.value
-    return fuse.value.search(query.value).map((r) => r.item)
+  const results = computed<SearchItem[]>(previous => {
+    // Preserve the list height through the dialog's exit transition.
+    if (!isOpen.value) return previous ?? []
+    const term = query.value.normalize('NFKC').trim().toLowerCase()
+    if (!term) return items.value
+    // A device search should only offer compatible apps, even if a subtitle mentions it.
+    if (Object.hasOwn(devices, term)) {
+      return items.value.filter(item => item.platforms?.includes(devices[term]))
+    }
+    return index.value.search(term).map(match => match.item)
   })
 
-  _resultsRef = results
-
-  watch(query, () => { activeIndex.value = 0 })
+  function close() {
+    isOpen.value = false
+    query.value = ''
+    activeIndex.value = 0
+  }
 
   function select(item: SearchItem) {
     close()
     router.push(item.path)
   }
 
-  return {
-    isOpen,
-    query,
-    activeIndex,
-    results,
-    open,
-    close,
-    select,
+  function shortcut(event: KeyboardEvent) {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat) return
+    if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') return
+    const target = event.target
+    const editing = target instanceof HTMLElement && (target.isContentEditable || target.matches('input, textarea, select'))
+    if (!isOpen.value && (editing || document.querySelector('dialog[open]'))) return
+    event.preventDefault()
+    if (isOpen.value) close()
+    else openSearch()
   }
+
+  watch(query, () => { activeIndex.value = 0 })
+  watch(router.currentRoute, close)
+  onMounted(() => window.addEventListener('keydown', shortcut))
+  onBeforeUnmount(() => {
+    window.removeEventListener('keydown', shortcut)
+    close()
+  })
+
+  return { isOpen, query, activeIndex, results, close, select }
 }

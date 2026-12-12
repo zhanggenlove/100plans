@@ -1,124 +1,175 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import { Menu, X, Search } from 'lucide-vue-next'
-import LocaleSwitcher from '@/components/common/LocaleSwitcher.vue'
-import ThemeSwitcher from '@/components/common/ThemeSwitcher.vue'
-import { useCommandPalette } from '@/composables/useCommandPalette'
+import StudioLogo from './StudioLogo.vue'
+import HeaderOptions from '@/components/common/HeaderOptions.vue'
+import { openSearch } from '@/composables/useCommandPalette'
 
 const { t, locale } = useI18n()
-const scrolled = ref(false)
+const route = useRoute()
 const mobileOpen = ref(false)
-const { open: openSearch } = useCommandPalette()
-const isMac = typeof navigator !== 'undefined' && navigator.platform.toUpperCase().includes('MAC')
+const atCatalog = ref(false)
+const scrolled = ref(false)
+const menuButton = ref<HTMLButtonElement>()
+const header = ref<HTMLElement>()
+const navigation = ref<HTMLElement>()
+const links = computed(() => {
+  const root = '/' + locale.value
+  return [
+    { id: 'home', to: root, active: route.name === 'home' && !atCatalog.value },
+    { id: 'products', to: root + '#products', active: route.name === 'home' ? atCatalog.value : route.path.startsWith(root + '/app/') },
+    { id: 'blog', to: root + '/blog', active: route.name === 'blog' || route.name === 'blog-post' },
+    { id: 'about', to: root + '/about', active: route.name === 'about' },
+  ]
+})
 
 function onScroll() {
-  scrolled.value = window.scrollY > 10
+  scrolled.value = window.scrollY > 8
+  const section = document.getElementById('products')
+  atCatalog.value = !!section && section.getBoundingClientRect().top < (header.value?.offsetHeight ?? 0) + 48
 }
 
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+function closeMobile() {
+  if (!mobileOpen.value) return
+  mobileOpen.value = false
+  menuButton.value?.focus()
+}
+
+async function toggleMobile() {
+  if (mobileOpen.value) return closeMobile()
+  mobileOpen.value = true
+  await nextTick()
+  navigation.value?.querySelector('a')?.focus({ preventScroll: true })
+}
+
+watch(() => route.fullPath, () => {
+  mobileOpen.value = false
+  atCatalog.value = false
+}, { flush: 'post' })
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <header
-    role="banner"
-    class="fixed inset-x-0 top-0 z-50 transition-all duration-200"
-    :class="
-      scrolled
-        ? 'border-b border-slate-200/60 bg-white/80 backdrop-blur-xl dark:border-slate-800/60 dark:bg-[#0a0a0f]/80'
-        : 'bg-transparent'
-    "
-  >
-    <nav class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6" aria-label="Main navigation">
-      <router-link :to="`/${locale}`" class="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-        100Plans
-      </router-link>
-
-      <div class="hidden items-center gap-1 md:flex">
-        <router-link
-          :to="`/${locale}`"
-          class="rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-        >
-          {{ t('nav.home') }}
+  <header ref="header" :class="['site-header', { scrolled, expanded: mobileOpen }]" @keydown.esc="closeMobile">
+    <div class="wrap bar">
+      <StudioLogo @click="mobileOpen = false" />
+      <nav id="navigation" ref="navigation">
+        <router-link v-for="link of links" :key="link.id" :to="link.to"
+          :class="{ current: link.active }" :aria-current="link.active ? 'page' : 'false'"
+          @click="mobileOpen = false">
+          {{ t('nav.' + link.id) }}
+          <svg viewBox="0 0 46 6" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="currentColor" d="M1 3.7C13 .5 30 .05 45.1 2Q46.3 2.5 45 3.6C32.8 3 15 3.2 2 5.7Q-.4 5.8 1 3.7Z" />
+          </svg>
         </router-link>
-        <router-link
-          :to="`/${locale}/about`"
-          class="rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-        >
-          {{ t('nav.about') }}
-        </router-link>
-        <router-link
-          :to="`/${locale}/blog`"
-          class="rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-        >
-          {{ t('nav.blog') }}
-        </router-link>
-        <button
-          @click="openSearch"
-          class="ml-1 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1 text-[12px] text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-500 dark:hover:border-slate-600 dark:hover:text-slate-300"
-          aria-label="Search"
-        >
-          <Search class="h-3.5 w-3.5" />
-          <kbd class="font-sans text-[11px]">{{ isMac ? '⌘' : 'Ctrl+' }}K</kbd>
-        </button>
-        <div class="mx-1.5 h-4 w-px bg-slate-200 dark:bg-slate-800" />
-        <ThemeSwitcher />
-        <LocaleSwitcher />
-      </div>
-
-      <button
-        class="rounded-lg p-1.5 text-slate-500 md:hidden dark:text-slate-400"
-        aria-label="Toggle mobile menu"
-        :aria-expanded="mobileOpen"
-        @click="mobileOpen = !mobileOpen"
-      >
-        <Menu v-if="!mobileOpen" class="h-5 w-5" />
-        <X v-else class="h-5 w-5" />
-      </button>
-    </nav>
-
-    <Transition
-      enter-active-class="transition duration-150 ease-out"
-      enter-from-class="-translate-y-1 opacity-0"
-      enter-to-class="translate-y-0 opacity-100"
-      leave-active-class="transition duration-100 ease-in"
-      leave-from-class="translate-y-0 opacity-100"
-      leave-to-class="-translate-y-1 opacity-0"
-    >
-      <div
-        v-if="mobileOpen"
-        class="border-b border-slate-200/60 bg-white/95 px-6 pb-4 backdrop-blur-xl md:hidden dark:border-slate-800/60 dark:bg-[#0a0a0f]/95"
-      >
-        <div class="flex flex-col gap-0.5">
-          <router-link
-            :to="`/${locale}`"
-            class="rounded-lg px-3 py-2 text-sm text-slate-600 dark:text-slate-400"
-            @click="mobileOpen = false"
-          >
-            {{ t('nav.home') }}
-          </router-link>
-          <router-link
-            :to="`/${locale}/about`"
-            class="rounded-lg px-3 py-2 text-sm text-slate-600 dark:text-slate-400"
-            @click="mobileOpen = false"
-          >
-            {{ t('nav.about') }}
-          </router-link>
-          <router-link
-            :to="`/${locale}/blog`"
-            class="rounded-lg px-3 py-2 text-sm text-slate-600 dark:text-slate-400"
-            @click="mobileOpen = false"
-          >
-            {{ t('nav.blog') }}
-          </router-link>
-          <div class="my-1 h-px bg-slate-100 dark:bg-slate-800" />
-          <div class="flex items-center gap-2 px-3 py-1">
-            <ThemeSwitcher />
-            <LocaleSwitcher />
-          </div>
+        <div class="settings">
+          <HeaderOptions type="language" />
+          <HeaderOptions type="theme" />
         </div>
+      </nav>
+      <div class="tools">
+        <button class="tool" :aria-label="t('search.placeholder')" :title="t('search.placeholder') + ' (⌘/Ctrl K)'"
+          aria-keyshortcuts="Meta+k Control+k" @click="mobileOpen = false; openSearch()"><Search :size="20" /></button>
+        <HeaderOptions type="theme" />
+        <span class="divider" />
+        <HeaderOptions type="language" />
+        <button ref="menuButton" class="tool toggle" :aria-label="t('nav.menu')" aria-controls="navigation"
+          :aria-expanded="mobileOpen" @click="toggleMobile">
+          <X v-if="mobileOpen" :size="23" /><Menu v-else :size="23" />
+        </button>
       </div>
-    </Transition>
+    </div>
+    <button v-if="mobileOpen" class="scrim" :aria-label="t('search.close')" tabindex="-1" @click="closeMobile" />
   </header>
 </template>
+
+<style scoped>
+.site-header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  height: var(--header-height);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  transition: background-color .32s, border-color .32s;
+}
+.site-header.scrolled:not(.expanded) {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(18px);
+}
+.bar { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.wordmark { justify-self: start; }
+nav { display: flex; align-items: center; gap: clamp(22px, 3.1vw, 46px); }
+nav a {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  font-size: 15px;
+  font-weight: 530;
+  padding: 10px 0;
+  letter-spacing: -.015em;
+  transition: color .18s;
+}
+nav a svg {
+  position: absolute;
+  bottom: 2px;
+  width: calc(100% + 5px);
+  height: 5px;
+  color: var(--accent);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .32s var(--ease);
+}
+nav a.current svg { clip-path: inset(0); }
+nav a:hover { color: var(--accent); }
+.tools { display: flex; justify-self: end; align-items: center; gap: 4px; margin-right: -9px; }
+.divider { height: 18px; width: 1px; background-color: var(--line); margin-inline: 8px; }
+.site-header :deep(.tool) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  min-width: 40px;
+  padding-inline: 9px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 570;
+  transition: background-color .24s;
+}
+.site-header :deep(.tool:hover), .site-header :deep(.tool[aria-expanded=true]) { background: var(--soft); }
+.site-header .toggle, .settings, .scrim { display: none; }
+@media (max-width: 760px) {
+  :global(html:has(.site-header.expanded)) { overflow: hidden; }
+  .bar { display: flex; justify-content: space-between; }
+  .site-header .toggle { display: flex; }
+  .tools { gap: 0; }
+  .tools > :deep(.options), .divider { display: none; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--gutter) 22px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    z-index: 1;
+    animation: expand .32s var(--ease);
+  }
+  .expanded nav { display: flex; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
+  nav a { justify-content: start; min-height: 50px; font-size: 18px; }
+  nav a.current { color: var(--accent); }
+  nav a svg { display: none; }
+  .settings { display: flex; justify-content: end; border-top: 1px solid var(--line); padding-top: 12px; gap: 8px; }
+  .scrim { display: block; position: fixed; inset: var(--header-height) 0 0; background: #17130f52; }
+}
+@keyframes expand { from { opacity: 0; transform: translateY(-8px); } }
+</style>

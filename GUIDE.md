@@ -6,7 +6,8 @@
 src/
 ├── data/              # 数据源（产品、博客、政策）
 │   ├── products.ts    # 所有产品数据
-│   ├── blog.ts        # 所有博客文章
+│   ├── blog.ts        # 博客目录和阅读顺序
+│   ├── posts/         # 每篇文章的中英日三语正文
 │   ├── policies/      # 各产品的隐私协议和服务条款
 │   ├── policy-loader.ts   # 政策懒加载器
 │   └── site-legal.ts  # 网站自身的隐私政策和使用条款
@@ -18,7 +19,8 @@ src/
 └── router/            # 路由配置
 scripts/
 ├── fetch-appstore.ts  # 构建时拉取 App Store 数据
-└── generate-og.ts     # 构建时生成 OG 社交分享图
+├── generate-og.ts     # 产品和三语文章的 OG 分享图
+└── generate-route-pages.ts  # 为各语言的路由生成静态 HTML
 ```
 
 ## 部署流程
@@ -37,7 +39,13 @@ git push origin main
 
 构建过程会自动执行：
 1. `prebuild`: 从 iTunes API 拉取 App Store 评分/版本/评论，生成 OG 图片
-2. `build`: TypeScript 检查 + Vite 打包
+2. `build` 检查 TypeScript 类型，使用 Vite 打包，随后生成各路由的静态入口
+
+## 视觉与交互
+
+全站颜色、深色主题、内容宽度和动效缓动曲线在 `src/style.css` 中维护。字体随构建打包。首页的[插画生成记录](docs/studio-illustration.md)包含原始提示词和动效图层说明。
+
+应用集、搜索和详情页的翻页顺序共用 `src/data/products.ts` 导出的 `products`。已发布应用中，`featured` 列出的项目排在最前，其余按源数据顺序排列。标为 `coming-soon` 的应用排在最后，且不会出现在随机推荐中。
 
 ---
 
@@ -52,7 +60,7 @@ git push origin main
 
 ### 步骤 2：在 `src/data/products.ts` 添加产品
 
-在 `products` 数组末尾添加一个新对象：
+在 `catalog` 数组中添加一个新对象。
 
 ```typescript
 {
@@ -75,7 +83,6 @@ git push origin main
   status: 'released',         // 'released' 或 'coming-soon'
   appStoreUrl: 'https://apps.apple.com/...',   // 可选
   websiteUrl: 'https://...',                   // 可选，Web 产品用
-  gradient: { from: 'blue-500', to: 'cyan-500' }, // TailwindCSS 颜色
   screenshots: [
     { url: 'https://...screenshot.jpg', type: 'iphone' },
     // type: 'iphone' | 'ipad' | 'mac' | 'web'
@@ -159,12 +166,12 @@ const APP_NAMES: Record<string, string> = {
 }
 ```
 
-### 步骤 5：更新 OG 图片配置
+### 步骤 5（可选）：定制应用集插图
 
-编辑 `scripts/generate-og.ts`，在 `PRODUCTS` 数组中添加：
+在 `src/components/home/CoverArt.vue` 的 `covers` 中配置底色、线条色和左右两幅线稿。未配置的产品会显示默认插图。分享图由 `scripts/generate-og.ts` 自动生成。
 
 ```typescript
-{ slug: 'your-app', name: 'Your App', subtitle: 'Your subtitle', gradient: ['#3b82f6', '#06b6d4'] },
+'your-app': ['#f9e4d4', '#bb5c2f', 'pencil', 'notes'],
 ```
 
 ### 步骤 6（可选）：更新 Cmd+K 搜索
@@ -187,13 +194,15 @@ git push
 
 ## 二、新增博客文章
 
-编辑 `src/data/blog.ts`，在数组**开头**添加新文章：
+在 `src/data/posts/` 新建一个 TypeScript 文件。每篇文章用一个稳定的英文 slug，三种语言共用。下面是最小示例。
 
 ```typescript
-{
-  slug: 'my-new-post',            // URL 标识，如 /zh/blog/my-new-post
-  date: '2026-04-01',             // ISO 日期，用于排序
-  tags: ['announcement', 'dev'],  // 标签，用于博客列表筛选
+import type { BlogPost } from '../../types/blog'
+
+export default {
+  slug: 'my-new-post',
+  date: '2026-12-12',
+  tags: ['guide', 'ichigo-notes'],
   title: {
     en: 'My New Blog Post',
     zh: '我的新博客文章',
@@ -205,31 +214,19 @@ git push
     ja: '概要...',
   },
   content: {
-    en: `# My New Blog Post
-
-Write your **Markdown** content here.
-
-- Supports all standard Markdown syntax
-- Images: ![alt](url)
-- Code blocks with syntax highlighting
-- Links, lists, tables, etc.
-`,
-    zh: `# 我的新博客文章
-
-在这里写 **Markdown** 内容。
-`,
-    ja: `# 新しいブログ記事
-
-ここに **Markdown** コンテンツを書きます。
-`,
+    en: 'Write your **Markdown** content here.',
+    zh: '在这里写 **Markdown** 内容。',
+    ja: 'ここに **Markdown** コンテンツを書きます。',
   },
-},
+} satisfies BlogPost
 ```
 
-> 文件末尾有 `.sort()` 按日期倒序排列，所以添加位置不影响显示顺序。  
-> 博客路由和搜索功能**会自动包含新文章，无需额外配置**。
+在 `src/data/blog.ts` 中导入新文章，放入 `blogPosts` 数组。数组决定列表、上一篇和下一篇的顺序。日期使用真实发布日期。
 
-提交推送即可上线。
+- 主题可选 `guide`、`practice`、`design`、`development` 和 `announcement`。后面按顺序填写关联产品的 slug。第一个产品提供封面图标。
+- 页面会用 `title` 生成唯一的一级标题，正文小节从 `##` 开始。站内链接应使用对应语言的路径，例如 `/zh/app/ichigo-notes`。
+- 截图单独成段，例如 `![搜索栏内输入 @todo](/images/screenshots/ichigo-notes/iphone-04.jpg "搜索待办并跳回原始笔记。")`。连续两张截图之间空一行即可并排显示，每种语言都要写替代文字和图注。
+- 站内搜索自动收录标题、摘要和标签。`npm run build` 生成三语静态正文、结构化数据和 `public/og/blog/<语言>/<slug>.png`，并将博客网址加到 `dist/sitemap.xml`。博客无需手动修改 `public/sitemap.xml`。
 
 ---
 
@@ -333,7 +330,7 @@ npm run preview
 - [ ] `src/data/policies/index.ts` — 导出新政策
 - [ ] `src/data/policy-loader.ts` — 注册懒加载
 - [ ] `scripts/fetch-appstore.ts` — App Store 产品注册 ID
-- [ ] `scripts/generate-og.ts` — OG 图片配置
+- [ ] 核对应用集插图与构建生成的 `public/og/<slug>.png`
 - [ ] `public/sitemap.xml` — 添加新 URL
 - [ ] `src/components/product/FeatureSection.vue` — 新 Lucide 图标（如有）
 - [ ] `git push` — 自动构建部署

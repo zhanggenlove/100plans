@@ -1,6 +1,6 @@
 import type { Product } from '@/types/product'
 
-export const products: Product[] = [
+const catalog: Product[] = [
   {
     id: 'invoice-opus',
     slug: 'invoice-opus',
@@ -20,7 +20,6 @@ export const products: Product[] = [
     category: { en: 'Business', zh: '商务', ja: 'ビジネス' },
     status: 'coming-soon',
     appStoreUrl: 'https://apps.apple.com/app/id6845916576',
-    gradient: { from: 'orange-500', to: 'amber-400' },
     screenshots: [
       { url: '/images/screenshots/invoice-opus/iphone-01.jpg', type: 'iphone' },
       { url: '/images/screenshots/invoice-opus/iphone-02.jpg', type: 'iphone' },
@@ -135,7 +134,6 @@ export const products: Product[] = [
     category: { en: 'Lifestyle', zh: '生活', ja: 'ライフスタイル' },
     status: 'coming-soon',
     appStoreUrl: 'https://apps.apple.com/app/id6841767851',
-    gradient: { from: 'orange-500', to: 'rose-500' },
     screenshots: [
       { url: '/images/screenshots/soonie-days/iphone-01.jpg', type: 'iphone' },
       { url: '/images/screenshots/soonie-days/iphone-02.jpg', type: 'iphone' },
@@ -244,7 +242,6 @@ export const products: Product[] = [
     category: { en: 'Photo & Video', zh: '摄影与录像', ja: '写真/ビデオ' },
     status: 'coming-soon',
     appStoreUrl: 'https://apps.apple.com/app/id6839971271',
-    gradient: { from: 'orange-500', to: 'orange-700' },
     screenshots: [
       { url: '/images/screenshots/seamroll/iphone-01.jpg', type: 'iphone' },
       { url: '/images/screenshots/seamroll/iphone-02.jpg', type: 'iphone' },
@@ -334,7 +331,6 @@ export const products: Product[] = [
     category: { en: 'Social Networking', zh: '社交', ja: 'ソーシャルネットワーキング' },
     status: 'coming-soon',
     appStoreUrl: 'https://apps.apple.com/app/id6837737233',
-    gradient: { from: 'emerald-500', to: 'green-600' },
     screenshots: [
       { url: '/images/screenshots/blechat/iphone-01.jpg', type: 'iphone' },
       { url: '/images/screenshots/blechat/iphone-02.jpg', type: 'iphone' },
@@ -420,7 +416,6 @@ export const products: Product[] = [
     category: { en: 'Productivity', zh: '效率', ja: '仕事効率化' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id6836618066',
-    gradient: { from: 'orange-500', to: 'rose-500' },
     screenshots: [
       { url: '/images/screenshots/ichigo-notes/iphone-01.jpg', type: 'iphone' },
       { url: '/images/screenshots/ichigo-notes/iphone-02.jpg', type: 'iphone' },
@@ -509,7 +504,6 @@ export const products: Product[] = [
     category: { en: 'Utilities', zh: '工具', ja: 'ユーティリティ' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/cn/app/%E7%A6%85%E6%89%89-%E9%AB%98%E6%B8%85%E5%8A%A8%E6%80%81%E6%A1%8C%E9%9D%A2%E5%A3%81%E7%BA%B8-4000-%E5%8A%A8%E6%80%814k%E9%AB%98%E6%B8%85/id6458101439?mt=12',
-    gradient: { from: 'violet-500', to: 'purple-600' },
     screenshots: [
       { url: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/f0/fd/34/f0fd345d-6947-ac74-c1f2-b475efc328ee/d3b403a5-f54f-4e14-9d3f-f28a5b1148a6_screenshot1.png/800x500bb.jpg', type: 'mac' },
       { url: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/f1/38/22/f1382205-fa99-ac39-385e-0b3344991852/04a6a597-e87e-4aff-a88e-37795b85deaa_screenshot2.png/800x500bb.jpg', type: 'mac' },
@@ -585,7 +579,6 @@ export const products: Product[] = [
     category: { en: 'Finance', zh: '财务', ja: 'ファイナンス' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/cn/app/coin-focus/id6759708256',
-    gradient: { from: 'emerald-500', to: 'teal-500' },
     screenshots: [
       { url: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/89/6e/0c/896e0c92-2baa-ffd7-5a95-f79ba672ca01/iPhone_17_Pro_Max-01_Home.png/460x998bb.webp', type: 'iphone' },
       { url: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/ba/a5/08baa54f-bbcb-3cc9-d467-19ed8d94d7f8/iPhone_17_Pro_Max-02_Statistics.png/460x998bb.webp', type: 'iphone' },
@@ -665,7 +658,6 @@ export const products: Product[] = [
     category: { en: 'Utilities', zh: '工具', ja: 'ユーティリティ' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id6834998790',
-    gradient: { from: 'pink-500', to: 'rose-600' },
     screenshots: [
       { url: '/images/screenshots/unzipgo-pro/iphone-01.jpg', type: 'iphone' },
       { url: '/images/screenshots/unzipgo-pro/iphone-02.jpg', type: 'iphone' },
@@ -753,7 +745,6 @@ export const products: Product[] = [
     category: { en: 'Finance', zh: '财务', ja: 'ファイナンス' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/cn/app/id6812290303',
-    gradient: { from: 'teal-400', to: 'emerald-600' },
     screenshots: [
       { url: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c6/25/d1/c625d18c-b320-5480-adb0-482781d54a0b/01_convert.png/460x998bb.webp', type: 'iphone' },
       { url: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cf/a6/88/cfa68873-4fae-9979-2546-ce4e6a639bb6/02_trends.png/460x998bb.webp', type: 'iphone' },
@@ -825,7 +816,6 @@ export const products: Product[] = [
     category: { en: 'Productivity', zh: '效率', ja: '仕事効率化' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/cn/app/moocat%E8%BE%93%E5%85%A5%E6%B3%95-%E4%B8%93%E5%B1%9E%E7%9A%84ai%E8%BE%93%E5%85%A5%E6%B3%95/id6477344294',
-    gradient: { from: 'pink-500', to: 'rose-500' },
     screenshots: [
       { url: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1e/c9/59/1ec95945-130f-1513-ff42-e4a71e6543fe/4047d757-8a9b-49fc-bc40-ed7fc1e027e3__U9996_U9875-1242x2208.png/460x0w.webp', type: 'iphone' },
       { url: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/33/fc/c0/33fcc0dc-64c6-d1e7-c961-19b694a87eff/39c99a1c-e8c0-47ff-84df-9cf205e841f8_02-1242x2208.png/460x0w.webp', type: 'iphone' },
@@ -906,7 +896,6 @@ export const products: Product[] = [
     category: { en: 'Productivity', zh: '效率', ja: '仕事効率化' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id1643396533',
-    gradient: { from: 'zinc-800', to: 'violet-500' },
     screenshots: [
       { url: '/images/screenshots/clipkey/iphone-01.jpg', type: 'iphone' },
       { url: '/images/screenshots/clipkey/iphone-02.jpg', type: 'iphone' },
@@ -1011,7 +1000,6 @@ export const products: Product[] = [
     category: { en: 'Productivity', zh: '效率', ja: '仕事効率化' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id6452550631',
-    gradient: { from: 'orange-400', to: 'rose-500' },
     screenshots: [
       { url: '/images/screenshots/opus-scanner/iphone-01.jpg', type: 'iphone' },
       { url: '/images/screenshots/opus-scanner/iphone-02.jpg', type: 'iphone' },
@@ -1114,13 +1102,12 @@ export const products: Product[] = [
       zh: '双重守护！Zzzappy 同时监测你的用眼时长和手臂输入负荷，基于 20-20-20 法则科学安排休息节奏。搭配会议智能暂停、个性化休息界面和健康数据看板，全方位守护你的视力与肢体健康。',
       ja: '目と腕のダブルガード！Zzzappyは画面使用時間と腕の入力負荷を同時に監視。20-20-20ルールで休憩を科学的にスケジュールし、会議中は自動で一時停止。RSIや腱鞘炎を予防しましょう。',
     },
-    icon: '/images/apps/zzzappy.png',
+    icon: '/images/apps/zzzappy-icon-hd.png',
     platforms: ['macOS'],
     category: { en: 'Health & Fitness', zh: '健康', ja: 'ヘルスケア' },
     status: 'released',
     gumroadUrl: 'https://zhanggenlove.gumroad.com/l/zzzappy',
     websiteUrl: 'https://zzzappy.app',
-    gradient: { from: 'orange-500', to: 'purple-500' },
     screenshots: [],
     features: [
       {
@@ -1191,7 +1178,6 @@ export const products: Product[] = [
     category: { en: 'Music', zh: '音乐', ja: 'ミュージック' },
     status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id6761005341',
-    gradient: { from: 'red-500', to: 'violet-600' },
     screenshots: [],
     features: [
       {
@@ -1255,7 +1241,6 @@ export const products: Product[] = [
     category: { en: 'Education', zh: '教育', ja: '教育' },
     status: 'released',
     websiteUrl: 'https://ankinext-ai.vercel.app/',
-    gradient: { from: 'pink-500', to: 'violet-500' },
     screenshots: [
       { url: '/images/screenshots/sakurago-web-01.png', type: 'web' },
     ],
@@ -1303,3 +1288,12 @@ export const products: Product[] = [
     },
   },
 ]
+
+// Keep the collection, product pager and search in the same browsing order.
+const featured = ['ichigo-notes', 'zzzappy', 'whatsrate']
+function position(product: Product) {
+  const rank = featured.indexOf(product.slug)
+  if (product.status === 'coming-soon') return featured.length + 1
+  return rank < 0 ? featured.length : rank
+}
+export const products = catalog.sort((a, b) => position(a) - position(b))

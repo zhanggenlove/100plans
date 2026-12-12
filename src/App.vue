@@ -7,17 +7,11 @@ import CommandPalette from '@/components/common/CommandPalette.vue'
 
 <template>
   <div class="flex min-h-screen flex-col">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-none">
-      Skip to content
-    </a>
+    <a href="#main-content" class="skip sr-only focus:not-sr-only">{{ $t('nav.skip') }}</a>
     <AppHeader />
-    <main id="main-content" class="flex-1 pt-16">
+    <main id="main-content" class="flex-1" tabindex="-1">
       <router-view v-slot="{ Component, route }">
-        <Transition
-          name="page"
-          mode="out-in"
-          appear
-        >
+        <Transition name="page">
           <component :is="Component" :key="route.path" />
         </Transition>
       </router-view>
@@ -29,18 +23,17 @@ import CommandPalette from '@/components/common/CommandPalette.vue'
 </template>
 
 <style>
-.page-enter-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+#main-content { padding-top: var(--header-height); outline: 0; }
+.skip:focus {
+  position: fixed;
+  z-index: 105;
+  inset: 1rem auto auto 1rem;
+  border-radius: .5rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: .625rem 1rem;
 }
-.page-leave-active {
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-.page-enter-from {
-  opacity: 0;
-  transform: translateY(8px);
-}
-.page-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
-}
+.page-enter-active { transition: opacity .34s var(--ease); }
+.page-enter-from { opacity: 0; }
+.page-leave-active { display: none; }
 </style>

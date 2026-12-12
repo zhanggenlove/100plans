@@ -3,35 +3,40 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { ArrowUp } from 'lucide-vue-next'
 
 const show = ref(false)
-
-function onScroll() {
-  show.value = window.scrollY > 400
-}
-
+function onScroll() { show.value = window.scrollY > window.innerHeight }
 function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  document.getElementById('main-content')?.focus({ preventScroll: true })
 }
-
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <Transition
-    enter-active-class="transition duration-200 ease-out"
-    enter-from-class="translate-y-2 opacity-0"
-    enter-to-class="translate-y-0 opacity-100"
-    leave-active-class="transition duration-150 ease-in"
-    leave-from-class="translate-y-0 opacity-100"
-    leave-to-class="translate-y-2 opacity-0"
-  >
-    <button
-      v-show="show"
-      @click="scrollToTop"
-      aria-label="Back to top"
-      class="fixed bottom-8 right-8 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-500 shadow-lg backdrop-blur-sm transition-colors hover:bg-white hover:text-slate-900 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-    >
-      <ArrowUp class="h-4.5 w-4.5" />
-    </button>
+  <Transition>
+    <button v-if="show" @click="scrollToTop" :aria-label="$t('nav.top')"><ArrowUp :size="19" /></button>
   </Transition>
 </template>
+
+<style scoped>
+button {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: clamp(14px, 2vw, 36px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--elevation);
+  transition: transform .32s var(--ease), opacity .25s, color .25s;
+}
+button:hover { color: var(--accent); transform: translateY(-3px); }
+.v-enter-from, .v-leave-to { transform: translateY(10px); opacity: 0; }
+</style>

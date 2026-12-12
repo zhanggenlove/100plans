@@ -1,300 +1,279 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { ArrowLeft, ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-vue-next'
 import { useProduct, useProductList } from '@/composables/useProduct'
-import { useSeoMeta } from '@/composables/useSeoMeta'
+import { SITE_BASE, useProductJsonLd, useSeoMeta } from '@/composables/useSeoMeta'
+import { hasPolicy } from '@/data/policy-loader'
+import ProductNav from '@/components/product/ProductNav.vue'
 import ProductHero from '@/components/product/ProductHero.vue'
 import ScreenshotGallery from '@/components/product/ScreenshotGallery.vue'
 import FeatureSection from '@/components/product/FeatureSection.vue'
 
-const { locale, t } = useI18n()
-const router = useRouter()
-const { localized, product } = useProduct()
-const { products: allProducts } = useProductList()
+const { t, locale } = useI18n()
+const { localized: app } = useProduct()
+const { products } = useProductList()
+const catalogue = computed(() => `/${locale.value}#products`)
+const related = computed(() => {
+  const current = app.value
+  if (!current) return []
+  const relevance = (item: typeof products.value[number]) =>
+    Number(item.category === current.category) * 4 +
+    Number(item.platforms.some(platform => current.platforms.includes(platform))) * 2 +
+    Number(item.status === 'released')
+  return products.value
+    .filter(p => p.slug !== current.slug)
+    .sort((a, b) => relevance(b) - relevance(a))
+    .slice(0, 4)
+})
 
 useSeoMeta(() => ({
-  title: localized.value?.name ?? 'Product',
-  description: localized.value?.subtitle,
+  title: app.value?.name ?? t('product.notFound'),
+  description: app.value?.subtitle,
 }))
-
-const otherProducts = computed(() =>
-  allProducts.value.filter((p) => p.slug !== localized.value?.slug).slice(0, 4),
-)
-
-const currentIndex = computed(() =>
-  allProducts.value.findIndex((p) => p.slug === product.value?.slug),
-)
-
-const prevProduct = computed(() => {
-  const idx = currentIndex.value
-  if (idx <= 0) return null
-  return allProducts.value[idx - 1]
+useProductJsonLd(() => {
+  const p = app.value
+  if (!p) return null
+  return {
+    name: p.name,
+    description: p.subtitle,
+    url: `${SITE_BASE}/${locale.value}/app/${p.slug}`,
+    icon: new URL(p.icon, SITE_BASE).href,
+    platforms: p.platforms,
+    rating: Number(p.meta.rating) || undefined,
+    ratingCount: p.meta.ratingCount,
+    price: p.status === 'released' && p.pricing.type === 'free' ? 0 : undefined,
+  }
 })
 
-const nextProduct = computed(() => {
-  const idx = currentIndex.value
-  if (idx < 0 || idx >= allProducts.value.length - 1) return null
-  return allProducts.value[idx + 1]
-})
+const unavailable = ref(false)
+const showGallery = computed(() => !!app.value?.screenshots.length && !unavailable.value)
+const description = ref<HTMLElement>()
+const expanded = ref(false)
+const descriptionHeight = ref(0)
+const canExpand = ref(false)
+const collapseLabel = computed(() =>
+  locale.value === 'zh' ? '收起' : locale.value === 'ja' ? '閉じる' : 'Show less',
+)
 
-const descExpanded = ref(false)
-const descNeedsExpand = computed(() => (localized.value?.description?.length ?? 0) > 200)
-
-const infoVisible = ref(false)
-const infoRef = ref<HTMLElement | null>(null)
-const moreVisible = ref(false)
-const moreRef = ref<HTMLElement | null>(null)
-
-function observeOnce(el: HTMLElement | null, cb: () => void) {
+// Measure actual line wrapping, which varies across locales and device widths.
+watch(description, (el, _, onCleanup) => {
   if (!el) return
-  const obs = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { cb(); obs.disconnect() }
-  }, { threshold: 0.05 })
-  obs.observe(el)
-}
-
-onMounted(() => {
-  observeOnce(infoRef.value, () => { infoVisible.value = true })
-  observeOnce(moreRef.value, () => { moreVisible.value = true })
-})
-
-function infoItemStyle(idx: number) {
-  return computed(() => ({
-    opacity: infoVisible.value ? '1' : '0',
-    transform: infoVisible.value ? 'translateY(0)' : 'translateY(18px)',
-    transition: 'opacity 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.5s cubic-bezier(0.16,1,0.3,1)',
-    transitionDelay: infoVisible.value ? `${idx * 80}ms` : '0ms',
-  }))
-}
-
-function moreItemStyle(idx: number) {
-  return computed(() => ({
-    opacity: moreVisible.value ? '1' : '0',
-    transform: moreVisible.value ? 'translateY(0)' : 'translateY(18px)',
-    transition: 'opacity 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.5s cubic-bezier(0.16,1,0.3,1)',
-    transitionDelay: moreVisible.value ? `${idx * 80}ms` : '0ms',
-  }))
-}
+  const observer = new ResizeObserver(() => {
+    descriptionHeight.value = el.scrollHeight
+    canExpand.value = descriptionHeight.value > parseFloat(getComputedStyle(el).lineHeight) * 4 + 1
+  })
+  observer.observe(el)
+  onCleanup(() => observer.disconnect())
+}, { flush: 'post' })
 </script>
 
 <template>
-  <div v-if="localized && product" class="pb-24">
-    <!-- Back -->
-    <div class="mx-auto max-w-5xl px-6 pt-6">
-      <button
-        class="mb-2 inline-flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300"
-        @click="router.push(`/${locale}`)"
-      >
-        <ArrowLeft class="h-3.5 w-3.5" />
-        {{ t('product.backToHome') }}
-      </button>
-    </div>
+  <article v-if="app" class="wrap product-page">
+    <ProductNav :slug="app.slug" />
 
-    <!-- Hero -->
-    <ProductHero
-      :name="localized.name"
-      :subtitle="localized.subtitle"
-      :description="localized.description"
-      :icon="product.icon"
-      :platforms="localized.platforms"
-      :category="localized.category"
-      :status="localized.status"
-      :gradient="localized.gradient"
-      :app-store-url="localized.appStoreUrl"
-      :gumroad-url="localized.gumroadUrl"
-      :website-url="localized.websiteUrl"
-      :meta="{ rating: localized.meta.rating, ratingCount: localized.meta.ratingCount }"
-    />
-
-    <div class="mx-auto max-w-5xl px-6">
-      <!-- Screenshot gallery -->
+    <div class="opening" :class="{ compact: !showGallery }">
+      <ProductHero :app="app" />
       <ScreenshotGallery
-        v-if="product.screenshots.length"
-        :screenshots="product.screenshots"
-        :name="localized.name"
+        v-if="showGallery"
+        :screenshots="app.screenshots"
+        :name="app.name"
+        @empty="unavailable = true"
       />
-
-      <!-- Placeholder for coming-soon without screenshots -->
-      <div
-        v-else-if="product.status === 'coming-soon'"
-        class="my-8 flex items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 py-16 dark:border-slate-700/50 dark:bg-slate-800/20"
-      >
-        <div class="text-center">
-          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
-            <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-              <path d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
-            </svg>
+      <section class="spread description">
+        <h2>{{ t('product.description') }}</h2>
+        <div>
+          <div
+            id="app-description"
+            :class="{ clipped: !expanded && canExpand }"
+            :style="{ '--height': descriptionHeight + 'px' }"
+          >
+            <p ref="description">{{ app.description }}</p>
           </div>
-          <p class="text-sm text-slate-400 dark:text-slate-500">{{ t('product.comingSoon') }}</p>
-        </div>
-      </div>
-
-      <!-- Description -->
-      <section class="border-t border-slate-100 py-8 dark:border-slate-800">
-        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-          {{ t('product.description') }}
-        </h2>
-        <div class="relative">
-          <p
-            class="text-base leading-[1.85] text-slate-600 dark:text-slate-300"
-            :class="{ 'line-clamp-4': descNeedsExpand && !descExpanded }"
-          >
-            {{ localized.description }}
-          </p>
           <button
-            v-if="descNeedsExpand && !descExpanded"
-            @click="descExpanded = true"
-            class="mt-2 text-sm font-medium text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400"
+            v-if="canExpand"
+            class="expand"
+            :aria-expanded="expanded"
+            aria-controls="app-description"
+            @click="expanded = !expanded"
           >
-            {{ t('product.readMore') }}
+            {{ expanded ? collapseLabel : t('product.readMore') }}
+            <ChevronDown :size="16" aria-hidden="true" />
           </button>
         </div>
       </section>
+    </div>
 
-      <!-- Features -->
-      <FeatureSection :features="localized.features" :gradient="localized.gradient" />
+    <section v-if="app.features.length" class="spread">
+      <h2>{{ t('product.features') }}</h2>
+      <FeatureSection :features="app.features" />
+    </section>
 
-      <!-- Info grid -->
-      <section ref="infoRef" class="border-t border-slate-100 py-8 dark:border-slate-800">
-        <h2
-          class="mb-6 text-sm font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500"
-          :style="{
-            opacity: infoVisible ? '1' : '0',
-            transform: infoVisible ? 'translateY(0)' : 'translateY(14px)',
-            transition: 'opacity 0.5s ease, transform 0.5s ease',
-          }"
-        >
-          {{ t('product.info') }}
-        </h2>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Pricing -->
-          <div class="space-y-3" :style="infoItemStyle(0).value">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              {{ t('product.pricing') }}
-            </h3>
-            <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400">
-              {{ localized.pricing.type === 'free' ? t('product.free') : t('product.freemium') }}
+    <section class="spread">
+      <h2>{{ t('product.info') }}</h2>
+      <dl class="facts">
+        <div>
+          <dt>{{ t('product.pricing') }}</dt>
+          <dd>
+            <p v-if="app.pricing.type !== 'paid'">{{ t(`product.${app.pricing.type}`) }}</p>
+            <p v-for="item in app.pricing.items" :key="item.name" class="price">
+              {{ item.name }} <strong>{{ item.price }}</strong>
             </p>
-            <div v-if="localized.pricing.items" class="space-y-2">
-              <div v-for="item in localized.pricing.items" :key="item.name" class="flex items-center justify-between text-sm">
-                <span class="text-slate-500 dark:text-slate-400">{{ item.name }}</span>
-                <span class="font-medium tabular-nums">{{ item.price }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tech Info -->
-          <div class="space-y-3" :style="infoItemStyle(1).value">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              {{ t('product.techInfo') }}
-            </h3>
-            <dl class="space-y-2 text-sm">
-              <div v-if="localized.meta.size" class="flex justify-between">
-                <dt class="text-slate-500 dark:text-slate-400">{{ t('product.size') }}</dt>
-                <dd class="font-medium">{{ localized.meta.size }}</dd>
-              </div>
-              <div v-if="localized.meta.requirements" class="flex justify-between">
-                <dt class="text-slate-500 dark:text-slate-400">{{ t('product.requirements') }}</dt>
-                <dd class="font-medium">{{ localized.meta.requirements }}</dd>
-              </div>
-              <div v-if="localized.meta.languages?.length" class="flex justify-between gap-3">
-                <dt class="shrink-0 text-slate-500 dark:text-slate-400">{{ t('product.languages') }}</dt>
-                <dd class="text-right text-xs leading-relaxed">{{ localized.meta.languages.join(', ') }}</dd>
-              </div>
-            </dl>
-          </div>
-
-          <!-- Legal -->
-          <div class="space-y-3" :style="infoItemStyle(2).value">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              {{ t('product.legal') }}
-            </h3>
-            <div class="flex flex-col gap-2.5">
-              <router-link
-                :to="`/${locale}/app/${localized.slug}/privacy`"
-                class="group/link flex items-center gap-1.5 text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-              >
-                {{ t('product.privacy') }}
-                <svg class="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
-              </router-link>
-              <router-link
-                :to="`/${locale}/app/${localized.slug}/terms`"
-                class="group/link flex items-center gap-1.5 text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-              >
-                {{ t('product.terms') }}
-                <svg class="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
-              </router-link>
-            </div>
-          </div>
+          </dd>
         </div>
-      </section>
-
-      <!-- Other products -->
-      <section ref="moreRef" class="mt-4 border-t border-slate-100 pt-12 dark:border-slate-800">
-        <h2
-          class="mb-6 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400"
-          :style="{
-            opacity: moreVisible ? '1' : '0',
-            transform: moreVisible ? 'translateY(0)' : 'translateY(14px)',
-            transition: 'opacity 0.5s ease, transform 0.5s ease',
-          }"
-        >
-          {{ t('product.moreApps') }}
-        </h2>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <router-link
-            v-for="(p, idx) in otherProducts"
-            :key="p.id"
-            :to="`/${locale}/app/${p.slug}`"
-            class="card-surface group flex items-center gap-4 p-4 transition-shadow duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-            :style="moreItemStyle(idx).value"
-          >
-            <img
-              :src="p.icon"
-              :alt="p.name"
-              class="app-icon h-12 w-12 shrink-0 shadow-md transition-transform duration-300 group-hover:scale-105"
-              loading="lazy"
-            />
-            <div class="min-w-0">
-              <h3 class="truncate text-sm font-semibold">{{ p.name }}</h3>
-              <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ p.subtitle }}</p>
-            </div>
-          </router-link>
+        <div v-if="app.meta.size">
+          <dt>{{ t('product.size') }}</dt>
+          <dd>{{ app.meta.size }}</dd>
         </div>
-      </section>
+        <div v-if="app.meta.requirements">
+          <dt>{{ t('product.requirements') }}</dt>
+          <dd>{{ app.meta.requirements }}</dd>
+        </div>
+        <div v-if="app.meta.languages?.length">
+          <dt>{{ t('product.languages') }}</dt>
+          <dd>{{ app.meta.languages.join(' · ') }}</dd>
+        </div>
+        <div v-if="hasPolicy(app.slug)">
+          <dt>{{ t('product.legal') }}</dt>
+          <dd class="policies">
+            <router-link v-for="page in ['privacy', 'terms']" :key="page" :to="`/${locale}/app/${app.slug}/${page}`">
+              {{ t(`product.${page}`) }}
+              <ChevronRight :size="15" aria-hidden="true" />
+            </router-link>
+          </dd>
+        </div>
+      </dl>
+    </section>
 
-      <!-- Prev / Next product navigation -->
-      <div class="mt-12 grid grid-cols-2 gap-4 border-t border-slate-100 pt-8 dark:border-slate-800">
-        <router-link
-          v-if="prevProduct"
-          :to="`/${locale}/app/${prevProduct.slug}`"
-          class="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
-        >
-          <ChevronLeft class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:-translate-x-0.5" />
-          <div class="min-w-0">
-            <p class="text-xs text-slate-400 dark:text-slate-500">{{ t('product.prev') }}</p>
-            <p class="truncate text-sm font-medium">{{ prevProduct.name }}</p>
+    <section class="more">
+      <h2>{{ t('product.moreApps') }}</h2>
+      <div class="suggestions">
+        <router-link v-for="item in related" :key="item.id" :to="`/${locale}/app/${item.slug}`">
+          <img :src="item.icon" alt="" class="app-icon" loading="lazy" width="58" height="58" />
+          <div>
+            <h3>{{ item.name }} <ArrowUpRight :size="15" aria-hidden="true" /></h3>
+            <p>{{ item.subtitle }}</p>
           </div>
-        </router-link>
-        <div v-else />
-        <router-link
-          v-if="nextProduct"
-          :to="`/${locale}/app/${nextProduct.slug}`"
-          class="group flex items-center justify-end gap-3 rounded-xl p-3 text-right transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
-        >
-          <div class="min-w-0">
-            <p class="text-xs text-slate-400 dark:text-slate-500">{{ t('product.next') }}</p>
-            <p class="truncate text-sm font-medium">{{ nextProduct.name }}</p>
-          </div>
-          <ChevronRight class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5" />
         </router-link>
       </div>
-    </div>
-  </div>
+    </section>
+  </article>
 
-  <div v-else class="flex min-h-[60vh] items-center justify-center">
-    <p class="text-slate-400">{{ t('product.notFound') }}</p>
-  </div>
+  <section v-else class="missing">
+    <h1>{{ t('product.notFound') }}</h1>
+    <router-link :to="catalogue"><ArrowLeft :size="17" /> {{ t('nav.products') }}</router-link>
+  </section>
 </template>
+
+<style scoped>
+.product-page { --space: clamp(40px, 5vw, 76px); padding-bottom: var(--space); }
+.expand, .policies, .policies a, .missing a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+a, .expand { transition: color .2s; }
+a:hover, .expand:hover { color: var(--accent); }
+.opening, .spread {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: var(--space);
+}
+.opening { padding-top: 24px; }
+.spread, .more {
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-block: var(--space);
+}
+.spread { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+.description { grid-column: 1 / -1; }
+.compact { padding-bottom: var(--space); }
+.compact .description { grid-column: auto; display: block; border: 0; padding: 0; }
+.compact .description h2 { margin-bottom: 24px; }
+h2, .missing h1 {
+  font: 500 clamp(28px, 2.7vw, 42px)/1.15 var(--serif);
+  letter-spacing: -.035em;
+}
+#app-description {
+  max-height: max(7.4em, var(--height));
+  overflow: hidden;
+  transition: max-height .4s var(--ease);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+#app-description.clipped {
+  max-height: 7.4em;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+.expand {
+  font-size: 14px;
+  font-weight: 600;
+  padding-top: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
+}
+.expand svg { transition: transform .35s var(--ease); }
+.expand[aria-expanded=true] svg { transform: rotate(180deg); }
+.facts { font-size: 15px; line-height: 1.75; }
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 28%) 1fr;
+  gap: 24px;
+  padding-block: 17px;
+  border-bottom: 1px solid var(--line);
+}
+.facts > div:first-child { padding-top: 0; }
+.facts > div:last-child { padding-bottom: 0; border-bottom: 0; }
+dt, .price { color: var(--muted); }
+.price { display: flex; justify-content: space-between; gap: 14px; margin-top: 8px; }
+.price strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.policies { flex-wrap: wrap; gap: 8px 28px; }
+.policies a { gap: 4px; }
+.more { padding-bottom: 28px; }
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 34px;
+  gap: 30px;
+}
+.suggestions a { display: flex; align-items: start; gap: 16px; }
+.suggestions img {
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px #291f1612;
+  transition: transform .4s var(--ease);
+}
+.suggestions a:hover img { transform: translateY(-4px) rotate(-4deg); }
+.suggestions h3 { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.suggestions svg { flex-shrink: 0; }
+.suggestions p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.missing {
+  min-height: 55vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+}
+@media (max-width: 1020px) {
+  .suggestions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .opening, .spread { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .opening { padding-top: 22px; }
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  dt { font-size: 13px; }
+}
+@media (max-width: 540px) {
+  .suggestions { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 24px; }
+}
+</style>

@@ -1,178 +1,169 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ArrowUpRight } from 'lucide-vue-next'
 import { blogPosts } from '@/data/blog'
+import { postProducts, titleParts } from '@/data/blog-meta'
+import CoverArt from '@/components/home/CoverArt.vue'
 import { useSeoMeta } from '@/composables/useSeoMeta'
-import type { Locale } from '@/types/product'
-import type { BlogPost } from '@/types/blog'
+import EditorialMasthead from '@/components/editorial/EditorialMasthead.vue'
+import { useJournal } from '@/components/editorial/useJournal'
 
-const { t, locale } = useI18n()
+const { locale, t, localize, topic, topics } = useJournal()
 
 useSeoMeta(() => ({
   title: t('blog.title'),
   description: t('blog.subtitle'),
 }))
 
-const selectedTag = ref<string | null>(null)
-
-const allTags = computed(() => {
-  const set = new Set<string>()
-  blogPosts.forEach((p) => p.tags.forEach((tag) => set.add(tag)))
-  return [...set].sort()
+const tags = [...new Set(blogPosts.flatMap(post => post.tags))]
+const filters = topics.filter(tag => tags.includes(tag))
+const entries = blogPosts.map(post => ({
+  ...post, app: postProducts(post)[0],
+}))
+const route = useRoute()
+const router = useRouter()
+const selected = computed(() => {
+  const tag = route.query.tag
+  return typeof tag === 'string' && tags.includes(tag) ? tag : ''
 })
-
-const filteredPosts = computed(() => {
-  if (!selectedTag.value) return blogPosts
-  return blogPosts.filter((p) => p.tags.includes(selectedTag.value!))
-})
-
-function loc(post: BlogPost, field: 'title' | 'excerpt'): string {
-  const l = locale.value as Locale
-  return post[field][l] ?? post[field].en
+function filterBy(tag: string) {
+  if (tag === selected.value) return
+  router.replace({ query: { ...route.query, tag: tag || undefined } })
 }
-
-function formatDate(iso: string): string {
-  try {
-    return new Intl.DateTimeFormat(locale.value === 'zh' ? 'zh-CN' : locale.value === 'ja' ? 'ja-JP' : 'en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    }).format(new Date(iso))
-  } catch {
-    return iso
-  }
-}
-
-const headerVisible = ref(false)
-const listVisible = ref(false)
-const headerRef = ref<HTMLElement | null>(null)
-const listRef = ref<HTMLElement | null>(null)
-
-function observeOnce(el: HTMLElement | null, cb: () => void) {
-  if (!el) return
-  const obs = new IntersectionObserver(
-    ([e]) => {
-      if (e.isIntersecting) {
-        cb()
-        obs.disconnect()
-      }
-    },
-    { threshold: 0.05 },
-  )
-  obs.observe(el)
-}
-
-onMounted(() => {
-  observeOnce(headerRef.value, () => {
-    headerVisible.value = true
-  })
-  observeOnce(listRef.value, () => {
-    listVisible.value = true
-  })
-})
-
-function cardStyle(idx: number) {
-  return {
-    opacity: listVisible.value ? '1' : '0',
-    transform: listVisible.value ? 'translateY(0)' : 'translateY(28px)',
-    transition: 'opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1)',
-    transitionDelay: listVisible.value ? `${idx * 70}ms` : '0ms',
-  }
-}
+const filtered = computed(() => selected.value
+  ? entries.filter(p => p.tags.includes(selected.value))
+  : entries,
+)
 </script>
 
 <template>
-  <div class="pb-24 pt-12">
-    <div class="mx-auto max-w-3xl px-6">
-      <div
-        ref="headerRef"
-        class="mb-12"
-        :style="{
-          opacity: headerVisible ? '1' : '0',
-          transform: headerVisible ? 'translateY(0)' : 'translateY(24px)',
-          transition: 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)',
-        }"
+  <div class="wrap">
+    <div class="journal">
+      <EditorialMasthead
+        :label="t('blog.title')"
+        :title="localize({ en: 'Studio notes', zh: '工作室手记', ja: '開発ノート' })"
+        scene="post"
       >
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-          {{ t('blog.title') }}
-        </p>
-        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
-          {{ t('blog.subtitle') }}
-        </h1>
+        {{ t('blog.subtitle') }}
+      </EditorialMasthead>
+
+      <div class="filters" role="group" :aria-label="localize({ en: 'Topic', zh: '话题', ja: 'トピック' })">
+        <button
+          v-for="tag in ['', ...filters]"
+          :key="tag"
+          type="button"
+          :aria-pressed="selected === tag"
+          @click="filterBy(tag)"
+        >
+          {{ tag ? topic(tag) : t('blog.allPosts') }}
+        </button>
+        <button v-if="selected && !filters.includes(selected)" type="button" aria-pressed="true" @click="filterBy('')">
+          {{ topic(selected) }} ×
+        </button>
       </div>
 
-      <div ref="listRef">
-        <div
-          class="mb-10 flex flex-wrap items-center gap-2"
-          :style="{
-            opacity: listVisible ? '1' : '0',
-            transform: listVisible ? 'translateY(0)' : 'translateY(16px)',
-            transition: 'opacity 0.55s cubic-bezier(0.16,1,0.3,1), transform 0.55s cubic-bezier(0.16,1,0.3,1)',
-          }"
-        >
-          <button
-            type="button"
-            class="rounded-full px-3 py-1 text-[13px] font-medium transition-colors"
-            :class="
-              selectedTag === null
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700'
-            "
-            @click="selectedTag = null"
-          >
-            {{ t('blog.allPosts') }}
-          </button>
-          <button
-            v-for="tag in allTags"
-            :key="tag"
-            type="button"
-            class="rounded-full px-3 py-1 text-[13px] font-medium transition-colors"
-            :class="
-              selectedTag === tag
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700'
-            "
-            @click="selectedTag = tag"
-          >
-            {{ tag }}
-          </button>
-        </div>
-
-        <div class="flex flex-col gap-5">
-          <router-link
-            v-for="(post, idx) in filteredPosts"
-            :key="post.slug"
-            :to="`/${locale}/blog/${post.slug}`"
-            class="card-surface group block p-6 transition-shadow hover:shadow-md dark:hover:shadow-lg/10"
-            :style="cardStyle(idx)"
-          >
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-400 dark:text-slate-500">
-              <time :datetime="post.date">{{ formatDate(post.date) }}</time>
-            </div>
-            <h2 class="mt-3 text-xl font-semibold tracking-tight text-slate-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400">
-              {{ loc(post, 'title') }}
+      <TransitionGroup tag="div" name="reorder" aria-live="polite" class="entries">
+        <article v-for="post in filtered" :key="post.slug" class="tile">
+          <CoverArt :slug="post.app?.slug ?? 'studio'" :icon="post.app?.icon ?? '/favicon.svg'" />
+          <div>
+            <h2>
+              <router-link :to="`/${locale}/blog/${post.slug}`">
+                <span v-for="(part, i) in titleParts(localize(post.title))" :key="i">{{ part }}</span>
+                <ArrowUpRight class="arrow" :size="26" :stroke-width="1.5" aria-hidden="true" />
+              </router-link>
             </h2>
-            <p class="mt-2 line-clamp-2 text-[15px] leading-relaxed text-slate-500 dark:text-slate-400">
-              {{ loc(post, 'excerpt') }}
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
+            <p>{{ localize(post.excerpt) }}</p>
+            <div class="topics">
               <button
                 v-for="tag in post.tags"
                 :key="tag"
                 type="button"
-                class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 transition-colors hover:bg-brand-100 hover:text-brand-800 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-brand-500/15 dark:hover:text-brand-300"
-                @click.stop.prevent="selectedTag = tag"
+                :aria-pressed="selected === tag"
+                @click="filterBy(selected === tag ? '' : tag)"
               >
-                {{ tag }}
+                {{ topic(tag) }}
               </button>
             </div>
-            <p class="mt-4 text-[13px] font-medium text-brand-600 dark:text-brand-400">
-              {{ t('blog.readMore') }}
-              <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
-            </p>
-          </router-link>
-        </div>
-      </div>
+          </div>
+        </article>
+      </TransitionGroup>
     </div>
   </div>
 </template>
+
+<style scoped>
+.journal { max-width: 66rem; margin-inline: auto; padding-bottom: 6rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .375rem; margin-bottom: 1.5rem; }
+.filters button {
+  font-size: .875rem;
+  font-weight: 500;
+  padding: .6rem 1.1rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.filters button:hover { border-color: var(--ink); color: var(--ink); }
+.filters button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.entries { position: relative; border-bottom: 1px solid var(--line); }
+article {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding: 2.25rem 4rem 2rem 0;
+}
+.art { pointer-events: none; }
+h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+h2 span { display: inline-block; max-width: 100%; }
+h2:not(:lang(en)) { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.45; }
+a { transition: color .25s; }
+a::after { content: ''; position: absolute; inset: 0; }
+.arrow {
+  position: absolute;
+  top: 2.85rem;
+  right: .35rem;
+  transition: transform .4s var(--ease);
+}
+a:is(:hover,:focus-visible) .arrow { transform: translate(3px, -3px); }
+p { color: var(--muted); line-height: 1.7; margin: .75rem 0 .6rem; text-wrap: pretty; }
+.topics { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.topics button {
+  position: relative;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 500;
+  padding-block: .4rem;
+  transition: color .25s;
+}
+.topics button::before { content: '#'; color: var(--accent); padding-right: .15rem; }
+.topics button:hover, a:is(:hover, :focus-visible) { color: var(--accent); }
+.reorder-enter-active, .reorder-move { transition: opacity .4s, transform .48s var(--ease); }
+.reorder-enter-from { opacity: 0; transform: translateY(8px); }
+.reorder-leave-active { width: 100%; position: absolute; pointer-events: none; transition: opacity .14s; }
+.reorder-leave-to { opacity: 0; }
+@media (max-width: 720px) {
+  .journal { padding-bottom: 4rem; }
+  .filters button { font-size: .8rem; padding: .5rem .8rem; }
+  article { grid-template-columns: minmax(0,1fr); padding: 1.5rem 0 1.25rem; gap: 1.2rem; }
+  .art { height: min(42vw, 11rem); overflow: hidden; }
+  .art :deep(svg) { max-height: 11rem; }
+  .art :deep(img) { max-width: 6rem; }
+  h2 { padding-right: 1.75rem; }
+  p { font-size: .925rem; }
+  .arrow { width: 1.25rem; top: calc(min(42vw, 11rem) + 2.82rem); right: 0; }
+}
+</style>

@@ -2,7 +2,7 @@
  * Prebuild script: fetch live App Store data via iTunes Lookup API
  * Writes results to src/data/appstore-cache.json
  */
-import { writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 interface AppStoreEntry {
@@ -143,20 +143,30 @@ async function fetchReviewsForApp(
   }
 }
 
-async function fetchReviews(): Promise<Review[]> {
-  const slugOrder = Object.keys(APP_MAP)
+function cachedReviews(file: string): Review[] {
+  if (!existsSync(file)) return []
+  try {
+    const { reviews } = JSON.parse(readFileSync(file, 'utf8'))
+    return Array.isArray(reviews) ? reviews : []
+  } catch {
+    return []
+  }
+}
+
+async function fetchReviews(previous: Review[]): Promise<Review[]> {
   const results = await Promise.all(
     Object.entries(APP_MAP).map(async ([slug, appId]) => {
       const reviews = await fetchReviewsForApp(slug, appId, APP_NAMES[slug] ?? slug)
       return { slug, reviews }
     }),
   )
-  const bySlug = new Map(results.map((r) => [r.slug, r.reviews]))
-  const all: Review[] = []
-  for (const slug of slugOrder) {
-    all.push(...(bySlug.get(slug) ?? []))
-  }
-  return all
+  // Some country feeds occasionally return no entries for only a subset of apps.
+  return results.flatMap(({ slug, reviews }) => {
+    if (reviews.length) return reviews
+    const cached = previous.filter(r => r.appSlug === slug)
+    if (cached.length) console.log(`  Using ${cached.length} cached reviews for ${slug}.`)
+    return cached
+  })
 }
 
 function formatSize(bytes: number): string {
@@ -193,7 +203,7 @@ async function fetchApp(slug: string, appId: string): Promise<AppStoreEntry> {
       const ipadUrls: string[] = app.ipadScreenshotUrls || []
       if (ssUrls.length > 0 || ipadUrls.length > 0) {
         entry.screenshots = [
-          ...ssUrls.map((u: string) => ({ url: u, type: inferScreenshotType(u) as const })),
+          ...ssUrls.map((u: string) => ({ url: u, type: inferScreenshotType(u) })),
           ...ipadUrls.map((u: string) => ({ url: u, type: 'ipad' as const })),
         ]
       }
@@ -233,8 +243,8 @@ async function main() {
   console.log(`\n✅ Written to src/data/appstore-cache.json (${Object.keys(entries).length} apps)\n`)
 
   console.log('📣 Fetching App Store reviews...\n')
-  const reviews = await fetchReviews()
   const reviewsPath = resolve(import.meta.dirname, '../src/data/reviews-cache.json')
+  const reviews = await fetchReviews(cachedReviews(reviewsPath))
   const reviewsOutput = {
     fetchedAt: new Date().toISOString(),
     reviews,

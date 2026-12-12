@@ -43,7 +43,6 @@ export interface Product {
   appStoreUrl?: string
   gumroadUrl?: string
   websiteUrl?: string
-  gradient: { from: string; to: string }
   features: ProductFeature[]
   screenshots: ProductScreenshot[]
   pricing: ProductPricing

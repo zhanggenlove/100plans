@@ -2,7 +2,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createI18n } from 'vue-i18n'
 import App from './App.vue'
-import router from './router'
+import router, { SUPPORTED_LOCALES, detectBrowserLocale } from './router'
 import { useAppStore } from './stores/app'
 import en from './locales/en'
 import zh from './locales/zh'
@@ -21,17 +21,23 @@ const pinia = createPinia()
 
 app.use(pinia)
 app.use(i18n)
-app.use(router)
-
 const appStore = useAppStore()
 appStore.initTheme()
 
-router.beforeEach((to) => {
-  const locale = to.params.locale as string
-  if (locale && ['en', 'zh', 'ja'].includes(locale)) {
-    i18n.global.locale.value = locale as 'en' | 'zh' | 'ja'
-    localStorage.setItem('locale', locale)
-  }
+router.afterEach((to, _from, failure) => {
+  if (failure) return
+  const code = to.params.locale || to.path.split('/')[1]
+  const locale = SUPPORTED_LOCALES.find(l => l === code)
+    ?? SUPPORTED_LOCALES.find(l => l === detectBrowserLocale()) ?? 'en'
+  i18n.global.locale.value = locale
+  localStorage.setItem('locale', locale)
+  document.documentElement.lang = locale === 'zh' ? 'zh-CN' : locale
 })
 
-app.mount('#app')
+app.use(router)
+// Leave the pre-rendered journal readable while the first route downloads.
+if (document.querySelector('#app > .static-journal')) {
+  router.isReady().then(() => app.mount('#app'))
+} else {
+  app.mount('#app')
+}

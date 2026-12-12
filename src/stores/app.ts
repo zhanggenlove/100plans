@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -33,8 +33,6 @@ export const useAppStore = defineStore('app', () => {
       }
     })
   }
-
-  watch(themeMode, () => applyTheme(resolveTheme()))
 
   return { themeMode, setTheme, initTheme, resolveTheme }
 })

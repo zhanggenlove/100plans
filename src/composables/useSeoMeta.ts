@@ -1,5 +1,8 @@
-import { onUnmounted, watchEffect } from 'vue'
+import { onBeforeUnmount, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
+import type { BlogPost } from '../types/blog'
+import type { Locale } from '../types/product'
+import { SUPPORTED_LOCALES } from '../router/routes'
 
 /** Production site origin for canonical, og:url, and alternate links */
 export const SITE_BASE = 'https://100plans.app'
@@ -11,9 +14,36 @@ const SEO_SCOPE_JSONLD = 'product-jsonld'
 interface SeoMeta {
   title?: string
   description?: string
+  post?: BlogPost
 }
 
-function localeToOgLocale(locale: string): string {
+export function alternateUrls(path: string) {
+  return [...SUPPORTED_LOCALES, 'x-default'].map(locale => ({
+    language: locale === 'zh' ? 'zh-CN' : locale,
+    url: SITE_BASE + path.replace(/^\/[^/]+/, '/' + (locale === 'x-default' ? 'en' : locale)),
+  }))
+}
+
+export function blogPosting(post: BlogPost, locale: Locale) {
+  const url = `${SITE_BASE}/${locale}/blog/${post.slug}`
+  const studio = { '@type': 'Organization', name: '100Plans', url: SITE_BASE }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    url,
+    mainEntityOfPage: url,
+    headline: post.title[locale],
+    description: post.excerpt[locale],
+    inLanguage: locale === 'zh' ? 'zh-CN' : locale,
+    image: `${SITE_BASE}/og/blog/${locale}/${post.slug}.png`,
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    author: studio,
+    publisher: studio,
+  }
+}
+
+export function localeToOgLocale(locale: string): string {
   const map: Record<string, string> = {
     zh: 'zh_CN',
     ja: 'ja_JP',
@@ -35,7 +65,7 @@ function upsertManagedMeta(
   const key = attrs.property ?? attrs.name
   if (!key) return
   const attrName = attrs.property ? 'property' : 'name'
-  const selector = `meta[${SEO_MANAGED}="${scope}"][${attrName}="${escapeAttrSelectorValue(key)}"]`
+  const selector = `meta[${attrName}="${escapeAttrSelectorValue(key)}"]`
   let el = document.head.querySelector(selector) as HTMLMetaElement | null
   if (!el) {
     el = document.createElement('meta')
@@ -115,7 +145,7 @@ export function useProductJsonLd(getter: () => ProductJsonLdData | null) {
     document.head.appendChild(script)
   })
 
-  onUnmounted(() => {
+  onBeforeUnmount(() => {
     removeManagedElements(SEO_SCOPE_JSONLD)
   })
 }
@@ -128,9 +158,11 @@ export function useSeoMeta(meta: () => SeoMeta) {
   let descriptionMetaWasCreated = false
 
   watchEffect(() => {
-    const { title, description } = meta()
-    const locale = (route.params.locale as string) ?? 'en'
-    const currentUrl = `${SITE_BASE}${route.fullPath}`
+    const { title, description, post } = meta()
+    const locale = (route.params.locale as Locale) ?? 'en'
+    const path = route.path.replace(/\/$/, '')
+    const currentUrl = SITE_BASE + path
+    const article = post && blogPosting(post, locale)
 
     if (initialTitle === undefined) {
       initialTitle = document.title
@@ -175,44 +207,53 @@ export function useSeoMeta(meta: () => SeoMeta) {
 
     upsertManagedMeta({ property: 'og:title' }, ogTitle, SEO_SCOPE_SEO_META)
     upsertManagedMeta({ property: 'og:description' }, descContent, SEO_SCOPE_SEO_META)
-    upsertManagedMeta({ property: 'og:type' }, 'website', SEO_SCOPE_SEO_META)
+    upsertManagedMeta({ property: 'og:type' }, article ? 'article' : 'website', SEO_SCOPE_SEO_META)
     upsertManagedMeta({ property: 'og:url' }, currentUrl, SEO_SCOPE_SEO_META)
 
-    const slug = typeof route.params.slug === 'string' ? route.params.slug : undefined
-    const isAppProductRoute =
-      slug !== undefined && /^\/[^/]+\/app\//.test(route.path) && !route.path.includes('/blog/')
-    const ogImageUrl = isAppProductRoute
+    // The two custom landing pages use static routes without a slug parameter.
+    const slug = route.path.match(/^\/[^/]+\/app\/([\w-]+)/)?.[1]
+    const ogImageUrl = article?.image ?? (slug
       ? `${SITE_BASE}/og/${slug}.png`
-      : `${SITE_BASE}/og/default.png`
+      : `${SITE_BASE}/og/default.png`)
     upsertManagedMeta({ property: 'og:image' }, ogImageUrl, SEO_SCOPE_SEO_META)
     upsertManagedMeta({ name: 'twitter:image' }, ogImageUrl, SEO_SCOPE_SEO_META)
 
     upsertManagedMeta({ property: 'og:site_name' }, '100Plans', SEO_SCOPE_SEO_META)
     upsertManagedMeta({ property: 'og:locale' }, localeToOgLocale(locale), SEO_SCOPE_SEO_META)
 
-    upsertManagedMeta({ name: 'twitter:card' }, 'summary', SEO_SCOPE_SEO_META)
+    upsertManagedMeta({ name: 'twitter:card' }, 'summary_large_image', SEO_SCOPE_SEO_META)
     upsertManagedMeta({ name: 'twitter:title' }, ogTitle, SEO_SCOPE_SEO_META)
     upsertManagedMeta({ name: 'twitter:description' }, descContent, SEO_SCOPE_SEO_META)
     upsertManagedMeta({ name: 'twitter:site' }, '@Rootzhanggen', SEO_SCOPE_SEO_META)
 
     upsertCanonical(currentUrl, SEO_SCOPE_SEO_META)
 
-    const locales = ['en', 'zh', 'ja']
+    document.querySelectorAll(`script[${SEO_MANAGED}="${SEO_SCOPE_SEO_META}"], meta[property="article:published_time"]`)
+      .forEach(el => el.remove())
+    if (article) {
+      upsertManagedMeta({ property: 'article:published_time' }, article.datePublished, SEO_SCOPE_SEO_META)
+      const script = document.createElement('script')
+      script.type = 'application/ld+json'
+      script.setAttribute(SEO_MANAGED, SEO_SCOPE_SEO_META)
+      script.textContent = JSON.stringify(article)
+      document.head.appendChild(script)
+    }
+
     document
       .querySelectorAll(`link[hreflang][${SEO_MANAGED}="${SEO_SCOPE_SEO_META}"]`)
       .forEach((el) => el.remove())
-    locales.forEach((l) => {
+    alternateUrls(path).forEach(({ language, url }) => {
       const link = document.createElement('link')
       link.rel = 'alternate'
-      link.hreflang = l === 'zh' ? 'zh-CN' : l
-      const path = route.path.replace(`/${locale}`, `/${l}`)
-      link.href = `${SITE_BASE}${path}`
+      link.hreflang = language
+      link.href = url
       link.setAttribute(SEO_MANAGED, SEO_SCOPE_SEO_META)
       document.head.appendChild(link)
     })
   })
 
-  onUnmounted(() => {
+  // Clear this page's tags before the incoming page sets its own.
+  onBeforeUnmount(() => {
     removeManagedElements(SEO_SCOPE_SEO_META)
 
     if (initialTitle !== undefined) {
