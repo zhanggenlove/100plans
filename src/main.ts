@@ -15,6 +15,7 @@ import './newyear.css'
 import './spring.css'
 import './children.css'
 import './valentine.css'
+import './hanami.css'
 
 const i18n = createI18n({
   legacy: false,

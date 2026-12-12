@@ -66,6 +66,23 @@ test('lunar New Year takes priority when both holidays fall on the same day', ()
   assert.equal(scheduledHoliday(new Date(2048, 1, 14)), 'spring')
 })
 
+for (const [year, monday] of [
+  [2022, 21], [2023, 27], [2024, 25], [2025, 24],
+  [2026, 23], [2027, 22], [2028, 27], [2029, 26],
+] as const) {
+  test(`Hanami ${year} covers Sakura Day, including any April dates and clock change`, () => {
+    const start = new Date(year, 2, monday)
+    const end = new Date(year, 2, monday + 7)
+    assert.equal(scheduledHoliday(new Date(+start - 1)), null)
+    for (let d = 0; d < 7; d++) {
+      assert.equal(scheduledHoliday(new Date(year, 2, monday + d)), 'hanami')
+    }
+    assert.equal(scheduledHoliday(new Date(year, 2, 27)), 'hanami')
+    assert.equal(scheduledHoliday(new Date(+end - 1)), 'hanami')
+    assert.equal(scheduledHoliday(end), null)
+  })
+}
+
 // June 1 can be either the first or last day of the holiday week.
 for (const [year, month, date] of [
   [2022, 5, 30], [2023, 5, 29], [2024, 5, 27], [2025, 5, 26],

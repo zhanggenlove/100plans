@@ -13,6 +13,7 @@ const SpringGreeting = defineAsyncComponent(() => import('@/components/spring/Sp
 const RedEnvelope = defineAsyncComponent(() => import('@/components/spring/RedEnvelope.vue'))
 const BubbleShop = defineAsyncComponent(() => import('@/components/children/BubbleShop.vue'))
 const RosePost = defineAsyncComponent(() => import('@/components/valentine/RosePost.vue'))
+const Omamori = defineAsyncComponent(() => import('@/components/hanami/Omamori.vue'))
 const season = useSeasonStore()
 const { t, locale } = useI18n()
 const lucky = ref<{ open: () => void }>()
@@ -29,7 +30,14 @@ const studio = ref<{ ring?: () => void }>()
         <SpringGreeting />
       </div>
       <p v-else-if="season.active" class="eyebrow greeting">
-        <svg v-if="season.active === 'valentine'" viewBox="0 0 48 37" aria-hidden="true"
+        <svg v-if="season.active === 'hanami'" viewBox="0 0 40 40" aria-hidden="true">
+          <g transform="rotate(-7 20 20)">
+            <rect x="3" y="3" width="34" height="34" rx="5" fill="#ba3546"/>
+            <rect x="6" y="6" width="28" height="28" rx="2" stroke="#ffeacf" opacity=".84" fill="none"/>
+            <text x="20" y="28" lang="ja" text-anchor="middle" font-size="21" font-family="serif" fill="#fff9e8">桜</text>
+          </g>
+        </svg>
+        <svg v-else-if="season.active === 'valentine'" viewBox="0 0 48 37" aria-hidden="true"
           stroke="#662138" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
           <g transform="rotate(-9 23 18)">
             <rect x="4" y="6" width="38" height="26" rx="3" fill="#fff0ca" />
@@ -114,6 +122,7 @@ const studio = ref<{ ring?: () => void }>()
     <RedEnvelope v-else-if="season.active === 'spring'" ref="lucky" />
     <BubbleShop v-else-if="season.active === 'children'" ref="lucky" />
     <RosePost v-else-if="season.active === 'valentine'" ref="lucky" />
+    <Omamori v-else-if="season.active === 'hanami'" ref="lucky" />
     <SurpriseApp v-else ref="lucky" :key="season.active ?? 'default'" />
   </section>
 </template>
@@ -256,6 +265,9 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 .festive .random:hover svg { transform: translateY(-3px) rotate(-12deg); }
 .hero:has(.valentine) .browse { background: var(--accent); color: var(--surface); }
 .hero:has(.valentine) .greeting { text-transform: none; letter-spacing: .065em; font-size: 15px; }
+.hero:has(.hanami) .greeting { text-transform: none; font-size: 15px; letter-spacing: .09em; }
+.hero:has(.hanami) .greeting:lang(en) { font-size: 14px; letter-spacing: .02em; }
+.hero.festive:has(.hanami) { padding-block: clamp(78px, 6vw, 98px) clamp(122px, 11.8vw, 178px); }
 .holiday-art { width: 100%; aspect-ratio: 600 / 410; animation: rise .8s var(--ease) backwards; }
 .holiday-art:not(.christmas) { aspect-ratio: 600 / 440; }
 .hero:has(.children) h1 {
@@ -281,13 +293,15 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 }
 @media (min-width: 701px) and (max-width: 1120px) {
   .hero:has(.holiday-art:not(.christmas)) { padding-bottom: 122px; }
-  .hero:has(.children, .valentine) { padding-bottom: 142px; }
+  .hero:has(.children, .valentine), .hero.festive:has(.hanami) { padding-bottom: 142px; }
 }
 @media (max-width: 700px) {
   .hero.festive { padding-block: 54px 64px; gap: 28px; }
+  .hero.festive:has(.hanami) { padding-block: clamp(54px, 11vw, 74px) clamp(82px, 19vw, 104px); }
+  .hero:has(.hanami) .greeting:lang(en) { font-size: 13px; }
   .hero:has(.children) h1:lang(en) { font-size: clamp(32px, 10.5vw, 59px); }
-  .hero:has(.children) .actions:lang(ja) { gap: 12px; font-size: 13px; }
-  .hero:has(.children) .browse:lang(ja) { padding-inline: 12px; }
+  .hero:has(.children, .hanami) .actions:lang(ja) { gap: 12px; font-size: 13px; }
+  .hero:has(.children, .hanami) .browse:lang(ja) { padding-inline: 12px; }
   .festive .greeting { margin-bottom: 14px; }
   .festive .greeting svg { width: 29px; }
   .festive .greeting::after { display: none; }

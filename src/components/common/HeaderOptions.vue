@@ -146,7 +146,7 @@ function onFocusOut(event: FocusEvent) {
     top: auto;
     bottom: calc(100% + 6px);
     transform-origin: 85% bottom;
-    max-height: min(246px, 100dvh - 135px);
+    max-height: min(282px, 100dvh - var(--header-height) - 76px);
   }
   .dropdown button { padding-block: 8px; }
   .season button { padding-block: 6px; line-height: 20px; }

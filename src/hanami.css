@@ -1,0 +1,41 @@
+:root[data-holiday="hanami"] {
+  --paper: #fffaf4;
+  --surface: #fffdf8;
+  --soft: #f8e5e8;
+  --ink: #202f54;
+  --muted: #4e5770;
+  --line: #e6d9d6;
+  --accent: #b4315b;
+  --holiday-ink: #922348;
+  --sky: #ddecf5;
+  --horizon: #fff0dc;
+  --glint: #ffa8b3;
+  --elevation: 0 18px 52px -16px #30255040, 0 2px 6px #3f23460c;
+}
+:root.dark[data-holiday="hanami"] {
+  --paper: #151831;
+  --surface: #22223e;
+  --soft: #3a3150;
+  --ink: #fff5df;
+  --muted: #e0d5e1;
+  --line: #483d5d;
+  --accent: #ffb2c8;
+  --holiday-ink: #ffd99f;
+  --sky: #151d43;
+  --horizon: #584267;
+  --glint: #fb98ac;
+  --elevation: 0 18px 52px -16px #0b051acd, 0 2px 6px #0002;
+}
+[data-holiday="hanami"] .tile .art::after {
+  content: '';
+  position: absolute;
+  right: 1%;
+  top: 1%;
+  width: min(21%, 74px);
+  aspect-ratio: 80 / 62;
+  pointer-events: none;
+  background: url('./assets/sakura.svg') center / contain no-repeat;
+  transition: transform .66s var(--ease);
+}
+[data-holiday="hanami"] .tile:nth-child(3n+2) .art::after { left: 1%; right: auto; scale: -1 1; }
+[data-holiday="hanami"] .tile:hover .art::after { transform: rotate(-12deg) translate(-3px, 4px); }

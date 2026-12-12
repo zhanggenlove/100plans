@@ -1,7 +1,7 @@
 import { defineAsyncComponent as lazy } from 'vue'
 import {
-  Bubbles, Candy, Clock12, Coins, Feather, FerrisWheel, Flower2, Ghost, Gift, Heart,
-  Mail, MailOpen, PartyPopper, Rose, Snowflake, Sparkles, Sticker, TreePine,
+  Bubbles, Candy, Clock12, Coins, Feather, FerrisWheel, Flower, Flower2, Ghost, Gift, Heart,
+  Mail, MailOpen, PartyPopper, Rose, Snowflake, Sparkles, Sticker, Tag, TreePine, Wind,
 } from 'lucide-vue-next'
 import type { Holiday } from '@/stores/season'
 
@@ -60,5 +60,14 @@ export const scenes = {
     studio: lazy(() => import('../valentine/ValentineStudio.vue')),
     farewell: lazy(() => import('../valentine/ValentineFarewell.vue')),
     music: new URL('../../assets/valentine.mp3', import.meta.url).href,
+  },
+  hanami: {
+    icon: Flower, effectIcon: Wind, surpriseIcon: Tag,
+    garland: lazy(() => import('../hanami/SakuraBoughs.vue')),
+    atmosphere: lazy(() => import('../hanami/SakuraBreeze.vue')),
+    backdrop: lazy(() => import('../hanami/HanamiLake.vue')),
+    studio: lazy(() => import('../hanami/HanamiStudio.vue')),
+    farewell: lazy(() => import('../hanami/HanamiFarewell.vue')),
+    music: new URL('../../assets/hanami.mp3', import.meta.url).href,
   },
 } satisfies Record<Holiday, object>

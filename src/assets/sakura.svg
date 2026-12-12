@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 62">
+  <defs>
+    <g id="petal">
+      <path d="M0 0C-5-2-11-13-4-19L0-16L4-19C11-13 5-2 0 0Z" stroke="#b95172" stroke-width="1.1"/>
+      <path d="M0-2L-3-8M1-1L2-9" stroke="#eb8299" fill="none"/>
+      <path d="M-3-8h.1M2-9h.1" stroke="#f7af4d" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <g id="sakura">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      <circle r="2.8" fill="#feb357" stroke="#cc5977"/>
+    </g>
+  </defs>
+  <path fill="#ff9fb0" stroke="#c86485" d="M19 15Q14 3 4 7L6 10L3 11Q8 18 19 15ZM44 58Q39 48 52 42L51 54L48 53L47 58Z"/>
+  <use href="#sakura" transform="translate(49 23) rotate(21)" fill="#ffc0cf"/>
+  <use href="#sakura" transform="translate(26 30) rotate(-9) scale(.66)" fill="#fff2ed"/>
+  <path d="M65 31Q66 39 72 40Q65 41 65 49Q64 41 58 40Q64 39 65 31Z" fill="#ffd973" stroke="#b87941"/>
+</svg>
