@@ -1,0 +1,45 @@
+:root[data-holiday="spring"] {
+  --paper: #fffaf0;
+  --surface: #fffdf7;
+  --soft: #fae8d5;
+  --ink: #501f21;
+  --muted: #72504a;
+  --line: #ecd7be;
+  --accent: #bf231c;
+  --holiday-ink: #a4261b;
+  --sky: #ffe4c4;
+  --horizon: #fff2d2;
+  --glint: #ffbc28;
+  --elevation: 0 20px 54px -20px #75321244, 0 2px 8px #6e250708;
+}
+:root.dark[data-holiday="spring"] {
+  --paper: #2a1117;
+  --surface: #411821;
+  --soft: #55232a;
+  --ink: #fff2d5;
+  --muted: #f0cbbc;
+  --line: #693337;
+  --accent: #ffd173;
+  --holiday-ink: #ffcf74;
+  --sky: #430d1e;
+  --horizon: #892c2c;
+  --glint: #ffae3c;
+  --elevation: 0 20px 54px -20px #1a0209ca, 0 2px 8px #0003;
+}
+[data-holiday="spring"] .tile .art { overflow: hidden; }
+[data-holiday="spring"] .tile .art::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+  width: min(23%,98px);
+  aspect-ratio: 100 / 79;
+  background: url('./assets/plum.svg') top right / 100% auto no-repeat;
+  transform-origin: top right;
+  transition: transform .6s var(--ease);
+}
+[data-holiday="spring"] .tile:nth-child(3n+2) .art::after { top: -3%; rotate: -6deg; }
+[data-holiday="spring"] .tile:nth-child(3n) .art::after { width: min(19%,82px); }
+[data-holiday="spring"] .tile:hover .art::after { transform: rotate(-7deg) scale(1.06); }
+.dark[data-holiday="spring"] .tile .art::after { filter: drop-shadow(0 0 1px #fdc18595); }

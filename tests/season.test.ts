@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { scheduledHoliday } from '../src/stores/season'
+import { springFestival, springYear, zodiac } from '../src/stores/springCalendar'
 import { celebrationYear, countdown } from '../src/components/newyear/clock'
 
 test('the last second of the year turns into a greeting and keeps the same card year', () => {
@@ -11,6 +12,31 @@ test('the last second of the year turns into a greeting and keeps the same card 
   assert.deepEqual(countdown(new Date(2026, 11, 28)), { days: 4, time: '00:00:00' })
   assert.deepEqual(countdown(lastSecond), { days: 0, time: '00:00:01' })
   assert.equal(countdown(midnight), null)
+})
+
+for (const [year, month, date, mondayMonth, mondayDate] of [
+  [2023, 1, 22, 1, 16], [2024, 2, 10, 2, 5], [2025, 1, 29, 1, 27],
+  [2026, 2, 17, 2, 16], [2027, 2, 6, 2, 1], [2028, 1, 26, 1, 24],
+  [2029, 2, 13, 2, 12], [2030, 2, 3, 1, 28], [2033, 1, 31, 1, 31],
+] as const) {
+  test(`Spring Festival ${year} falls on ${month}/${date} and uses a local Monday boundary`, () => {
+    const start = new Date(year, mondayMonth - 1, mondayDate)
+    const end = new Date(year, mondayMonth - 1, mondayDate + 7)
+    assert.deepEqual(springFestival(year), new Date(year, month - 1, date))
+    assert.equal(scheduledHoliday(new Date(+start - 1)), null)
+    assert.equal(scheduledHoliday(start), 'spring')
+    assert.equal(scheduledHoliday(new Date(+end - 1)), 'spring')
+    assert.equal(scheduledHoliday(end), null)
+    assert.equal(springYear(new Date(year - 1, 11, 31)), year)
+    assert.equal(springYear(new Date(+end - 1)), year)
+    assert.equal(springYear(end), year + 1)
+  })
+}
+
+test('the greeting follows the Chinese sexagenary cycle', () => {
+  assert.deepEqual(zodiac(2024), { name: '甲辰', animal: 4 })
+  assert.deepEqual(zodiac(2027), { name: '丁未', animal: 7 })
+  assert.deepEqual(zodiac(2087), zodiac(2027))
 })
 
 // The holidays fall on every weekday at least once in these years.

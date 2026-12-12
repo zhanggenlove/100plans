@@ -9,6 +9,8 @@ import { scenes } from '@/components/holiday/scenes'
 const SnowBuddy = defineAsyncComponent(() => import('@/components/christmas/SnowBuddy.vue'))
 const NewYearGreeting = defineAsyncComponent(() => import('@/components/newyear/NewYearGreeting.vue'))
 const Postcard = defineAsyncComponent(() => import('@/components/newyear/Postcard.vue'))
+const SpringGreeting = defineAsyncComponent(() => import('@/components/spring/SpringGreeting.vue'))
+const RedEnvelope = defineAsyncComponent(() => import('@/components/spring/RedEnvelope.vue'))
 const season = useSeasonStore()
 const { t, locale } = useI18n()
 const lucky = ref<{ open: () => void }>()
@@ -20,6 +22,9 @@ const studio = ref<{ ring?: () => void }>()
     <div class="intro">
       <div v-if="season.active === 'newyear'" class="eyebrow midnight">
         <NewYearGreeting @midnight="studio?.ring?.()" />
+      </div>
+      <div v-else-if="season.active === 'spring'" class="eyebrow spring-greeting">
+        <SpringGreeting />
       </div>
       <p v-else-if="season.active" class="eyebrow greeting">
         <svg v-if="season.active === 'halloween'" viewBox="0 0 42 34" aria-hidden="true"
@@ -85,6 +90,7 @@ const studio = ref<{ ring?: () => void }>()
     </div>
     <SnowBuddy v-if="season.active === 'christmas'" class="buddy" />
     <Postcard v-if="season.active === 'newyear'" ref="lucky" />
+    <RedEnvelope v-else-if="season.active === 'spring'" ref="lucky" />
     <SurpriseApp v-else ref="lucky" :key="season.active ?? 'default'" />
   </section>
 </template>
@@ -226,7 +232,9 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 .festive .random svg { color: var(--accent); }
 .festive .random:hover svg { transform: translateY(-3px) rotate(-12deg); }
 .holiday-art { width: 100%; aspect-ratio: 600 / 410; animation: rise .8s var(--ease) backwards; }
-.holiday-art:is(.halloween,.newyear) { aspect-ratio: 600 / 440; }
+.holiday-art:is(.halloween,.newyear,.spring) { aspect-ratio: 600 / 440; }
+.spring-greeting { min-height: 34px; color: var(--holiday-ink); }
+.hero.festive:has(.spring-greeting) { padding-top: clamp(72px, 5.4vw, 88px); }
 .midnight { min-height: 29px; }
 .buddy { position: absolute; width: clamp(76px, 7.9vw, 110px); bottom: 3.2%; left: 37%; }
 @media (min-width: 941px) and (max-height: 850px) {
@@ -236,7 +244,7 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
   .buddy { bottom: 2%; left: 38%; width: 70px; }
 }
 @media (min-width: 701px) and (max-width: 1120px) {
-  .hero:has(.halloween,.newyear) { padding-bottom: 122px; }
+  .hero:has(.halloween,.newyear,.spring) { padding-bottom: 122px; }
 }
 @media (max-width: 700px) {
   .hero.festive { padding-block: 54px 64px; gap: 28px; }

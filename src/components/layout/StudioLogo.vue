@@ -8,7 +8,14 @@ const season = useSeasonStore()
 <template>
   <router-link class="wordmark" :to="'/' + locale">
     <img src="/favicon.svg" width="37" height="34" alt="" />100Plans
-    <svg v-if="season.active === 'newyear'" class="party-hat" viewBox="0 0 40 36" aria-hidden="true" stroke="#1c3254" stroke-width="1.6" stroke-linejoin="round">
+    <svg v-if="season.active === 'spring'" class="ingot" viewBox="0 0 42 32" aria-hidden="true" stroke="#702b14" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M2 11Q18 20 39 11Q34 28 24 28Q5 27 2 11Z" fill="#ee761c" />
+      <ellipse cx="21" cy="13" rx="12" ry="9" fill="#ffcd45" />
+      <path d="M3 10Q19 24 38 10L31 26Q21 32 10 26Z" fill="#ffb421" />
+      <path d="M13 12Q15 7 20 7M9 17L13 23M17 24L19 25" fill="none" stroke="#fff6af" stroke-width="2.5" stroke-linecap="round" />
+      <path fill="#ffda62" d="M34 1L36 5L40 6L36 8L34 12L32 8L28 6L32 5Z" />
+    </svg>
+    <svg v-else-if="season.active === 'newyear'" class="party-hat" viewBox="0 0 40 36" aria-hidden="true" stroke="#1c3254" stroke-width="1.6" stroke-linejoin="round">
       <path d="M7 28L19 6Q28 17 32 28Q19 33 7 28Z" fill="#ffc348" />
       <path d="M10 22l13-10 4 6-16 11-4-1Z" fill="#f16e5d" />
       <path d="M6 27Q19 30 32 26L34 30Q19 35 4 31Z" fill="#fff9dc" />
@@ -35,6 +42,7 @@ const season = useSeasonStore()
 .wordmark { position: relative; display: inline-flex; align-items: center; gap: 8px; font-weight: 760; font-size: 26px; letter-spacing: -.061em; }
 svg { width: 1.07em; position: absolute; right: -.5em; top: -.04em; transform: rotate(17deg); transition: transform .4s var(--ease); }
 .party-hat { top: -.19em; }
+.ingot { width: 1em; top: -.15em; }
 .wordmark:hover svg { transform: translateY(-2px) rotate(26deg); }
 img { transition: transform .55s var(--ease); }
 .wordmark:hover img { transform: translate(2px,-3px) rotate(-10deg); }

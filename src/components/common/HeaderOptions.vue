@@ -148,6 +148,7 @@ function onFocusOut(event: FocusEvent) {
     overflow-y: auto;
   }
   .dropdown button { padding-block: 8px; }
+  .season button { padding-block: 6px; }
   .modes { display: flex; }
   .modes button { flex-direction: column; gap: 4px; font-size: 12px; padding: 6px; white-space: nowrap; }
   .modes button[aria-pressed=true] { background: var(--soft); }
