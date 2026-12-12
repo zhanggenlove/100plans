@@ -2,12 +2,15 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { Check, ChevronDown, Globe2, Monitor, Moon, Sun } from 'lucide-vue-next'
+import { Check, ChevronDown, Globe2, Monitor, Moon, Sun, TreePine } from 'lucide-vue-next'
 import { useAppStore } from '@/stores/app'
+import { useSeasonStore } from '@/stores/season'
 
 const props = defineProps<{ type: 'language' | 'theme' }>()
+const emit = defineEmits<{ seasonChanged: [] }>()
 const { locale, t } = useI18n()
 const app = useAppStore()
+const season = useSeasonStore()
 const router = useRouter()
 const route = useRoute()
 const trigger = ref<HTMLButtonElement>()
@@ -19,6 +22,15 @@ const languages = [
 ]
 const modes = { light: Sun, dark: Moon, system: Monitor }
 const selected = computed(() => props.type === 'theme' ? app.themeMode : locale.value)
+
+function changeSeason() {
+  season.toggleChristmas()
+  if (!season.christmas && route.query.holiday === 'christmas') {
+    router.replace({ query: { ...route.query, holiday: undefined }, hash: route.hash })
+  }
+  close()
+  emit('seasonChanged')
+}
 
 function changeLanguage(code: string) {
   close()
@@ -55,6 +67,13 @@ function onFocusOut(event: FocusEvent) {
             <component :is="icon" :size="16" />{{ t('theme.' + mode) }}
             <Check v-if="selected === mode" class="ml-auto" :size="15" />
           </button>
+          <div class="season">
+            <button role="switch" :aria-checked="season.christmas" @click="changeSeason">
+              <TreePine :size="16" />
+              {{ t(season.scheduled ? 'christmas.theme' : 'christmas.preview') }}
+              <span class="switch" aria-hidden="true" />
+            </button>
+          </div>
         </template>
         <template v-else>
           <button v-for="l in languages" :key="l.code" :aria-pressed="selected === l.code"
@@ -94,6 +113,27 @@ function onFocusOut(event: FocusEvent) {
 }
 .dropdown button:hover { background: var(--soft); }
 .dropdown button[aria-pressed=true] { color: var(--accent); font-weight: 600; }
+.season { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); white-space: nowrap; }
+.season button { min-width: 11.75rem; }
+.switch {
+  display: flex;
+  margin-left: auto;
+  width: 30px;
+  border-radius: 20px;
+  background: var(--muted);
+  padding: 3px;
+  transition: background-color .22s;
+}
+.switch::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  background: var(--paper);
+  transition: transform .32s var(--ease);
+}
+[aria-checked=true] .switch { background: var(--spruce); }
+[aria-checked=true] .switch::before { transform: translateX(12px); }
 .drop-enter-active, .drop-leave-active { transition: opacity .2s, transform .25s var(--ease); }
 .drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-5px) scale(.97); }
 @media (max-width: 760px) {

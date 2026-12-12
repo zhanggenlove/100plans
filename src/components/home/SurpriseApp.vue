@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowUpRight, Dices, X } from 'lucide-vue-next'
+import { ArrowUpRight, Dices, Gift, X } from 'lucide-vue-next'
 import { useProductList } from '@/composables/useProduct'
+import { useSeasonStore } from '@/stores/season'
 
+const season = useSeasonStore()
 const { locale, t } = useI18n()
 const { products } = useProductList()
 const modal = ref<HTMLDialogElement>()
@@ -24,17 +26,25 @@ defineExpose({ open })
 
 <template>
   <Teleport to="body">
-    <dialog ref="modal" :aria-label="t('hero.random')" @click.self="modal?.close()" @close="index = -1">
+    <dialog ref="modal" :class="{ wrapped: season.christmas }"
+      :aria-label="t(season.christmas ? 'christmas.recommendation' : 'hero.random')" @click.self="modal?.close()" @close="index = -1">
       <div v-if="app" class="pick">
         <button type="button" class="close" :aria-label="t('search.close')" @click="modal?.close()"><X :size="19" /></button>
+        <div v-if="season.christmas" class="greeting">{{ t('christmas.recommendation') }}</div>
         <div :key="app.slug" class="result" aria-live="polite">
+          <div v-if="season.christmas" class="burst" aria-hidden="true">
+            <i v-for="n in 16" :key="n" :style="{ '--n': n }" />
+          </div>
           <img class="app-icon" width="94" height="94" :src="app.icon" alt="" />
           <p>{{ app.platforms.join(' · ') }}</p>
           <h2>{{ app.name }}</h2>
           <span>{{ app.subtitle }}</span>
         </div>
         <router-link :to="'/' + locale + '/app/' + app.slug" @click="modal?.close()">{{ t('hero.view') }}<ArrowUpRight :size="18" /></router-link>
-        <button type="button" class="roll" autofocus @click="roll"><Dices :size="19" /> {{ t('hero.again') }}</button>
+        <button type="button" class="roll" autofocus @click="roll">
+          <template v-if="season.christmas"><Gift :size="19" />{{ t('christmas.again') }}</template>
+          <template v-else><Dices :size="19" />{{ t('hero.again') }}</template>
+        </button>
       </div>
     </dialog>
   </Teleport>
@@ -55,5 +65,45 @@ a, .roll { display: flex; align-items: center; justify-content: center; width: 1
 a { background: var(--ink); color: var(--paper); }
 .roll { margin-top: 8px; }
 button:hover { color: var(--accent); }
+.wrapped .pick {
+  background: linear-gradient(180deg, var(--sky), transparent 60%);
+  border-top: 8px solid transparent;
+  border-image: repeating-linear-gradient(115deg, #c62e3a 0 10px, #fff 10px 16px, #166549 16px 26px, #fff 26px 32px) 8;
+  padding-top: 24px;
+}
+.wrapped .close { z-index: 1; }
+.greeting { color: var(--spruce); font-size: 14px; font-weight: 600; margin-bottom: 32px; }
+.wrapped .result { position: relative; }
+.wrapped .app-icon { animation: unwrap .7s var(--ease); }
+.burst {
+  position: absolute;
+  top: 47px;
+  left: 50%;
+  pointer-events: none;
+}
+.burst i {
+  position: absolute;
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  rotate: calc(22.5deg * var(--n));
+  opacity: 0;
+}
+.burst i:nth-child(3n) { background: var(--spruce); }
+.burst i:nth-child(3n + 1) { background: var(--glint); border-radius: 50%; height: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .burst i { animation: burst .92s var(--ease) both; }
+  .burst i:nth-child(even) { animation-delay: .13s; }
+}
+@keyframes burst {
+  0% { transform: translateY(-16px) scale(.5); opacity: 0; }
+  22% { opacity: 1; }
+  100% { transform: translateY(-118px) rotate(235deg); opacity: 0; }
+}
+@keyframes unwrap {
+  0% { transform: scale(.55) rotate(20deg); }
+  55% { transform: scale(1.08) rotate(-10deg); }
+}
 @keyframes up { from { opacity: 0; transform: translateY(10px) scale(.98); } }
 </style>

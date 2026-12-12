@@ -6,7 +6,8 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (to.path === from.path && to.fullPath !== from.fullPath && to.name === 'blog') return false
+    // Keep the reader's position when updating filters or dismissing a theme preview.
+    if (to.path === from.path && to.hash === from.hash && to.fullPath !== from.fullPath) return false
     if (to.hash === '#products' && to.name === 'home') {
       return {
         el: to.hash,

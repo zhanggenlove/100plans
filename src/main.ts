@@ -4,10 +4,12 @@ import { createI18n } from 'vue-i18n'
 import App from './App.vue'
 import router, { SUPPORTED_LOCALES, detectBrowserLocale } from './router'
 import { useAppStore } from './stores/app'
+import { useSeasonStore } from './stores/season'
 import en from './locales/en'
 import zh from './locales/zh'
 import ja from './locales/ja'
 import './style.css'
+import './christmas.css'
 
 const i18n = createI18n({
   legacy: false,
@@ -23,6 +25,7 @@ app.use(pinia)
 app.use(i18n)
 const appStore = useAppStore()
 appStore.initTheme()
+useSeasonStore()
 
 router.afterEach((to, _from, failure) => {
   if (failure) return

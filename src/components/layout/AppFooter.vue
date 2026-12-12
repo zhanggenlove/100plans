@@ -1,14 +1,19 @@
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Github, Mail } from 'lucide-vue-next'
 import StudioLogo from './StudioLogo.vue'
+import { useSeasonStore } from '@/stores/season'
 
+const ChristmasFarewell = defineAsyncComponent(() => import('@/components/christmas/ChristmasFarewell.vue'))
+const season = useSeasonStore()
 const { t, locale } = useI18n()
 const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer>
+  <footer :class="{ festive: season.christmas }">
+    <ChristmasFarewell v-if="season.christmas" />
     <div class="wrap">
       <div class="links">
         <StudioLogo />
@@ -38,6 +43,8 @@ const year = new Date().getFullYear()
 
 <style scoped>
 footer { border-top: 1px solid var(--line); }
+.festive { border: 0; }
+.festive .links { border-top: 1px solid var(--line); }
 .links, .legal, nav, .contact { display: flex; align-items: center; gap: 25px; }
 .links { padding-block: 44px; justify-content: space-between; font-size: 15px; font-weight: 540; }
 .legal { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-block: 24px 32px; }

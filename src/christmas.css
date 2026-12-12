@@ -1,0 +1,54 @@
+/* Keep seasonal color and operating-system appearance independent. */
+:root[data-holiday="christmas"] {
+  --paper: #f8fcfb;
+  --surface: #fffef9;
+  --soft: #e5f1ed;
+  --ink: #123831;
+  --muted: #4c6463;
+  --line: #cfdfdc;
+  --accent: #c62e3a;
+  --sky: #dfefef;
+  --horizon: #fff9ed;
+  --spruce: #116149;
+  --glint: #e09f24;
+  --snow: #fff;
+  --snow-shade: #c2dddf;
+  --pine: #77aaa0;
+  --winter-haze: #aecfcf;
+  --elevation: 0 20px 54px -20px #16393438, 0 2px 8px #16393408;
+}
+:root.dark[data-holiday="christmas"] {
+  --paper: #11272a;
+  --surface: #183436;
+  --soft: #214043;
+  --ink: #f7f6ea;
+  --muted: #b5cbc9;
+  --line: #324d50;
+  --accent: #ff8080;
+  --sky: #092529;
+  --horizon: #295251;
+  --spruce: #a9e9ce;
+  --glint: #ffe191;
+  --snow: #daedf1;
+  --snow-shade: #8eafb7;
+  --pine: #407477;
+  --winter-haze: #325a5e;
+  --elevation: 0 20px 54px -20px #0008, 0 2px 8px #0002;
+}
+
+/* A little fresh powder on both the app covers and their journal counterparts. */
+[data-holiday="christmas"] .tile .art::after {
+  content: '';
+  position: absolute;
+  inset: -3% 0 auto;
+  aspect-ratio: 360 / 43;
+  background: url('./assets/snowcap.svg') center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px #1d637414);
+  pointer-events: none;
+  transition: transform .5s var(--ease);
+}
+[data-holiday="christmas"] .tile:nth-child(2n) .art::after { scale: -1 1; }
+[data-holiday="christmas"] .tile:nth-child(3n) .art::after { top: -4%; }
+.dark[data-holiday="christmas"] .tile .art::after { opacity: .78; }
+[data-holiday="christmas"] .tile:hover .art::after { transform: translateY(-4px); }
+[data-holiday="christmas"] .tile .art { overflow: hidden; }

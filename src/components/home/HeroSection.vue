@@ -1,17 +1,30 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { defineAsyncComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowDown, Dices } from 'lucide-vue-next'
+import { ArrowDown, Dices, Gift } from 'lucide-vue-next'
 import SurpriseApp from './SurpriseApp.vue'
+import { useSeasonStore } from '@/stores/season'
 
+const ChristmasStudio = defineAsyncComponent(() => import('@/components/christmas/ChristmasStudio.vue'))
+const SnowBuddy = defineAsyncComponent(() => import('@/components/christmas/SnowBuddy.vue'))
+const season = useSeasonStore()
 const { t, locale } = useI18n()
 const lucky = ref<InstanceType<typeof SurpriseApp>>()
 </script>
 
 <template>
-  <section class="hero" aria-labelledby="tagline">
+  <section class="hero" :class="{ festive: season.christmas }" aria-labelledby="tagline">
     <div class="intro">
-      <p class="eyebrow">
+      <p v-if="season.christmas" class="eyebrow greeting">
+        <svg viewBox="0 0 46 32" aria-hidden="true" fill="#167550" stroke="#153c31" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 23Q15 17 10 23Q9 15 2 15Q6 10 2 4Q9 8 14 4Q14 12 21 11Q17 17 22 23ZM24 19Q30 12 26 8Q32 10 37 2Q37 10 44 10Q37 14 39 19Q32 16 32 23Z" />
+          <path d="M8 10L22 22M35 10L26 20" fill="none" />
+          <g fill="#e73540"><circle cx="20" cy="20" r="5" /><circle cx="28" cy="20" r="5" /><circle cx="24" cy="26" r="5" /></g>
+          <path d="M18 19l1-1m8 1 1-1m-6 7 1-1" stroke="#fff" />
+        </svg>
+        {{ t('christmas.greeting') }}
+      </p>
+      <p v-else class="eyebrow">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
           <path v-for="n in 6" :key="n" :transform="'rotate(' + (n * 30 - 7) + ' 12 12)'"
             d="M12 1v22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
@@ -28,12 +41,16 @@ const lucky = ref<InstanceType<typeof SurpriseApp>>()
           {{ t('hero.cta') }} <ArrowDown :size="18" />
         </router-link>
         <button class="random" aria-haspopup="dialog" @click="lucky?.open()">
-          <Dices :size="20" />{{ t('hero.random') }}
+          <template v-if="season.christmas"><Gift :size="20" />{{ t('christmas.gift') }}</template>
+          <template v-else><Dices :size="20" />{{ t('hero.random') }}</template>
         </button>
       </div>
     </div>
 
-    <div class="scene">
+    <div v-if="season.christmas" class="christmas-art">
+      <ChristmasStudio @gift="lucky?.open()" />
+    </div>
+    <div v-else class="scene">
       <img src="/images/studio.webp" :alt="t('hero.image')" width="1536" height="1024" fetchpriority="high" />
       <svg viewBox="0 0 1536 1024" fill="none" class="screen" aria-hidden="true">
         <g class="blink" fill="#141312">
@@ -50,6 +67,7 @@ const lucky = ref<InstanceType<typeof SurpriseApp>>()
         <path d="m32 20 18-6-12 24 21-8" />
       </svg>
     </div>
+    <SnowBuddy v-if="season.christmas" class="buddy" />
     <SurpriseApp ref="lucky" />
   </section>
 </template>
@@ -179,5 +197,31 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .naps path { animation: none; }
+}
+.hero.festive {
+  position: relative;
+  grid-template-columns: 51% 49%;
+  padding-block: clamp(65px, 5.4vw, 88px) clamp(82px, 7.1vw, 118px);
+}
+.festive .greeting { color: var(--spruce); }
+.festive .greeting svg { width: 34px; height: auto; animation: none; }
+.festive .greeting::after { content: ''; height: 1px; width: 34px; background-color: currentColor; opacity: .45; }
+.festive .random svg { color: var(--accent); }
+.festive .random:hover svg { transform: translateY(-3px) rotate(-12deg); }
+.christmas-art { width: 100%; aspect-ratio: 600 / 410; animation: rise .8s var(--ease) backwards; }
+.buddy { position: absolute; width: clamp(76px, 7.9vw, 110px); bottom: 3.2%; left: 37%; }
+@media (min-width: 941px) and (max-height: 850px) {
+  .hero.festive { padding-block: 52px 82px; }
+}
+@media (max-width: 940px) {
+  .buddy { bottom: 2%; left: 38%; width: 70px; }
+}
+@media (max-width: 700px) {
+  .hero.festive { padding-block: 54px 64px; gap: 28px; }
+  .festive .greeting { margin-bottom: 14px; }
+  .festive .greeting svg { width: 29px; }
+  .festive .greeting::after { display: none; }
+  .christmas-art { width: min(95%, 380px); }
+  .buddy { left: 4%; bottom: 1%; width: clamp(54px, 16.8vw, 74px); }
 }
 </style>
