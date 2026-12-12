@@ -19,6 +19,7 @@ const loaders: Record<string, () => Promise<ProductPolicy>> = {
   'ichigo-notes': async () => (await import('./policies/ichigo-notes')).ichigoNotesPolicy,
   'blechat': async () => (await import('./policies/blechat')).blechatPolicy,
   'soonie-days': async () => (await import('./policies/soonie-days')).soonieDaysPolicy,
+  'invoice-opus': async () => (await import('./policies/invoice-opus')).invoiceOpusPolicy,
   'seamroll': async () => (await import('./policies/seamroll')).seamrollPolicy,
 }
 
