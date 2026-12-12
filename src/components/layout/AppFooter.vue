@@ -7,7 +7,6 @@ import { useSeasonStore } from '@/stores/season'
 
 const season = useSeasonStore()
 const { t, locale } = useI18n()
-const year = new Date().getFullYear()
 </script>
 
 <template>
@@ -32,7 +31,7 @@ const year = new Date().getFullYear()
         </div>
       </div>
       <div class="legal">
-        <p>{{ t('footer.copyright', { year }) }}</p>
+        <p>{{ t('footer.copyright', { year: season.calendarYear }) }}</p>
         <router-link :to="'/' + locale + '/privacy'">{{ t('footer.sitePrivacy') }}</router-link>
         <router-link :to="'/' + locale + '/terms'">{{ t('footer.siteTerms') }}</router-link>
       </div>

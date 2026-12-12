@@ -1,24 +1,26 @@
 import { computed, onScopeDispose, ref, watchEffect } from 'vue'
 import { defineStore } from 'pinia'
 
-export const holidays = ['christmas', 'halloween'] as const
+export const holidays = ['christmas', 'halloween', 'newyear'] as const
 export type Holiday = typeof holidays[number]
 
 /** Local calendar dates, including weeks that span a month or a DST change. */
 export function scheduledHoliday(day: Date): Holiday | null {
   const year = day.getFullYear()
-  function inWeek(month: number, date: number) {
-    const weekday = new Date(year, month - 1, date).getDay()
+  function inWeek(month: number, date: number, eventYear = year) {
+    const weekday = new Date(eventYear, month - 1, date).getDay()
     const monday = date - (weekday + 6) % 7
-    return day >= new Date(year, month - 1, monday) && day < new Date(year, month - 1, monday + 7)
+    return day >= new Date(eventYear, month - 1, monday) && day < new Date(eventYear, month - 1, monday + 7)
   }
   if (inWeek(10, 31)) return 'halloween'
   if (inWeek(12, 25)) return 'christmas'
+  if (inWeek(1, 1, day.getMonth() === 11 ? year + 1 : year)) return 'newyear'
   return null
 }
 
 export const useSeasonStore = defineStore('season', () => {
   const scheduled = ref(scheduledHoliday(new Date()))
+  const calendarYear = ref(new Date().getFullYear())
   // undefined follows the calendar. null turns off a currently scheduled theme.
   const preview = new URLSearchParams(location.search).get('holiday')
   const override = ref<Holiday | null | undefined>(holidays.find(id => id === preview))
@@ -29,6 +31,7 @@ export const useSeasonStore = defineStore('season', () => {
   function refresh() {
     window.clearTimeout(midnight)
     const now = new Date()
+    calendarYear.value = now.getFullYear()
     const current = scheduledHoliday(now)
     if (scheduled.value !== current) override.value = undefined
     scheduled.value = current
@@ -57,5 +60,5 @@ export const useSeasonStore = defineStore('season', () => {
     delete document.documentElement.dataset.holiday
   })
 
-  return { scheduled, active, effects, toggle }
+  return { scheduled, active, calendarYear, effects, toggle }
 })

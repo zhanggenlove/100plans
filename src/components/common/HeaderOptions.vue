@@ -63,11 +63,13 @@ function onFocusOut(event: FocusEvent) {
     <Transition name="drop">
       <div v-if="opened" class="dropdown" @pointerdown.prevent>
         <template v-if="type === 'theme'">
-          <button v-for="(icon, mode) in modes" :key="mode" :aria-pressed="selected === mode"
-            @click="app.setTheme(mode); close()">
-            <component :is="icon" :size="16" />{{ t('theme.' + mode) }}
-            <Check v-if="selected === mode" class="ml-auto" :size="15" />
-          </button>
+          <div class="modes">
+            <button v-for="(icon, mode) in modes" :key="mode" :aria-pressed="selected === mode"
+              @click="app.setTheme(mode); close()">
+              <component :is="icon" :size="16" />{{ t('theme.' + mode) }}
+              <Check v-if="selected === mode" class="ml-auto" :size="15" />
+            </button>
+          </div>
           <div class="season">
             <button v-for="id in holidays" :key="id" role="switch" :aria-checked="season.active === id" @click="changeSeason(id)">
               <component :is="scenes[id].icon" :size="16" />
@@ -146,5 +148,9 @@ function onFocusOut(event: FocusEvent) {
     overflow-y: auto;
   }
   .dropdown button { padding-block: 8px; }
+  .modes { display: flex; }
+  .modes button { flex-direction: column; gap: 4px; font-size: 12px; padding: 6px; white-space: nowrap; }
+  .modes button[aria-pressed=true] { background: var(--soft); }
+  .modes .ml-auto { display: none; }
 }
 </style>

@@ -7,15 +7,21 @@ import { useSeasonStore } from '@/stores/season'
 import { scenes } from '@/components/holiday/scenes'
 
 const SnowBuddy = defineAsyncComponent(() => import('@/components/christmas/SnowBuddy.vue'))
+const NewYearGreeting = defineAsyncComponent(() => import('@/components/newyear/NewYearGreeting.vue'))
+const Postcard = defineAsyncComponent(() => import('@/components/newyear/Postcard.vue'))
 const season = useSeasonStore()
 const { t, locale } = useI18n()
-const lucky = ref<InstanceType<typeof SurpriseApp>>()
+const lucky = ref<{ open: () => void }>()
+const studio = ref<{ ring?: () => void }>()
 </script>
 
 <template>
   <section class="hero" :class="{ festive: season.active }" aria-labelledby="tagline">
     <div class="intro">
-      <p v-if="season.active" class="eyebrow greeting">
+      <div v-if="season.active === 'newyear'" class="eyebrow midnight">
+        <NewYearGreeting @midnight="studio?.ring?.()" />
+      </div>
+      <p v-else-if="season.active" class="eyebrow greeting">
         <svg v-if="season.active === 'halloween'" viewBox="0 0 42 34" aria-hidden="true"
           stroke="#342039" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
           <path d="M18 11Q21 5 14 3L21 1Q26 4 23 11" fill="#83924a" />
@@ -58,7 +64,7 @@ const lucky = ref<InstanceType<typeof SurpriseApp>>()
     </div>
 
     <div v-if="season.active" class="holiday-art" :class="season.active">
-      <component :is="scenes[season.active].studio" @treat="lucky?.open()" />
+      <component :is="scenes[season.active].studio" ref="studio" @treat="lucky?.open()" />
     </div>
     <div v-else class="scene">
       <img src="/images/studio.webp" :alt="t('hero.image')" width="1536" height="1024" fetchpriority="high" />
@@ -78,7 +84,8 @@ const lucky = ref<InstanceType<typeof SurpriseApp>>()
       </svg>
     </div>
     <SnowBuddy v-if="season.active === 'christmas'" class="buddy" />
-    <SurpriseApp ref="lucky" :key="season.active ?? 'default'" />
+    <Postcard v-if="season.active === 'newyear'" ref="lucky" />
+    <SurpriseApp v-else ref="lucky" :key="season.active ?? 'default'" />
   </section>
 </template>
 
@@ -219,7 +226,8 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 .festive .random svg { color: var(--accent); }
 .festive .random:hover svg { transform: translateY(-3px) rotate(-12deg); }
 .holiday-art { width: 100%; aspect-ratio: 600 / 410; animation: rise .8s var(--ease) backwards; }
-.holiday-art.halloween { aspect-ratio: 600 / 440; }
+.holiday-art:is(.halloween,.newyear) { aspect-ratio: 600 / 440; }
+.midnight { min-height: 29px; }
 .buddy { position: absolute; width: clamp(76px, 7.9vw, 110px); bottom: 3.2%; left: 37%; }
 @media (min-width: 941px) and (max-height: 850px) {
   .hero.festive { padding-block: 52px 82px; }
@@ -228,7 +236,7 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
   .buddy { bottom: 2%; left: 38%; width: 70px; }
 }
 @media (min-width: 701px) and (max-width: 1120px) {
-  .hero:has(.halloween) { padding-bottom: 122px; }
+  .hero:has(.halloween,.newyear) { padding-bottom: 122px; }
 }
 @media (max-width: 700px) {
   .hero.festive { padding-block: 54px 64px; gap: 28px; }

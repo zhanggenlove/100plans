@@ -55,13 +55,16 @@ git push origin main
 | --- | --- | --- | --- |
 | 万圣节 | 10 月 31 日 | [打开万圣节主题](http://127.0.0.1:5173/zh?holiday=halloween) | 《午夜猫须》原创器乐曲 |
 | 圣诞节 | 12 月 25 日 | [打开圣诞节主题](http://127.0.0.1:5173/zh?holiday=christmas) | 《铃儿响叮当》本站编曲，原曲由 James Lord Pierpont 于 1857 年发表 |
+| 元旦 | 1 月 1 日 | [打开元旦主题](http://127.0.0.1:5173/zh?holiday=newyear) | 《友谊地久天长》苏格兰传统旋律，本站编曲 |
 
-也可以从导航栏的外观菜单切换节日。手动选择在站内跳转时保留，重新加载不带预览参数的网址或跨过节日边界后恢复自动判断。星光和雪花按钮分别控制萤火虫与飘雪。系统开启「减少动态效果」时会隐藏这些效果及按钮。
+元旦周接在圣诞周之后。12 月打开元旦主题的首页会显示跨年倒计时，在访客当地零点换成祝福并播放闹钟动画。点击礼花筒可切换三款新年明信片，在浏览器内保存为 1440 × 1680 的 PNG。
+
+也可以从导航栏的外观菜单切换节日。手动选择在站内跳转时保留，重新加载不带预览参数的网址或跨过节日边界后恢复自动判断。星光、雪花和礼花筒按钮分别控制萤火虫、飘雪与彩纸。系统开启「减少动态效果」时会隐藏这些效果及按钮。
 
 音符按钮单独控制配乐。首次点击才加载音频并循环播放，暂停后可从原处继续。站内跳转保留进度，切换或关闭节日主题时停止播放并释放音频。
 
 - 日期判断在 `src/stores/season.ts`，运行 `node --import tsx --test tests/season.test.ts` 检查不同年份的起止边界。
-- 插画和音轨入口在 `src/components/holiday/scenes.ts`，播放器逻辑在 `src/composables/useHolidayMusic.ts`。节日配色分别在 `src/halloween.css` 和 `src/christmas.css`。
+- 插画和音轨入口在 `src/components/holiday/scenes.ts`，播放器逻辑在 `src/composables/useHolidayMusic.ts`。节日配色分别在 `src/halloween.css`、`src/christmas.css` 和 `src/newyear.css`。
 
 ---
 

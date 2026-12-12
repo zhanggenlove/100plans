@@ -1,0 +1,44 @@
+:root[data-holiday="newyear"] {
+  --paper: #fffdf7;
+  --surface: #fffefb;
+  --soft: #e6f1f7;
+  --ink: #122f53;
+  --muted: #405b71;
+  --line: #d5e2e9;
+  --accent: #be402a;
+  --holiday-ink: #125f74;
+  --sky: #cce8ff;
+  --horizon: #fff1cc;
+  --glint: #ffc542;
+  --elevation: 0 20px 54px -20px #133e6544, 0 2px 8px #133e6508;
+}
+:root.dark[data-holiday="newyear"] {
+  --paper: #0b1d35;
+  --surface: #102846;
+  --soft: #1d3c5d;
+  --ink: #fff8df;
+  --muted: #caddec;
+  --line: #2d4762;
+  --accent: #ffd475;
+  --holiday-ink: #a2e9ef;
+  --sky: #0b1940;
+  --horizon: #1c5378;
+  --glint: #ffdb82;
+  --elevation: 0 20px 54px -20px #070f29bb, 0 2px 8px #0003;
+}
+[data-holiday="newyear"] .tile .art { overflow: hidden; }
+[data-holiday="newyear"] .tile .art::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: min(24%, 104px);
+  aspect-ratio: 4 / 3;
+  top: 0;
+  right: 0;
+  background: url('./assets/streamers.svg') no-repeat top right / contain;
+  transform-origin: top right;
+  transition: transform .48s var(--ease);
+}
+[data-holiday="newyear"] .tile:nth-child(3n+2) .art::after { filter: hue-rotate(165deg); }
+[data-holiday="newyear"] .tile:nth-child(3n) .art::after { filter: hue-rotate(305deg); }
+[data-holiday="newyear"] .tile:hover .art::after { transform: rotate(-7deg) scale(1.12); }

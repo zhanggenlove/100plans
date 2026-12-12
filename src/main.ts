@@ -11,6 +11,7 @@ import ja from './locales/ja'
 import './style.css'
 import './christmas.css'
 import './halloween.css'
+import './newyear.css'
 
 const i18n = createI18n({
   legacy: false,
