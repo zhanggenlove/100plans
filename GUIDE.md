@@ -209,17 +209,20 @@ const APP_NAMES: Record<string, string> = {
 
 搜索功能会自动读取 `products` 数组，**无需额外配置**。
 
-### 步骤 7：更新 sitemap
+### 步骤 7：检查搜索结果与收录
 
-编辑 `public/sitemap.xml`，为新产品添加条目（3 个语言 × 3 个页面 = 9 个 URL）。
+在 `src/data/product-search.ts` 为产品写中、英、日三种语言的搜索标题和简介。标题包含产品名和一个主要用途，简介给出真实使用场景。预告产品上架时，同步更新 `status` 和三语文案。参考[选词与页面分工](docs/seo-keywords.md)。
 
-### 步骤 8：提交并推送
+运行 `npm run build`，构建会从公开路由生成 `dist/sitemap.xml`，检查正文、规范网址、语言版本和站内链接。旧名称、缺少正文的政策页和节日预览均不单独收录。添加政策后会自动加入对应的隐私与条款网址。
+
+### 步骤 8：提交并发布
 
 ```bash
 git add -A
 git commit -m "feat: add Your App product page"
-git push
 ```
+
+正式站按第八节发布。向 GitHub 的 main 分支推送会触发旧站工作流。
 
 ---
 
@@ -257,7 +260,7 @@ export default {
 - 主题可选 `guide`、`practice`、`design`、`development` 和 `announcement`。后面按顺序填写关联产品的 slug。第一个产品提供封面图标。
 - 页面会用 `title` 生成唯一的一级标题，正文小节从 `##` 开始。站内链接应使用对应语言的路径，例如 `/zh/app/ichigo-notes`。
 - 截图单独成段，例如 `![搜索栏内输入 @todo](/images/screenshots/ichigo-notes/iphone-04.jpg "搜索待办并跳回原始笔记。")`。连续两张截图之间空一行即可并排显示，每种语言都要写替代文字和图注。
-- 站内搜索自动收录标题、摘要和标签。`npm run build` 生成三语静态正文、结构化数据和 `public/og/blog/<语言>/<slug>.png`，并将博客网址加到 `dist/sitemap.xml`。博客无需手动修改 `public/sitemap.xml`。
+- 站内搜索自动收录标题、摘要和标签。`npm run build` 生成三语静态正文、结构化数据和 `public/og/blog/<语言>/<slug>.png`，并将博客网址加到 `dist/sitemap.xml`。标签含产品 slug 时，产品页与文章会互相链接。
 
 ---
 
@@ -332,6 +335,10 @@ npm run preview
 
 ## 八、部署相关
 
+### 正式站 100plans.app
+
+正式站在 Cloudflare Workers 的 `100plans` 项目。发布 `dist` 时使用 `drop-trailing-slash` 和 `404-page`，保留生成的 `404.html`，把 `_redirects` 作为静态资源的跳转规则。发布后检查 [sitemap.xml](https://100plans.app/sitemap.xml) 和 [robots.txt](https://100plans.app/robots.txt)。下面两个旧站的 Git 推送流程独立运行。
+
 ### GitHub Pages (zhanggenlove.github.io)
 
 - 自动触发：每次 `git push origin main`
@@ -362,6 +369,7 @@ npm run preview
 - [ ] `src/data/policy-loader.ts` — 注册懒加载
 - [ ] `scripts/fetch-appstore.ts` — App Store 产品注册 ID
 - [ ] 核对应用集插图与构建生成的 `public/og/<slug>.png`
-- [ ] `public/sitemap.xml` — 添加新 URL
+- [ ] `src/data/product-search.ts` — 产品标题、简介和发布状态
+- [ ] `npm run build` — 生成静态页并验证站点地图与链接
 - [ ] `src/components/product/FeatureSection.vue` — 新 Lucide 图标（如有）
-- [ ] `git push` — 自动构建部署
+- [ ] 将构建产物发布到正式站，检查产品网址与政策页

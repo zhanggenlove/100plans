@@ -1,4 +1,4 @@
-import type { BlogPost } from '@/types/blog'
+import type { BlogPost } from '../types/blog'
 import blechat from './posts/blechat'
 import clipkey from './posts/clipkey'
 import coinFocus from './posts/coin-focus-story'

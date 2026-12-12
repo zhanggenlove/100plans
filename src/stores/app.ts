@@ -12,7 +12,7 @@ function applyTheme(resolved: 'light' | 'dark') {
 }
 
 export const useAppStore = defineStore('app', () => {
-  const saved = localStorage.getItem('theme') as ThemeMode | null
+  const saved = typeof window === 'undefined' ? null : localStorage.getItem('theme') as ThemeMode | null
   const themeMode = ref<ThemeMode>(saved ?? 'system')
 
   function resolveTheme(): 'light' | 'dark' {

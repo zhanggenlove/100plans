@@ -9,6 +9,7 @@ const { t, locale } = useI18n()
 useSeoMeta(() => ({
   title: t('notFound.title'),
   description: t('notFound.message'),
+  noindex: true,
 }))
 </script>
 

@@ -8,10 +8,10 @@ import { useSeoMeta } from '@/composables/useSeoMeta'
 import { useSeasonStore } from '@/stores/season'
 
 const season = useSeasonStore()
-const { t, locale } = useI18n()
+const { t } = useI18n()
 useSeoMeta(() => ({
-  title: [t('hero.title'), t('hero.lead') + t('hero.emphasis')].join(locale.value === 'en' ? ' ' : ''),
-  description: t('hero.subtitle'),
+  title: t('hero.searchTitle'),
+  description: t('hero.searchDescription'),
 }))
 </script>
 

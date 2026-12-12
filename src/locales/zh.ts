@@ -204,6 +204,8 @@ export default {
     failed: '暂时没能保存御守，请再试一次。',
   },
   hero: {
+    searchTitle: 'iPhone、iPad、Mac 和网页上的独立应用',
+    searchDescription: '探索 100Plans 的独立应用。从 Markdown 笔记、PDF 扫描和文件解压，到剪贴板管理和 Mac 休息提醒，查看功能、截图与实际使用教程。',
     badge: '独立应用工作室',
     title: '用心做应用，',
     lead: '',
@@ -257,6 +259,7 @@ export default {
     notFound: '未找到该产品',
   },
   blog: {
+    searchTitle: '应用使用教程与独立开发手记',
     title: '博客',
     subtitle: '从一张车票、一份租约到一首歌，聊聊日常的小麻烦，以及我们为此做的应用。',
     allPosts: '全部',

@@ -204,6 +204,8 @@ export default {
     failed: 'Couldn’t save your charm. Please try again.',
   },
   hero: {
+    searchTitle: 'Independent apps for iPhone, iPad, Mac and the web',
+    searchDescription: 'Explore independent apps from 100Plans for Markdown notes, PDF scanning, ZIP extraction and Mac break reminders. See screenshots and practical guides.',
     badge: 'Independent app studio',
     title: 'Thoughtful apps',
     lead: 'for ',
@@ -257,6 +259,7 @@ export default {
     notFound: 'Product not found.',
   },
   blog: {
+    searchTitle: 'App guides and independent development notes',
     title: 'Blog',
     subtitle: 'From a train ticket to a favorite song, the little problems behind our apps and how to solve them.',
     allPosts: 'All',

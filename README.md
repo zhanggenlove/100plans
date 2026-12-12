@@ -13,12 +13,12 @@ Personal product showcase website for 100Plans indie developer studio.
 
 ## Features
 
-- 8 app products with detailed pages
+- App catalogue with product pages and related guides
 - Trilingual support (English, Chinese, Japanese)
 - Light / Dark / System theme
 - Privacy Policy & Terms of Service per product
 - Responsive design (mobile-first)
-- SEO with hreflang tags
+- Prerendered Vue pages, localized metadata, JSON-LD and an automatically verified sitemap
 - Page transitions and hover animations
 
 ## Development
@@ -36,6 +36,8 @@ npm run preview
 ```
 
 ## Deployment
+
+The production site at [100plans.app](https://100plans.app) uses Cloudflare Workers Static Assets. See [the deployment notes](GUIDE.md#八部署相关) for routing and [the keyword plan](docs/seo-keywords.md) for search topics. GitHub pushes operate the older sites separately.
 
 **Vercel**: Push to GitHub, connect the repo on Vercel. `vercel.json` handles SPA rewrites.
 

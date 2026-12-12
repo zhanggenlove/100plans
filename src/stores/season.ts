@@ -31,10 +31,12 @@ export function scheduledHoliday(day: Date): Holiday | null {
 }
 
 export const useSeasonStore = defineStore('season', () => {
-  const scheduled = ref(scheduledHoliday(new Date()))
+  // Build the timeless catalogue. Holiday dates and previews belong to the visitor.
+  const browser = typeof window !== 'undefined'
+  const scheduled = ref(browser ? scheduledHoliday(new Date()) : null)
   const calendarYear = ref(new Date().getFullYear())
   // undefined follows the calendar. null turns off a currently scheduled theme.
-  const preview = new URLSearchParams(location.search).get('holiday')
+  const preview = browser ? new URLSearchParams(location.search).get('holiday') : null
   const override = ref<Holiday | null | undefined>(holidays.find(id => id === preview))
   const active = computed(() => override.value === undefined ? scheduled.value : override.value)
   const effects = ref(true)
@@ -55,6 +57,8 @@ export const useSeasonStore = defineStore('season', () => {
     if (active.value !== holiday) override.value = holiday
     else override.value = scheduled.value === holiday ? null : undefined
   }
+
+  if (!browser) return { scheduled, active, calendarYear, effects, toggle }
 
   watchEffect(() => {
     const root = document.documentElement

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "tsx scripts/fetch-appstore.ts && tsx scripts/generate-og.ts",
-    "build": "vue-tsc -b && vite build && tsx scripts/generate-route-pages.ts",
+    "build": "vue-tsc -b && vite build --ssrManifest && vite build --ssr scripts/generate-route-pages.ts --outDir node_modules/.tmp/prerender && node node_modules/.tmp/prerender/generate-route-pages.js",
     "preview": "vite preview"
   },
   "dependencies": {

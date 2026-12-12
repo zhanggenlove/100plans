@@ -5,7 +5,8 @@ import { useI18n } from 'vue-i18n'
 import ProductHuntBadge from '@/components/ProductHuntBadge.vue'
 import ProductNav from '@/components/product/ProductNav.vue'
 import { useProduct } from '@/composables/useProduct'
-import { SITE_BASE, useProductJsonLd, useSeoMeta } from '@/composables/useSeoMeta'
+import { useProductSeo } from '@/composables/useProductSeo'
+import RelatedReading from '@/components/product/RelatedReading.vue'
 import LandingActions from './LandingActions.vue'
 
 const props = defineProps<{
@@ -18,28 +19,12 @@ const prefix = music ? 'ms' : 'zzzappy'
 const icon = music ? '/images/apps/music-switch-hd.png' : '/images/apps/zzzappy-icon-hd.png'
 const featureKey = music ? 'ms.feat' : 'zzzappy.moreF'
 const { t, locale } = useI18n()
-const { product, localized } = useProduct(props.slug)
+const { product } = useProduct(props.slug)
 const title = computed(() => music ? t('ms.appName') : 'Zzzappy')
 const faq = ref<number | null>(null)
 const badgeFailed = ref(false)
 
-useSeoMeta(() => ({
-  title: `${title.value} — ${t(`${prefix}.tagline`)}`,
-  description: localized.value?.description,
-}))
-
-useProductJsonLd(() => {
-  const item = localized.value
-  if (!item) return null
-  return {
-    name: item.name,
-    description: item.description,
-    platforms: item.platforms,
-    url: `${SITE_BASE}/${locale.value}/app/${item.slug}`,
-    icon: `${SITE_BASE}${item.icon}`,
-    price: item.pricing.type === 'free' ? 0 : item.pricing.items?.at(-1)?.price.replace(/^\$/, ''),
-  }
-})
+useProductSeo(() => product.value)
 </script>
 
 <template>
@@ -105,6 +90,8 @@ useProductJsonLd(() => {
         </div>
       </div>
     </section>
+
+    <RelatedReading :slug="slug" />
 
     <section class="closing">
       <img :src="icon" width="58" height="58" alt="" class="app-icon" />

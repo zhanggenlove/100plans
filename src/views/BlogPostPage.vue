@@ -38,6 +38,7 @@ useSeoMeta(() => ({
   title: post.value ? localize(post.value.title) : t('blog.title'),
   description: post.value ? localize(post.value.excerpt) : t('blog.subtitle'),
   post: post.value,
+  noindex: !post.value,
 }))
 </script>
 

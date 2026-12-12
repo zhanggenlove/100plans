@@ -44,9 +44,5 @@ router.afterEach((to, _from, failure) => {
 })
 
 app.use(router)
-// Leave the pre-rendered journal readable while the first route downloads.
-if (document.querySelector('#app > .static-journal')) {
-  router.isReady().then(() => app.mount('#app'))
-} else {
-  app.mount('#app')
-}
+// Keep the static page readable until all components for the initial route are available.
+router.isReady().then(() => app.mount('#app'))

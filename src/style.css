@@ -127,16 +127,7 @@ dialog { color: var(--ink); }
   .post-photos a[href*="/iphone-"] { width: 11.5rem; }
 }
 
-.static-journal {
-  padding-block: clamp(2.75rem, 7vw, 6rem);
-  max-width: 44rem;
-  overflow-wrap: anywhere;
-  color: var(--ink);
-  --tw-prose-headings: var(--ink);
-  --tw-prose-links: var(--ink);
-  --tw-prose-bold: var(--ink);
-  --tw-prose-code: var(--ink);
-  --tw-prose-quotes: var(--ink);
-}
-.static-journal h1 { margin-top: 1em; font-family: var(--serif); font-weight: 500; line-height: 1.35; }
-.static-journal table { display: block; overflow-x: auto; }
+.language-entry { padding: 15vh 1rem; text-align: center; }
+.language-entry h1 { font: 600 2.4rem var(--serif); }
+.language-entry nav { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; }
+.language-entry a { text-decoration: underline; text-underline-offset: .3em; }

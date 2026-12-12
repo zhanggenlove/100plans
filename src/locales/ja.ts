@@ -204,6 +204,8 @@ export default {
     failed: '保存できませんでした。もう一度お試しください。',
   },
   hero: {
+    searchTitle: 'iPhone・iPad・Mac とブラウザで使える個人開発アプリ',
+    searchDescription: 'Markdown メモ、書類の PDF 化、ファイルの解凍、Mac の休憩リマインダーなど、100Plans のアプリをスクリーンショットや活用例とともに紹介します。',
     badge: '個人開発スタジオ',
     title: '日々に寄り添う',
     lead: '',
@@ -257,6 +259,7 @@ export default {
     notFound: 'プロダクトが見つかりません',
   },
   blog: {
+    searchTitle: 'アプリの使い方と個人開発の記録',
     title: 'ブログ',
     subtitle: '電車の切符やお気に入りの一曲。身近な困りごとをきっかけに生まれたアプリと、その使い方を紹介します。',
     allPosts: 'すべて',

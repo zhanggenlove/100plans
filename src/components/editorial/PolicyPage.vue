@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onServerPrefetch, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useProduct } from '@/composables/useProduct'
 import { useSeoMeta } from '@/composables/useSeoMeta'
-import { loadPolicy } from '@/data/policy-loader'
+import { hasPolicy, loadPolicy } from '@/data/policy-loader'
 import type { Locale, LocalizedString } from '@/types/product'
 import ReadingPage from './ReadingPage.vue'
 
@@ -31,7 +31,11 @@ const messages = computed(() => ({
   ja: { missing: 'この文書はまだ公開されていません。', loading: '読み込み中…', error: '文書を読み込めませんでした。', retry: '再試行' },
 })[language.value])
 
-if (!props.site) {
+if (import.meta.env.SSR && !props.site) {
+  onServerPrefetch(async () => {
+    policy.value = (await loadPolicy(slug.value))?.[props.kind]
+  })
+} else if (!props.site) {
   watch([slug, retry], async ([id], _, onCleanup) => {
     let cancelled = false
     onCleanup(() => { cancelled = true })
@@ -53,6 +57,7 @@ if (!props.site) {
 useSeoMeta(() => ({
   title: product.value ? `${title.value} — ${product.value.name}` : title.value,
   description: `${product.value?.name ?? '100Plans'} · ${title.value}`,
+  noindex: !props.site && !hasPolicy(slug.value),
 }))
 </script>
 

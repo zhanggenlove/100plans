@@ -12,7 +12,7 @@ import { useJournal } from '@/components/editorial/useJournal'
 const { locale, t, localize, topic, topics } = useJournal()
 
 useSeoMeta(() => ({
-  title: t('blog.title'),
+  title: t('blog.searchTitle'),
   description: t('blog.subtitle'),
 }))
 

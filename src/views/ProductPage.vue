@@ -3,7 +3,8 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowLeft, ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-vue-next'
 import { useProduct, useProductList } from '@/composables/useProduct'
-import { SITE_BASE, useProductJsonLd, useSeoMeta } from '@/composables/useSeoMeta'
+import { useProductSeo } from '@/composables/useProductSeo'
+import RelatedReading from '@/components/product/RelatedReading.vue'
 import { hasPolicy } from '@/data/policy-loader'
 import ProductNav from '@/components/product/ProductNav.vue'
 import ProductHero from '@/components/product/ProductHero.vue'
@@ -11,7 +12,7 @@ import ScreenshotGallery from '@/components/product/ScreenshotGallery.vue'
 import FeatureSection from '@/components/product/FeatureSection.vue'
 
 const { t, locale } = useI18n()
-const { localized: app } = useProduct()
+const { product, localized: app } = useProduct()
 const { products } = useProductList()
 const catalogue = computed(() => `/${locale.value}#products`)
 const related = computed(() => {
@@ -27,24 +28,7 @@ const related = computed(() => {
     .slice(0, 4)
 })
 
-useSeoMeta(() => ({
-  title: app.value?.name ?? t('product.notFound'),
-  description: app.value?.subtitle,
-}))
-useProductJsonLd(() => {
-  const p = app.value
-  if (!p) return null
-  return {
-    name: p.name,
-    description: p.subtitle,
-    url: `${SITE_BASE}/${locale.value}/app/${p.slug}`,
-    icon: new URL(p.icon, SITE_BASE).href,
-    platforms: p.platforms,
-    rating: Number(p.meta.rating) || undefined,
-    ratingCount: p.meta.ratingCount,
-    price: p.status === 'released' && p.pricing.type === 'free' ? 0 : undefined,
-  }
-})
+useProductSeo(() => product.value)
 
 const unavailable = ref(false)
 const showGallery = computed(() => !!app.value?.screenshots.length && !unavailable.value)
@@ -144,6 +128,8 @@ watch(description, (el, _, onCleanup) => {
         </div>
       </dl>
     </section>
+
+    <RelatedReading :slug="app.slug" />
 
     <section class="more">
       <h2>{{ t('product.moreApps') }}</h2>
