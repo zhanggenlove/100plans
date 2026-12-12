@@ -8,7 +8,14 @@ const season = useSeasonStore()
 <template>
   <router-link class="wordmark" :to="'/' + locale">
     <img src="/favicon.svg" width="37" height="34" alt="" />100Plans
-    <svg v-if="season.active === 'children'" class="cap" viewBox="0 0 44 38" aria-hidden="true" stroke="#203156" stroke-width="1.7" stroke-linejoin="round">
+    <svg v-if="season.active === 'valentine'" class="beret" viewBox="0 0 44 32" aria-hidden="true" stroke="#562039" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M20 8q-2-5 2-6l3 1-1 5" fill="#ad1833"/>
+      <path d="M9 22C-3 18 2 9 18 7C31 3 47 13 37 22Z" fill="#e44155"/>
+      <path d="M7 20Q22 17 37 20L34 25Q21 23 10 26Z" fill="#b22041"/>
+      <path d="M8 15l6-4" stroke="#ffa098" stroke-width="2.6"/>
+      <path d="M29 18Q19 10 26 10L29 12Q33 7 35 12Q36 15 29 18" stroke-width="1.2" fill="#ffda82"/>
+    </svg>
+    <svg v-else-if="season.active === 'children'" class="cap" viewBox="0 0 44 38" aria-hidden="true" stroke="#203156" stroke-width="1.7" stroke-linejoin="round">
       <g class="propeller">
         <path d="M20 6C1 14 0-2 20 5C41-2 38 13 20 6Z" fill="#ffcc43" />
         <circle cx="20" cy="6" r="2.4" fill="#ff644c" />
@@ -52,6 +59,7 @@ const season = useSeasonStore()
 svg { width: 1.07em; position: absolute; right: -.5em; top: -.04em; transform: rotate(17deg); transition: transform .4s var(--ease); }
 .party-hat { top: -.19em; }
 .ingot { width: 1em; top: -.15em; }
+.beret { top: -.17em; }
 .cap { top: -.33em; right: -.57em; }
 .propeller { transform-origin: 20px 6px; }
 .wordmark:hover .propeller { animation: whirl .48s linear infinite; }

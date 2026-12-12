@@ -149,9 +149,9 @@ function onFocusOut(event: FocusEvent) {
     max-height: min(246px, 100dvh - 135px);
   }
   .dropdown button { padding-block: 8px; }
-  .season button { padding-block: 6px; }
+  .season button { padding-block: 6px; line-height: 20px; }
   .modes { display: flex; }
-  .modes button { flex-direction: column; gap: 4px; font-size: 12px; padding: 6px; white-space: nowrap; }
+  .modes button { justify-content: center; gap: 4px; font-size: 12px; padding: 7px 4px; white-space: nowrap; }
   .modes button[aria-pressed=true] { background: var(--soft); }
   .modes .ml-auto { display: none; }
 }

@@ -12,6 +12,7 @@ const Postcard = defineAsyncComponent(() => import('@/components/newyear/Postcar
 const SpringGreeting = defineAsyncComponent(() => import('@/components/spring/SpringGreeting.vue'))
 const RedEnvelope = defineAsyncComponent(() => import('@/components/spring/RedEnvelope.vue'))
 const BubbleShop = defineAsyncComponent(() => import('@/components/children/BubbleShop.vue'))
+const RosePost = defineAsyncComponent(() => import('@/components/valentine/RosePost.vue'))
 const season = useSeasonStore()
 const { t, locale } = useI18n()
 const lucky = ref<{ open: () => void }>()
@@ -28,7 +29,17 @@ const studio = ref<{ ring?: () => void }>()
         <SpringGreeting />
       </div>
       <p v-else-if="season.active" class="eyebrow greeting">
-        <svg v-if="season.active === 'children'" viewBox="0 0 42 42" aria-hidden="true"
+        <svg v-if="season.active === 'valentine'" viewBox="0 0 48 37" aria-hidden="true"
+          stroke="#662138" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(-9 23 18)">
+            <rect x="4" y="6" width="38" height="26" rx="3" fill="#fff0ca" />
+            <path d="M6 30L23 15L40 30" fill="#ffc5ae" />
+            <path d="M5 8L23 22L41 8" fill="#fffbeb" />
+            <path d="M23 27C6 16 20 10 23 17C28 10 39 17 23 27Z" fill="#eb3551" />
+            <path d="M18 19L19 18" stroke="#ffd4bc"/>
+          </g>
+        </svg>
+        <svg v-else-if="season.active === 'children'" viewBox="0 0 42 42" aria-hidden="true"
           stroke="#203455" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
           <g stroke="#ff9f15" stroke-width="3">
             <path v-for="n in 10" :key="n" :transform="'rotate('+n*36+' 21 21)'" d="M21 1.6V5" />
@@ -102,6 +113,7 @@ const studio = ref<{ ring?: () => void }>()
     <Postcard v-if="season.active === 'newyear'" ref="lucky" />
     <RedEnvelope v-else-if="season.active === 'spring'" ref="lucky" />
     <BubbleShop v-else-if="season.active === 'children'" ref="lucky" />
+    <RosePost v-else-if="season.active === 'valentine'" ref="lucky" />
     <SurpriseApp v-else ref="lucky" :key="season.active ?? 'default'" />
   </section>
 </template>
@@ -242,6 +254,8 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 .festive .greeting::after { content: ''; height: 1px; width: 34px; background-color: currentColor; opacity: .45; }
 .festive .random svg { color: var(--accent); }
 .festive .random:hover svg { transform: translateY(-3px) rotate(-12deg); }
+.hero:has(.valentine) .browse { background: var(--accent); color: var(--surface); }
+.hero:has(.valentine) .greeting { text-transform: none; letter-spacing: .065em; font-size: 15px; }
 .holiday-art { width: 100%; aspect-ratio: 600 / 410; animation: rise .8s var(--ease) backwards; }
 .holiday-art:not(.christmas) { aspect-ratio: 600 / 440; }
 .hero:has(.children) h1 {
@@ -267,7 +281,7 @@ em:not(:lang(en)) { font-weight: inherit; font-style: normal; }
 }
 @media (min-width: 701px) and (max-width: 1120px) {
   .hero:has(.holiday-art:not(.christmas)) { padding-bottom: 122px; }
-  .hero:has(.children) { padding-bottom: 142px; }
+  .hero:has(.children, .valentine) { padding-bottom: 142px; }
 }
 @media (max-width: 700px) {
   .hero.festive { padding-block: 54px 64px; gap: 28px; }

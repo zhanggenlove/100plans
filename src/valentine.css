@@ -1,0 +1,42 @@
+:root[data-holiday="valentine"] {
+  --paper: #fff9f5;
+  --surface: #fffdf9;
+  --soft: #ffe4e3;
+  --ink: #4a1d32;
+  --muted: #78495b;
+  --line: #efd4d6;
+  --accent: #bb234e;
+  --holiday-ink: #9f2147;
+  --sky: #ffdee1;
+  --horizon: #fff4de;
+  --glint: #ff9894;
+  --elevation: 0 18px 50px -20px #79234540, 0 3px 8px #75133a0a;
+}
+:root.dark[data-holiday="valentine"] {
+  --paper: #281522;
+  --surface: #3d1d31;
+  --soft: #562638;
+  --ink: #fff4e3;
+  --muted: #f5d1d4;
+  --line: #643343;
+  --accent: #ffb1bf;
+  --holiday-ink: #ffd195;
+  --sky: #401e3c;
+  --horizon: #843752;
+  --glint: #ff9c74;
+  --elevation: 0 18px 50px -18px #180510be, 0 2px 8px #0003;
+}
+[data-holiday="valentine"] .tile .art::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(21%, 84px);
+  aspect-ratio: 90 / 72;
+  background: url('./assets/rose.svg') top right / contain no-repeat;
+  pointer-events: none;
+  transform-origin: 75% 24%;
+  transition: transform .55s var(--ease);
+}
+[data-holiday="valentine"] .tile:nth-child(3n+2) .art::after { left: 0; right: auto; scale: -1 1; }
+[data-holiday="valentine"] .tile:hover .art::after { transform: rotate(-8deg) scale(1.08); }

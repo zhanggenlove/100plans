@@ -2,7 +2,7 @@ import { computed, onScopeDispose, ref, watchEffect } from 'vue'
 import { defineStore } from 'pinia'
 import { springFestival } from './springCalendar'
 
-export const holidays = ['christmas', 'halloween', 'newyear', 'spring', 'children'] as const
+export const holidays = ['christmas', 'halloween', 'newyear', 'spring', 'children', 'valentine'] as const
 export type Holiday = typeof holidays[number]
 
 /** Local calendar dates, including weeks that span a month or a DST change. */
@@ -19,7 +19,11 @@ export function scheduledHoliday(day: Date): Holiday | null {
   if (inWeek(1, 1, day.getMonth() === 11 ? year + 1 : year)) return 'newyear'
   if (day.getMonth() <= 1) {
     const festival = springFestival(year)
+    // During a shared week, reserve Feb 14 for Valentine's Day unless it is lunar New Year's Day.
+    if (day.getMonth() === 1 && day.getDate() === 14 &&
+        !(festival?.getMonth() === 1 && festival.getDate() === 14)) return 'valentine'
     if (festival && inWeek(festival.getMonth() + 1, festival.getDate())) return 'spring'
+    if (inWeek(2, 14)) return 'valentine'
   }
   return null
 }

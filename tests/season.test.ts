@@ -23,10 +23,10 @@ for (const [year, month, date, mondayMonth, mondayDate] of [
     const start = new Date(year, mondayMonth - 1, mondayDate)
     const end = new Date(year, mondayMonth - 1, mondayDate + 7)
     assert.deepEqual(springFestival(year), new Date(year, month - 1, date))
-    assert.equal(scheduledHoliday(new Date(+start - 1)), null)
+    assert.equal(scheduledHoliday(new Date(+start - 1)), year === 2026 ? 'valentine' : null)
     assert.equal(scheduledHoliday(start), 'spring')
     assert.equal(scheduledHoliday(new Date(+end - 1)), 'spring')
-    assert.equal(scheduledHoliday(end), null)
+    assert.equal(scheduledHoliday(end), [2024, 2027].includes(year) ? 'valentine' : null)
     assert.equal(springYear(new Date(year - 1, 11, 31)), year)
     assert.equal(springYear(new Date(+end - 1)), year)
     assert.equal(springYear(end), year + 1)
@@ -37,6 +37,33 @@ test('the greeting follows the Chinese sexagenary cycle', () => {
   assert.deepEqual(zodiac(2024), { name: '甲辰', animal: 4 })
   assert.deepEqual(zodiac(2027), { name: '丁未', animal: 7 })
   assert.deepEqual(zodiac(2087), zodiac(2027))
+})
+
+for (const [year, monday] of [
+  [2022, 14], [2023, 13], [2024, 12], [2025, 10], [2026, 9], [2027, 8], [2036, 11],
+] as const) {
+  test(`Valentine's Day ${year} runs from Feb ${monday} through Sunday`, () => {
+    const start = new Date(year, 1, monday)
+    const end = new Date(year, 1, monday + 7)
+    assert.notEqual(scheduledHoliday(new Date(+start - 1)), 'valentine')
+    for (let d = 0; d < 7; d++) assert.equal(scheduledHoliday(new Date(year, 1, monday + d)), 'valentine')
+    assert.equal(scheduledHoliday(new Date(+end - 1)), 'valentine')
+    assert.notEqual(scheduledHoliday(end), 'valentine')
+  })
+}
+
+test('a shared week switches on Feb 14 and returns to Spring Festival at midnight', () => {
+  assert.equal(scheduledHoliday(new Date(2029, 1, 13, 23, 59, 59)), 'spring')
+  assert.equal(scheduledHoliday(new Date(2029, 1, 14)), 'valentine')
+  assert.equal(scheduledHoliday(new Date(2029, 1, 14, 23, 59, 59)), 'valentine')
+  assert.equal(scheduledHoliday(new Date(2029, 1, 15)), 'spring')
+  assert.equal(scheduledHoliday(new Date(2034, 1, 14)), 'valentine')
+  assert.equal(scheduledHoliday(new Date(2034, 1, 19)), 'spring')
+})
+
+test('lunar New Year takes priority when both holidays fall on the same day', () => {
+  assert.deepEqual(springFestival(2048), new Date(2048, 1, 14))
+  assert.equal(scheduledHoliday(new Date(2048, 1, 14)), 'spring')
 })
 
 // June 1 can be either the first or last day of the holiday week.

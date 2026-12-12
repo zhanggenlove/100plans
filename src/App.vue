@@ -30,7 +30,7 @@ const season = useSeasonStore()
 <style>
 #main-content { padding-top: var(--header-height); outline: 0; }
 #main-content.below-lights { padding-top: calc(var(--header-height) + 22px); }
-:is([data-holiday="halloween"], [data-holiday="children"]) #main-content.below-lights { padding-top: calc(var(--header-height) + 34px); }
+:is([data-holiday="halloween"], [data-holiday="children"], [data-holiday="valentine"]) #main-content.below-lights { padding-top: calc(var(--header-height) + 34px); }
 [data-holiday="spring"] #main-content.below-lights { padding-top: calc(var(--header-height) + 46px); }
 .skip:focus {
   position: fixed;
