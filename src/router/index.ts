@@ -8,7 +8,8 @@ const router = createRouter({
     if (savedPosition) return savedPosition
     // Keep the reader's position when updating filters or dismissing a theme preview.
     if (to.path === from.path && to.hash === from.hash && to.fullPath !== from.fullPath) return false
-    if (to.hash === '#products' && to.name === 'home') {
+    const soluxSection = to.name === 'solux-pass' && ['#screenshots', '#support'].includes(to.hash)
+    if (soluxSection || (to.hash === '#products' && to.name === 'home')) {
       return {
         el: to.hash,
         top: document.querySelector('header')?.offsetHeight ?? 0,

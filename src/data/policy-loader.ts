@@ -6,6 +6,7 @@ export interface ProductPolicy {
 }
 
 const loaders: Record<string, () => Promise<ProductPolicy>> = {
+  'solux-pass': async () => (await import('./policies/solux-pass')).soluxPassPolicy,
   chanfei: async () => (await import('./policies/chanfei')).chanfeiPolicy,
   'coin-focus': async () => (await import('./policies/coin-focus')).coinFocusPolicy,
   moocat: async () => (await import('./policies/moocat')).moocatPolicy,

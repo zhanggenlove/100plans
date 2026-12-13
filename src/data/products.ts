@@ -1,6 +1,8 @@
 import type { Product } from '@/types/product'
+import { soluxPass } from './solux-pass'
 
 const catalog: Product[] = [
+  soluxPass,
   {
     id: 'invoice-opus',
     slug: 'invoice-opus',

@@ -126,7 +126,7 @@ onBeforeUnmount(() => dialog.value?.close())
       >
         <img
           :src="shot.url"
-          :alt="`${title} · ${i + 1} / ${shots.length}`"
+          :alt="shot.alt ?? `${title} · ${i + 1} / ${shots.length}`"
           :loading="i < 2 ? 'eager' : 'lazy'"
           decoding="async"
           @error="skipShot(shot.url)"
@@ -153,7 +153,7 @@ onBeforeUnmount(() => dialog.value?.close())
         v-if="selected"
         :key="selected"
         :src="selected"
-        :alt="`${title} · ${current + 1}`"
+        :alt="shots[current]?.alt ?? `${title} · ${current + 1}`"
         @error="skipShot(selected)"
       />
       <div v-if="shots.length > 1" class="controls">

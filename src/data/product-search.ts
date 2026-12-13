@@ -2,6 +2,18 @@ import type { LocalizedString } from '../types/product'
 
 // Titles omit the site name so page metadata can apply the shared suffix once.
 export const productSearch: Record<string, { title: LocalizedString; description: LocalizedString }> = {
+  'solux-pass': {
+    title: {
+      en: 'Solux Pass · Password manager and authenticator for iPhone and iPad',
+      zh: 'Solux Pass · iPhone 与 iPad 密码管理器和动态验证码工具',
+      ja: 'Solux Pass · iPhone・iPad のパスワード管理と認証コード',
+    },
+    description: {
+      en: 'Keep passwords, passkeys and verification codes together in an encrypted vault. Use AutoFill, check reused passwords and choose whether to sync with iCloud.',
+      zh: '把密码、通行密钥与动态验证码收进本机加密保险库。使用系统自动填充，找出重复密码，按需开启 iCloud 加密同步。免费保存 10 个密码，可一次买断 Solux Pro。',
+      ja: 'パスワード、パスキー、確認コードを端末の保管庫で暗号化。自動入力や使い回しのチェックに対応し、必要に応じて iCloud で同期できます。パスワードは10件まで無料です。',
+    },
+  },
   'ichigo-notes': {
     title: {
       zh: '一期一记 Ichigo Notes · iPad 上的 Markdown 双链笔记',

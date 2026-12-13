@@ -5,6 +5,7 @@ import type { RouteRecordRaw } from 'vue-router'
 
 const HomePage = () => import('@/views/HomePage.vue')
 const ProductPage = () => import('@/views/ProductPage.vue')
+const SoluxPassLandingPage = () => import('@/views/SoluxPassLandingPage.vue')
 const ZzzappyLandingPage = () => import('@/views/ZzzappyLandingPage.vue')
 const MusicSwitchLandingPage = () => import('@/views/MusicSwitchLandingPage.vue')
 const PrivacyPage = () => import('@/views/PrivacyPage.vue')
@@ -47,6 +48,7 @@ export const routes: RouteRecordRaw[] = [
       { path: 'app/quick-keyboard/:page(privacy|terms)?', redirect: (to) => `/${to.params.locale}/app/clipkey${to.params.page ? '/' + to.params.page : ''}` },
       // Opus Scanner used to be listed as doc-scanner; keep its old links working.
       { path: 'app/doc-scanner/:page(privacy|terms)?', redirect: (to) => `/${to.params.locale}/app/opus-scanner${to.params.page ? '/' + to.params.page : ''}` },
+      { path: 'app/solux-pass', name: 'solux-pass', component: SoluxPassLandingPage },
       { path: 'app/:slug', name: 'product', component: ProductPage },
       { path: 'app/:slug/privacy', name: 'privacy', component: PrivacyPage },
       { path: 'app/:slug/terms', name: 'terms', component: TermsPage },

@@ -27,6 +27,7 @@ export type ScreenshotType = 'iphone' | 'ipad' | 'mac' | 'web' | 'duo'
 
 export interface ProductScreenshot {
   url: string
+  alt?: string
   type: ScreenshotType
 }
 
