@@ -10,9 +10,9 @@ export default {
     ja: 'フェスで圏外になったら、Bluetooth チャットで合流できる？',
   },
   excerpt: {
-    zh: 'BLEChat 预览里的「附近」会显示信号格和跳数。看看两者各自意味着什么，什么消息适合公开发，以及为什么还要提前约个见面地点。',
-    en: 'Read the signal bars and hop counts in the BLEChat preview, choose between public and private messages and agree on a fallback meeting point.',
-    ja: 'BLEChat のプレビューで「近くの人」の電波表示とホップ数を読み解きます。公開チャットと個別メッセージの使い分け、連絡が途切れたときの備えも紹介します。',
+    zh: 'BLEChat 的「附近」页面会显示信号格和跳数。看看两者各自意味着什么，什么消息适合公开发，以及为什么还要提前约个见面地点。',
+    en: 'Read the signal bars and hop counts in BLEChat, choose between public and private messages and agree on a fallback meeting point.',
+    ja: 'BLEChat の「近くの人」画面で、電波表示とホップ数を読み解きます。公開チャットと個別メッセージの使い分け、連絡が途切れたときの備えも紹介します。',
   },
   content: {
     zh: `「我在大树下。」舞台散场，手机终于收到朋友的消息。你抬头一看，广场上有三棵大树。
@@ -23,11 +23,11 @@ export default {
 
 [BLEChat](/zh/app/blechat) 的设计思路是让附近运行应用的设备通过蓝牙直接通信，不用 Wi-Fi、移动数据或 SIM 卡。两台手机够不着的时候，沿途其他运行 BLEChat 的手机可以帮忙转发消息。
 
-看看预览图。Maya 旁边有绿色信号格，Sofia 旁边则写着「2 hops」。后者描述的是消息经过的路径。假设你能连到朋友甲，甲又能连到乙，消息从你到甲，再从甲到乙，正好两跳。
+看看截图。Maya 旁边有绿色信号格，Sofia 旁边则写着「2 hops」。后者描述的是消息经过的路径。假设你能连到朋友甲，甲又能连到乙，消息从你到甲，再从甲到乙，正好两跳。
 
 ![BLEChat 附近页面，部分用户旁显示信号格，另两位标有两跳和三跳](/images/screenshots/blechat/iphone-02.jpg "跳数说的是消息经过几段连接。头像的位置不能用来判断朋友在哪个方向。")
 
-![BLEChat 的加密私聊预览，两个人正商量在大树旁会合](/images/screenshots/blechat/iphone-03.jpg "「大树旁」只有在双方知道是哪棵树时才管用。再加一个固定地标和时间会更明确。")
+![BLEChat 的加密私聊截图，两个人正商量在大树旁会合](/images/screenshots/blechat/iphone-03.jpg "「大树旁」只有在双方知道是哪棵树时才管用。再加一个固定地标和时间会更明确。")
 
 两跳有多远？单凭这个数字算不出来。中间那部手机的主人去排队买水，刚才的路径就可能断掉。语音通话还需要两部手机直接连接。能通过接力收到一条文字消息，也可能暂时打不通电话。
 
@@ -50,7 +50,7 @@ Getting a message through a crowded festival is half the problem. Your friend al
 
 [BLEChat](/en/app/blechat) is designed to let nearby devices running the app talk directly over Bluetooth, without Wi-Fi, cellular data or a SIM. When two phones are out of direct reach, other phones running BLEChat can relay messages along the way.
 
-Take a look at the preview. Maya has green signal bars beside her name. Sofia has a label that reads “2 hops.” A hop is one leg of a message’s journey. If your phone can reach Maya’s, and Maya’s can reach Sofia’s, that’s a two-hop path to Sofia.
+Take a look at the screenshot. Maya has green signal bars beside her name. Sofia has a label that reads “2 hops.” A hop is one leg of a message’s journey. If your phone can reach Maya’s, and Maya’s can reach Sofia’s, that’s a two-hop path to Sofia.
 
 ![The BLEChat Nearby screen with signal bars for some people and two or three hops for others](/images/screenshots/blechat/iphone-02.jpg "The hop count describes a route through phones. The positions of the avatars won’t tell you which way to walk.")
 
@@ -77,7 +77,7 @@ While everyone’s together, walk over to the lockers and make sure you all know
 
 [BLEChat](/ja/app/blechat) は、アプリを使っている人同士が Bluetooth で直接やりとりできるように設計されています。Wi-Fi やモバイル通信、SIM カードは不要です。直接は届かない距離でも、間に BLEChat を使っている人がいれば、そのスマホがメッセージを中継できます。
 
-プレビューを見ると、Maya の名前の横には緑色のアンテナマーク、Sofia の横には「2 hops」とあります。ホップは、メッセージが隣の端末に渡るたびにひとつと数えます。自分のスマホから Maya のスマホへ、そこから Sofia のスマホへと届けば、合計2ホップです。
+スクリーンショットを見ると、Maya の名前の横には緑色のアンテナマーク、Sofia の横には「2 hops」とあります。ホップは、メッセージが隣の端末に渡るたびにひとつと数えます。自分のスマホから Maya のスマホへ、そこから Sofia のスマホへと届けば、合計2ホップです。
 
 ![BLEChat で周囲の利用者を表示した画面。電波の強さが表示される人と、2ホップや3ホップと表示される人がいる](/images/screenshots/blechat/iphone-02.jpg "ホップ数はメッセージの通り道を示します。アイコンの位置から相手のいる方角は分かりません。")
 

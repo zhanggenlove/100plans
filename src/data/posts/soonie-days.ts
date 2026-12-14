@@ -11,13 +11,13 @@ export default {
   },
   excerpt: {
     zh: '小期待 Soonie Days 设计手记。同样是「还有 9 天」，为什么生日适合放在桌面，续费却值得提前几天做决定？从一张十二月的月历说起。',
-    en: 'A design note from the Soonie Days preview on choosing a countdown widget, setting a renewal reminder and leaving room to act before a busy day.',
+    en: 'A Soonie Days design note on choosing a countdown widget, setting a renewal reminder and leaving room to act before a busy day.',
     ja: 'まちどおし（Soonie Days）の画面に並ぶ二つの「あと9日」。誕生日のカウントダウンとサブスクの更新を、月表示やウィジェットでどう見せるか考えます。',
   },
   content: {
     zh: `翻到十二月的月历，14 日那一格里挤着一个蛋糕和一个绿色的音乐图标。点开日子列表，妈妈的生日还有 9 天，音乐服务的免费试用也还有 9 天。只看右边那列数字，两件事像是同样着急。
 
-这是 [小期待（Soonie Days）](/zh/app/soonie-days) 的预览画面。假设今天是图里的 12 月 5 日，这两个「9」会怎样影响你接下来的一周？
+这是 [小期待（Soonie Days）](/zh/app/soonie-days) 的月历截图。假设今天是图里的 12 月 5 日，这两个「9」会怎样影响你接下来的一周？
 
 ![小期待列表显示海边旅行倒数 24 天，妈妈的生日和音乐订阅试用到期都剩 9 天](/images/screenshots/soonie-days/iphone-01.jpg "在列表里，两个相同的数字旁边分别是生日和试用期信息。")
 
@@ -43,7 +43,7 @@ export default {
 
     en: `On the December calendar, a cake and a green music icon share the square for the 14th. Open the list and you’ll see nine days until Mum’s birthday and nine days left on a music trial. Read just the numbers on the right and the two events look equally urgent.
 
-This is a screen from [Soonie Days](/en/app/soonie-days), our countdown and subscription app. Imagine it’s December 5, the date selected in the preview. What would those two nines change about your week?
+This is a screen from [Soonie Days](/en/app/soonie-days), our countdown and subscription app. Imagine it’s December 5, the date selected in the screenshot. What would those two nines change about your week?
 
 ![The Soonie Days list shows 24 days to a coastal trip and nine days each to Mum’s birthday and the end of a music trial](/images/screenshots/soonie-days/iphone-01.jpg "Two identical counts sit beside very different details.")
 
@@ -69,7 +69,7 @@ Back on the Home Screen, a single illustrated birthday widget will do nicely. Th
 
     ja: `12月のカレンダーを開くと、14日の小さなマスにケーキと緑色の音楽アイコンが並んでいる。一覧では、母の誕生日まであと9日。音楽サービスの無料体験もあと9日。右端の数字だけを見ると、どちらも同じくらい急ぎの用事に見える。
 
-[まちどおし（Soonie Days）](/ja/app/soonie-days) のプレビュー画面だ。今日は画面の中と同じ12月5日だとしよう。この二つの「あと9日」を見て、今週の予定をどう組むだろうか。
+[まちどおし（Soonie Days）](/ja/app/soonie-days) のカレンダー画面だ。今日は画面の中と同じ12月5日だとしよう。この二つの「あと9日」を見て、今週の予定をどう組むだろうか。
 
 ![まちどおしの一覧。海辺への旅行まで24日、母の誕生日と音楽サービスの無料体験終了までそれぞれ9日と表示されている](/images/screenshots/soonie-days/iphone-01.jpg "同じ数字の横に、誕生日と無料体験の情報が並ぶ。")
 

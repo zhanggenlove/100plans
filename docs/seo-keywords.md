@@ -19,17 +19,13 @@
 | [桜語](https://100plans.app/zh/app/sakurago) | 日语「開く」的两种读音怎么用间隔重复来记？ | [用例句区分「あく」和「ひらく」](https://100plans.app/zh/blog/japanese-vocabulary-fsrs-aku-hiraku) |
 | [禅扉](https://100plans.app/zh/app/chanfei) | Mac 怎么把一个网页设成动态桌面壁纸？ | **待补**　用一个公开网页演示设置、切换和恢复原壁纸 |
 | [Moocat 输入法](https://100plans.app/zh/app/moocat) | iPhone 写英文邮件时怎么在键盘里检查语法？ | **待补**　用一封虚构的改期邮件对照原文、语法建议和最终回复 |
-
-## 预告中的产品
-
-以下四款在产品目录中标为「即将推出」。保留预览说明，确认目标地区上架后再写下载指引。InvoiceOpus 只演示商业单据，不能开具增值税发票。
-
-| 产品页 | 访客可能会搜什么 | 现有文章 |
-| --- | --- | --- |
+| [Solux Pass](https://100plans.app/zh/app/solux-pass) | iPhone 如何自动填充密码和动态验证码？ | **待补**　用示例账号演示自动填充与验证码刷新 |
 | [InvoiceOpus](https://100plans.app/zh/app/invoice-opus) | 自由职业者给海外客户开商业发票时怎么扣除预付款？ | [从报价到收尾款](https://100plans.app/zh/blog/freelance-estimate-to-invoice) |
 | [小期待 Soonie Days](https://100plans.app/zh/app/soonie-days) | iPhone 怎么把生日倒数和订阅续费提醒放进同一张月历？ | [生日和试用到期撞在同一天](https://100plans.app/zh/blog/soonie-days-countdowns-and-renewal-reminders) |
 | [Seamroll](https://100plans.app/zh/app/seamroll) | iPhone 聊天截图怎么拼成长图才不会漏行？ | [多张截图的重叠与接缝](https://100plans.app/zh/blog/seamroll-stitch-iphone-screenshots) |
 | [BLEChat](https://100plans.app/zh/app/blechat) | 音乐节没信号时 iPhone 能用蓝牙和附近朋友发消息吗？ | [蓝牙聊天能做什么、有哪些限制](https://100plans.app/zh/blog/offline-bluetooth-chat-at-festivals) |
+
+InvoiceOpus 只演示商业单据，不能开具增值税发票。
 
 ## 多语言选题与复查
 

@@ -37,7 +37,7 @@ export const soluxPass: Product = {
   icon: '/images/apps/solux-pass.png',
   platforms: ['iOS', 'iPadOS'],
   category: { en: 'Utilities', zh: '工具', ja: 'ユーティリティ' },
-  status: 'coming-soon',
+  status: 'released',
   appStoreUrl: 'https://apps.apple.com/app/id6846628987',
   screenshots: soluxScreenshots('en'),
   features: [

@@ -79,6 +79,10 @@ test('product metadata is unique across locales and only published apps carry of
         assert.equal(schema.offers, undefined)
       } else {
         assert.doesNotMatch(head.title, /预览|preview|公開予定/i)
+        assert.doesNotMatch(head.names.description, /即将上线|即将推出|coming soon|近日公開|対応予定/i)
+        const destination = product.appStoreUrl ?? product.gumroadUrl ?? product.websiteUrl
+        assert.ok(destination, product.slug)
+        assert.equal(schema.offers?.url, destination, path)
       }
     }
   }

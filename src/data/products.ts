@@ -20,7 +20,7 @@ const catalog: Product[] = [
     icon: '/images/apps/invoice-opus.png',
     platforms: ['iOS', 'iPadOS'],
     category: { en: 'Business', zh: '商务', ja: 'ビジネス' },
-    status: 'coming-soon',
+    status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id6845916576',
     screenshots: [
       { url: '/images/screenshots/invoice-opus/iphone-01.jpg', type: 'iphone' },
@@ -134,7 +134,7 @@ const catalog: Product[] = [
     icon: '/images/apps/soonie-days.png',
     platforms: ['iOS', 'iPadOS'],
     category: { en: 'Lifestyle', zh: '生活', ja: 'ライフスタイル' },
-    status: 'coming-soon',
+    status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id6841767851',
     screenshots: [
       { url: '/images/screenshots/soonie-days/iphone-01.jpg', type: 'iphone' },
@@ -242,7 +242,7 @@ const catalog: Product[] = [
     icon: '/images/apps/seamroll.png',
     platforms: ['iOS', 'iPadOS'],
     category: { en: 'Photo & Video', zh: '摄影与录像', ja: '写真/ビデオ' },
-    status: 'coming-soon',
+    status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id6839971271',
     screenshots: [
       { url: '/images/screenshots/seamroll/iphone-01.jpg', type: 'iphone' },
@@ -331,7 +331,7 @@ const catalog: Product[] = [
     icon: '/images/apps/blechat.png',
     platforms: ['iOS', 'iPadOS'],
     category: { en: 'Social Networking', zh: '社交', ja: 'ソーシャルネットワーキング' },
-    status: 'coming-soon',
+    status: 'released',
     appStoreUrl: 'https://apps.apple.com/app/id6837737233',
     screenshots: [
       { url: '/images/screenshots/blechat/iphone-01.jpg', type: 'iphone' },

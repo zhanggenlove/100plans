@@ -11,13 +11,13 @@ export default {
   },
   excerpt: {
     zh: '借 Seamroll 的徒步群聊示例，看看相邻截图要留多少重叠、哪种接缝需要重截，以及分享前容易漏掉的个人信息。',
-    en: 'A hiking chat in the Seamroll preview shows how much overlap to keep, when to retake a screenshot and where to check for personal details.',
-    ja: 'Seamroll のプレビューに登場する登山のチャットを例に、画面を重ねる目安、撮り直しの判断、共有前の個人情報の確認を解説します。',
+    en: 'A hiking chat in the Seamroll screenshots shows how much overlap to keep, when to retake a screenshot and where to check for personal details.',
+    ja: 'Seamroll の画面例にある登山のチャットを例に、画面を重ねる目安、撮り直しの判断、共有前の個人情報の確認を解説します。',
   },
   content: {
     zh: `把周末徒步的群聊发给新队友，最怕漏掉的可能只有一句话。上面有人问「车停在哪儿？」，下面有人回「收到」。如果中间那句「北门停车场，周末很早就满」刚好没截到，整张长图看上去依然很顺。
 
-这是 [Seamroll](/zh/app/seamroll) 预览里的一段对话。用它做个练习，看看一张聊天长图从拍到发，哪几步值得多停一秒。
+这是 [Seamroll](/zh/app/seamroll) 截图里的一段对话。用它做个练习，看看一张聊天长图从拍到发，哪几步值得多停一秒。
 
 ## 下一张截图从哪里开始
 
@@ -39,13 +39,13 @@ export default {
 
 ## 认得这群人的读者，还能看出什么？
 
-预览里的隐私工具可以在本机识别并遮盖邮箱、电话和链接。看看上方第二张图，电话跨了两行，末尾的 0132 还在。处理完以后，放大导出的文件，再从头到尾检查一次，尤其留意换行处、头像和照片里的路牌。
+Seamroll 的隐私工具可以在本机识别并遮盖邮箱、电话和链接。看看上方第二张图，电话跨了两行，末尾的 0132 还在。处理完以后，放大导出的文件，再从头到尾检查一次，尤其留意换行处、头像和照片里的路牌。
 
 最后再想想接收人要用它做什么。如果新队友只需要停车位置和集合时间，把这两句单独发过去就够了。其余对话可以留在群里。`,
 
     en: `“Can you send the parking info again?” A photo follows, then “Got it.” That exchange looks perfectly plausible in a long screenshot. A new hiker reading it could miss the one message that mattered, “North gate lot. It fills up early on weekends.”
 
-Those lines come from the hiking chat in the preview of [Seamroll](/en/app/seamroll), an app for stitching screenshots. They make a useful test case for capturing a conversation that someone else will rely on.
+Those lines come from the hiking chat in the screenshots for [Seamroll](/en/app/seamroll), an app for stitching screenshots. They make a useful test case for capturing a conversation that someone else will rely on.
 
 ## How much overlap do you need?
 
@@ -67,13 +67,13 @@ For each of the three joins, start one complete message above the seam and read 
 
 ## What could someone who knows the group still recognize?
 
-Seamroll’s privacy tool can detect and cover email addresses, phone numbers and links on the device. Look closely at the second preview above. The phone number wraps, leaving 0132 visible on the next line. Open the exported file at full size and check line breaks, profile pictures and even street signs in photos.
+Seamroll’s privacy tool can detect and cover email addresses, phone numbers and links on the device. Look closely at the second screenshot above. The phone number wraps, leaving 0132 visible on the next line. Open the exported file at full size and check line breaks, profile pictures and even street signs in photos.
 
 One last question before you send it. Does the new hiker need the whole conversation? If all they need is the meeting time and the parking instructions, sending those two lines keeps the rest of the chat in the group.`,
 
     ja: `週末の登山に参加する人に、グループのやり取りをスクショで送る。「駐車場はどこだっけ？」の下に写真があり、その下に「了解」と続く。自然な流れに見えるけれど、間にあった「北門の駐車場だよ。週末は朝早くに満車になるからね」が抜けていたら、初参加の人は困ってしまう。
 
-これは [Seamroll](/ja/app/seamroll) のプレビューに登場する会話だ。このやり取りを例に、撮影から共有までの手順をたどってみよう。
+これは [Seamroll](/ja/app/seamroll) の画面例にある会話だ。このやり取りを例に、撮影から共有までの手順をたどってみよう。
 
 ## どのくらい重ねて撮ればいい？
 
