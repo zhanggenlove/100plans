@@ -5,62 +5,96 @@ import { ArrowDown, ArrowUpRight, ChevronDown, Mail } from 'lucide-vue-next'
 import ProductNav from '@/components/product/ProductNav.vue'
 import ScreenshotGallery from '@/components/product/ScreenshotGallery.vue'
 import { useProductSeo } from '@/composables/useProductSeo'
-import { soluxImages, soluxPass as app, soluxScreenshots } from '@/data/solux-pass'
+import { soluxImages, soluxMacScreenshots, soluxPass as app, soluxScreenshots } from '@/data/solux-pass'
 import type { Locale } from '@/types/product'
 
 useProductSeo(() => app)
 const { t, locale } = useI18n()
 const lang = computed(() => locale.value as Locale)
 const shots = computed(() => soluxScreenshots(lang.value))
+const macShots = computed(() => soluxMacScreenshots(lang.value))
 const path = computed(() => '/' + lang.value + '/app/' + app.slug)
 const art: Record<string, string> = { Lock: 'codes', Eye: 'dice', Cloud: 'cloud' }
 const text = computed(() => ({
   en: {
     intro: 'A password manager for iPhone and iPad',
     explore: 'See the app',
-    preview: 'Inside the vault',
+    preview: 'Inside the iPhone app',
+    mac: {
+      link: 'Mac preview',
+      status: 'Mac app in testing · macOS 15+',
+      title: 'Save a login as you sign up',
+      body: 'Open Solux Pass in Safari on your Mac. Generate and save a password for a new account or update an existing login. Next time, find it in the menu bar without leaving your work.',
+      keys: ['Search', 'Generate', 'Lock'],
+      note: 'Screens show sample data. The Mac app is still in testing.',
+    },
     free: 'Up to 10 passwords across all vaults. Face ID, AutoFill, passkeys, verification codes, security checks and optional iCloud sync are included.',
-    pro: 'Save unlimited passwords, build smart groups and templates, organize in batches and compare encrypted versions. Customize your home screen, generator presets and app icon.',
+    pro: 'Save unlimited passwords. On iPhone and iPad you can also create smart groups and templates, organize items in batches, compare encrypted versions and customize your home screen, generator presets and app icon.',
     purchase: 'One-time purchase in the US. No subscription. Your App Store shows the local price.',
     help: 'Support',
-    guidance: 'Tell us what happened and which version of iOS you use. Never email passwords, recovery keys, codes or vault files. Hide personal details in screenshots.',
+    guidance: 'Tell us what happened and include your app and operating system versions. Never email passwords, recovery keys, codes or vault files. Hide personal details in screenshots.',
     questions: [
       ['How do I use AutoFill?', 'In Settings on your device, open General → AutoFill & Passwords. Turn on password and passkey AutoFill and choose Solux Pass. To use the separate Safari extension, enable it in both Solux Pass and Safari.'],
       ['Can I recover a forgotten master password?', 'Use your recovery key with the corresponding vault to set a new master password. Keep the key separate from your device. We cannot unlock your vault or replace a lost key.'],
       ['How do I move to a new device?', 'Make an encrypted backup first. Enable sync on your original device and wait for it to finish. With the same iCloud account, choose the iCloud vault on the new device’s welcome screen and enter your master password. Turning off sync leaves the cloud copy in place.'],
-      ['How do I restore Solux Pro?', 'Sign in to the same App Store account used for the purchase. Open Solux Pro in Settings and choose Restore Purchases. Vault data and purchase history are separate.'],
+      ['How do I try my iPhone vault on a Mac?', 'Use a separate test account with sample data. Back up and sync the iPhone vault first. On the Mac welcome screen, open the existing iCloud vault with the same iCloud account and master password. Both builds must use the same iCloud environment. Two independently created vaults cannot merge.'],
+      ['Does saving a password in Safari change it on the website?', 'On Mac, check the HTTPS address and save or update the login in the extension. Return to the website to submit the form yourself. If the site rejects your new password, update the entry in Solux Pass.'],
+      ['Can I change the language just on Mac?', 'Press ⌘, and open App Language in Settings. Pick one of 12 languages or follow the system. Reopen the extensions to see the change. Your other devices keep their own language.'],
+      ['How do I restore Solux Pro?', 'Use the App Store account that made the purchase. In Settings, open Solux Pro and choose Restore Purchases. Availability depends on the platform and the product offered by Apple. Test purchases do not carry over to the App Store.'],
     ],
   },
   zh: {
     intro: '为 iPhone 和 iPad 设计的密码管理器',
     explore: '查看应用截图',
-    preview: '浏览应用界面',
+    preview: '看看 iPhone 上的保险库',
+    mac: {
+      link: '预览 Mac 版',
+      status: 'Mac 版测试中 · macOS 15+',
+      title: '在 Mac 上注册，随手存好密码',
+      body: '注册时，在 Safari 中打开 Solux Pass，生成新密码并保存。改密码时，也能直接更新已有账号。下次用到它，在菜单栏搜一下就能找到。',
+      keys: ['搜索', '生成密码', '锁定'],
+      note: '画面使用演示数据，Mac 版仍在测试中。',
+    },
     free: '所有保险库合计可保存 10 个密码。Face ID、自动填充、通行密钥、动态验证码、安全检查和可选的 iCloud 同步均可免费使用。',
-    pro: '不限密码数量。使用智能分组和个人模板，批量整理项目，对比加密历史版本。还可定制首页、生成器预设与应用图标。',
+    pro: '不限密码数量。在 iPhone 和 iPad 上，还能使用智能分组和个人模板，批量整理项目，对比加密历史版本，定制首页、生成器预设与应用图标。',
     purchase: '美国区一次买断，无订阅。其他地区价格以当地 App Store 为准。',
     help: '使用帮助与反馈',
-    guidance: '请说明遇到的问题和系统版本。不要发送密码、恢复密钥、验证码或保险库文件。附图前请遮住个人信息。',
+    guidance: '请说明遇到的问题、应用版本和系统版本。不要发送密码、恢复密钥、验证码或保险库文件。附图前请遮住个人信息。',
     questions: [
       ['如何开启自动填充？', '打开系统「设置 → 通用 → 自动填充与密码」，启用自动填充密码和通行密钥，选择 Solux Pass。若使用独立的 Safari 扩展，还需在 Solux Pass 和 Safari 设置中分别开启。'],
       ['忘了主密码怎么办？', '使用与当前保险库匹配的恢复密钥重设主密码。建议将恢复密钥和设备分开保管。我们无法替你解锁保险库或补发遗失的密钥。'],
       ['换设备时如何迁移？', '先导出加密备份，再在旧设备开启同步并等待完成。新设备登录同一 iCloud 账户，在欢迎页选择「使用 iCloud 中的保险库」，输入主密码。关闭同步后，云端副本仍会保留。'],
-      ['如何恢复 Solux Pro？', '使用购买时的 App Store 账户登录，在应用设置中进入 Solux Pro，选择「恢复购买」。购买记录和保险库数据分别管理。'],
+      ['如何在 Mac 上测试与 iPhone 同步？', '请用独立测试账号和虚构数据。先备份 iPhone 上的测试库并完成同步。Mac 登录同一 iCloud 账号，在欢迎页选择「使用 iCloud 中的保险库」，输入原主密码。两端需要使用同一 iCloud 环境。分别新建的保险库无法合并。'],
+      ['在 Safari 保存新密码，网站上的密码也会改吗？', '在 Mac 上先核对 HTTPS 网址，再通过扩展新增或更新登录信息。保存后仍需返回网站，手动提交注册或改密表单。如果网站拒绝了新密码，记得同步修正库里的记录。'],
+      ['可以只把 Mac 版切换到中文吗？', '按 ⌘, 打开「设置 → 应用语言」。日语系统下选择「設定 → アプリの言語 → 简体中文」。共支持 12 种语言，也可跟随系统。重新打开扩展即可看到变化，其他设备不受影响。'],
+      ['如何恢复 Solux Pro？', '登录原购买时的 App Store 账户，在应用设置中进入 Solux Pro，选择「恢复购买」。跨平台恢复取决于 Apple 在该平台提供的商品和账户购买记录。测试购买不会转为正式购买。'],
     ],
   },
   ja: {
     intro: 'iPhone と iPad のためのパスワード管理アプリ',
     explore: 'アプリの画面を見る',
-    preview: '保管庫の中を見てみる',
+    preview: 'iPhone の保管庫を見る',
+    mac: {
+      link: 'Mac 版を見る',
+      status: 'Mac 版テスト中 · macOS 15+',
+      title: 'Mac での登録と同時にパスワードを保存',
+      body: 'Safari で Solux Pass を開き、新しいパスワードを作って保存。既存のログイン情報も更新できます。次に使うときは、メニューバーからすぐに検索できます。',
+      keys: ['検索', 'パスワード生成', 'ロック'],
+      note: '画面はサンプルデータを使用しています。Mac 版はテスト中です。',
+    },
     free: '保管庫全体でパスワードを10件まで保存できます。Face ID、自動入力、パスキー、確認コード、セキュリティチェック、任意の iCloud 同期も無料です。',
-    pro: 'パスワードの保存件数が無制限に。スマートグループ、独自のテンプレート、一括整理、暗号化した履歴の比較を使えます。ホーム画面、生成設定、アイコンのカスタマイズにも対応します。',
+    pro: 'パスワードの保存件数が無制限に。iPhone と iPad では、スマートグループ、独自のテンプレート、一括整理、暗号化した履歴の比較に加え、ホーム画面、生成設定、アイコンのカスタマイズもできます。',
     purchase: '米国での買い切り価格です。定期購読はありません。各地域の価格は App Store でご確認ください。',
     help: 'サポート',
-    guidance: '発生した問題と OS のバージョンをお知らせください。パスワード、復旧キー、確認コード、保管庫のファイルは送らず、画像の個人情報は隠してください。',
+    guidance: '発生した問題とアプリ、OS のバージョンをお知らせください。パスワード、復旧キー、確認コード、保管庫のファイルは送らず、画像の個人情報は隠してください。',
     questions: [
       ['自動入力を有効にするには？', '端末の「設定 → 一般 → 自動入力とパスワード」で、パスワードとパスキーの自動入力をオンにし、Solux Pass を選びます。別途 Safari 機能拡張を使う場合は Solux Pass と Safari の両方で有効にします。'],
       ['マスターパスワードを忘れたら？', 'その保管庫に対応する復旧キーで、マスターパスワードを再設定できます。復旧キーは端末と別に保管してください。開発者は保管庫のロック解除や紛失したキーの再発行はできません。'],
       ['機種変更の手順は？', 'まず暗号化バックアップを保存します。旧端末で同期を有効にし、完了を待ちます。新端末では同じ iCloud アカウントを使い、開始画面で iCloud の保管庫を選んでマスターパスワードを入力します。同期をオフにしてもクラウド上のコピーは残ります。'],
-      ['Solux Pro の購入を復元するには？', '購入時と同じ App Store アカウントにサインインし、アプリの設定で Solux Pro を開き、購入を復元します。購入履歴と保管庫のデータは別に管理されます。'],
+      ['Mac で iPhone との同期を試すには？', '専用のテストアカウントと架空のデータを使います。iPhone のテスト用保管庫をバックアップして同期します。Mac で同じ iCloud アカウントにサインインし、開始画面で iCloud の保管庫を選び、元のマスターパスワードを入力します。同じ iCloud 環境が必要です。別々に作った保管庫は統合できません。'],
+      ['Safari で保存するとサイトのパスワードも変わりますか？', 'Mac で HTTPS のアドレスを確認し、機能拡張でログイン情報を追加または更新します。保存後にサイトに戻り、登録や変更のフォームをご自身で送信してください。サイトが新しいパスワードを受け付けなかった場合は、保管庫の記録も修正してください。'],
+      ['Mac 版だけ言語を切り替えられますか？', '⌘, を押して「設定 → アプリの言語」を開くと、12言語から選択するか、システムの言語に合わせられます。機能拡張には次に開いたときに反映されます。他の端末には影響しません。'],
+      ['Solux Pro の購入を復元するには？', '購入時と同じ App Store アカウントで、設定の Solux Pro から購入を復元します。別のプラットフォームで復元できるかは Apple の商品提供状況と購入履歴によります。テスト購入は本番には引き継がれません。'],
     ],
   },
 })[lang.value])
@@ -82,6 +116,7 @@ const text = computed(() => ({
           <router-link v-else :to="path + '#screenshots'" class="button">
             {{ text.explore }} <ArrowDown :size="17" aria-hidden="true" />
           </router-link>
+          <router-link :to="path + '#mac'">{{ text.mac.link }} <ArrowDown :size="16" aria-hidden="true" /></router-link>
           <router-link :to="path + '#support'">{{ text.help }}</router-link>
         </div>
         <p class="availability">
@@ -101,6 +136,22 @@ const text = computed(() => ({
         <h2>{{ feature.title[lang] }}</h2>
         <p>{{ feature.description[lang] }}</p>
       </div>
+    </section>
+    <section id="mac" aria-labelledby="mac-title">
+      <div>
+        <p class="status">{{ text.mac.status }}</p>
+        <h2 id="mac-title">{{ text.mac.title }}</h2>
+        <p>{{ text.mac.body }}</p>
+        <ul class="shortcuts">
+          <li v-for="(shortcut, i) in ['⌘F', '⇧⌘G', '⌘L']" :key="shortcut">
+            <kbd>{{ shortcut }}</kbd>{{ text.mac.keys[i] }}
+          </li>
+        </ul>
+      </div>
+      <figure>
+        <ScreenshotGallery :key="lang" :screenshots="macShots" :name="app.name" />
+        <figcaption class="fine">{{ text.mac.note }}</figcaption>
+      </figure>
     </section>
     <section id="screenshots">
       <h2>{{ text.preview }}</h2>
@@ -189,6 +240,22 @@ a:hover { text-decoration: underline; text-underline-offset: .28em; }
 .features div, .plans div { background: var(--surface); padding: clamp(1.35rem, 2.6vw, 2.25rem); border-radius: calc(var(--radius) * .75); box-shadow: inset 0 0 0 1px var(--line); }
 .features h2 { font-size: clamp(1.42rem, 2.15vw, 1.95rem); line-height: 1.25; margin: 1.3rem 0 .75rem; }
 .features p { font-size: .99rem; }
+#mac {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  background: radial-gradient(ellipse at 95% 95%, var(--peach), transparent 63%), var(--tile);
+  margin-top: var(--space);
+  padding: clamp(1.35rem, 3.5vw, 3.5rem);
+  border-radius: var(--radius);
+}
+.status { color: var(--rust); font-size: .92rem; font-weight: 650; }
+#mac h2 { margin: 1rem 0 1.25rem; line-height: 1.2; font-size: clamp(1.75rem, 3vw, 2.9rem); }
+.shortcuts, .shortcuts li { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.shortcuts { gap: .65rem 1rem; font-size: .86rem; margin-top: 1.4rem; }
+kbd { padding: .25rem .48rem; background: var(--surface); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: .5rem; font: 600 .94rem var(--font-sans); }
+figcaption { margin-top: 1rem; text-align: center; color: var(--muted); }
 #screenshots, #support { padding-top: var(--space); }
 #screenshots h2 { margin-bottom: 1.7rem; }
 .plans { grid-template-columns: 1fr 1.4fr; margin: var(--space) 0 0; }
@@ -206,6 +273,7 @@ details[open] svg { transform: rotate(180deg); }
 details p { padding-bottom: 1.35rem; }
 .legal { margin-top: 2rem; font-size: .95rem; }
 @media (max-width: 900px) {
+  #mac { grid-template-columns: minmax(0, 1fr); }
   .features > div { padding: 1.2rem; }
   .features img { width: 62px; }
   .app-icon { width: 70px; }

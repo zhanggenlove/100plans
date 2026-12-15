@@ -20,6 +20,19 @@ export function soluxScreenshots(locale: Locale): ProductScreenshot[] {
   }))
 }
 
+export function soluxMacScreenshots(locale: Locale): ProductScreenshot[] {
+  const screens = {
+    vault: { en: 'Vault sidebar, login list and selected account details', zh: '三栏视图中的保险库、登录列表与账号详情', ja: '保管庫、ログイン一覧、選択したアカウントの詳細を並べた画面' },
+    generator: { en: 'Generate a password with a custom length and character set', zh: '在密码生成器中自定义长度和字符组合', ja: '長さと文字の種類を選べるパスワード生成画面' },
+    security: { en: 'Security check for weak and reused passwords', zh: '检查弱密码和重复密码', ja: '弱いパスワードや使い回しのチェック' },
+  }
+  return Object.entries(screens).map(([screen, label]) => ({
+    type: 'mac',
+    url: soluxImages + locale + '-mac-' + screen + '.webp',
+    alt: 'Solux Pass · Mac · ' + label[locale],
+  }))
+}
+
 export const soluxPass: Product = {
   id: 'solux-pass',
   slug: 'solux-pass',

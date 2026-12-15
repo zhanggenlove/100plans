@@ -9,9 +9,9 @@ export const productSearch: Record<string, { title: LocalizedString; description
       ja: 'Solux Pass · iPhone・iPad のパスワード管理と認証コード',
     },
     description: {
-      en: 'Keep passwords, passkeys and verification codes together in an encrypted vault. Use AutoFill, check reused passwords and choose whether to sync with iCloud.',
-      zh: '把密码、通行密钥与动态验证码收进本机加密保险库。使用系统自动填充，找出重复密码，按需开启 iCloud 加密同步。免费保存 10 个密码，可一次买断 Solux Pro。',
-      ja: 'パスワード、パスキー、確認コードを端末の保管庫で暗号化。自動入力や使い回しのチェックに対応し、必要に応じて iCloud で同期できます。パスワードは10件まで無料です。',
+      en: 'Store passwords, passkeys and codes in an encrypted vault. Use AutoFill and optional iCloud sync on iPhone and iPad. See the Mac app in testing.',
+      zh: '在 iPhone 和 iPad 上加密保存密码、通行密钥和动态验证码，支持自动填充与可选的 iCloud 同步。免费保存 10 个密码，Solux Pro 一次买断。Mac 版正在测试中。',
+      ja: 'iPhone と iPad でパスワード、パスキー、確認コードを暗号化して保管。自動入力と任意の iCloud 同期に対応。パスワードは10件まで無料です。Mac 版はテスト中です。',
     },
   },
   'ichigo-notes': {
